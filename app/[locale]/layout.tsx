@@ -58,7 +58,7 @@ export default async function RootLayout({
         <ThemeProvider>
           <Header locale={locale} dict={dict} />
           <main className="flex-1">{children}</main>
-          <Footer dict={dict} />
+          <Footer locale={locale} dict={dict} />
         </ThemeProvider>
       </body>
     </html>

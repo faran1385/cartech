@@ -12,10 +12,10 @@ export function ThemeToggle({ label }: { label: string }) {
       type="button"
       aria-label={label}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="inline-flex size-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-surface"
+      className="inline-flex size-11 items-center justify-center text-muted transition-colors hover:text-foreground"
     >
-      <Sun className="hidden size-5 dark:block" aria-hidden />
-      <Moon className="size-5 dark:hidden" aria-hidden />
+      <Sun className="hidden size-[19px] dark:block" strokeWidth={1.75} aria-hidden />
+      <Moon className="size-[19px] dark:hidden" strokeWidth={1.75} aria-hidden />
     </button>
   );
 }

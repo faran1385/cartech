@@ -7,11 +7,10 @@ import { LOCALE_COOKIE, locales, type Locale } from "@/lib/i18n/config";
 type Props = {
   locale: Locale;
   label: string;
-  /** Visible text: the name of the language you switch TO. */
-  text: string;
 };
 
-export function LanguageSwitcher({ locale, label, text }: Props) {
+/** Shows the current language code (EN / FA) like the design; clicking switches to the other language. */
+export function LanguageSwitcher({ locale, label }: Props) {
   const pathname = usePathname();
   const target = locales.find((l) => l !== locale) ?? locale;
 
@@ -24,14 +23,13 @@ export function LanguageSwitcher({ locale, label, text }: Props) {
     <Link
       href={href}
       hrefLang={target}
-      lang={target}
       aria-label={label}
       onClick={() => {
         document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
       }}
-      className="inline-flex h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-surface"
+      className="inline-flex h-11 items-center px-3 text-[15px] font-medium text-muted transition-colors hover:text-foreground"
     >
-      {text}
+      {locale.toUpperCase()}
     </Link>
   );
 }

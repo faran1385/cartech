@@ -3,20 +3,36 @@
     "title": "Cartech",
     "description": "Diagnose car trouble step by step, and learn car repair with certified courses."
   },
+  "brand": {
+    "name": "[Brand]"
+  },
   "nav": {
+    "label": "Primary",
+    "app": "The app",
     "courses": "Courses",
+    "company": "Company",
+    "faq": "FAQ",
     "login": "Log in",
+    "getApp": "Get the app",
     "menu": "Menu"
   },
   "theme": {
-    "toggle": "Toggle theme"
+    "toggle": "Switch theme"
   },
   "language": {
-    "switchTo": "فارسی",
-    "label": "Switch language"
+    "label": "Change language"
   },
   "footer": {
-    "rights": "All rights reserved."
+    "tagline": "A diagnostic assistant for your car, and the courses to understand it.",
+    "product": "Product",
+    "company": "Company",
+    "account": "Account",
+    "about": "About",
+    "contact": "Contact",
+    "signUp": "Sign up",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "copyright": "© 2026 {brand}"
   },
   "home": {
     "title": "Base setup is ready",

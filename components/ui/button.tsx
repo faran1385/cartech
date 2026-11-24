@@ -3,7 +3,8 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 const variants = {
-  primary: "bg-brand-action text-white hover:opacity-90 active:opacity-80",
+  primary:
+    "bg-brand-action text-on-brand hover:brightness-[1.07] active:translate-y-px",
   secondary:
     "border border-border bg-background text-foreground hover:bg-surface active:bg-surface",
   tertiary: "text-brand-action hover:bg-surface active:bg-surface",
