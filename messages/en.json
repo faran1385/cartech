@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Cartech",
+    "description": "Diagnose car trouble step by step, and learn car repair with certified courses."
+  },
+  "nav": {
+    "courses": "Courses",
+    "login": "Log in",
+    "menu": "Menu"
+  },
+  "theme": {
+    "toggle": "Toggle theme"
+  },
+  "language": {
+    "switchTo": "فارسی",
+    "label": "Switch language"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "title": "Base setup is ready",
+    "description": "This placeholder page proves the foundation works: locale routing, themes, fonts and the mock API.",
+    "coursesTitle": "Courses from the mock API",
+    "lessons": "lessons",
+    "minutes": "min"
+  }
+}

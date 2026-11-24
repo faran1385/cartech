@@ -1,0 +1,44 @@
+[
+  {
+    "id": "c1",
+    "slug": "engine-and-diagnostics",
+    "title": "Engine and diagnostics",
+    "shortDescription": "Read error codes, find the failing part and confirm the fix.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 49,
+    "currency": "USD",
+    "durationMinutes": 540,
+    "sessionsCount": 36,
+    "rating": 4.8,
+    "ratingCount": 212
+  },
+  {
+    "id": "c2",
+    "slug": "brakes-and-suspension",
+    "title": "Brakes and suspension",
+    "shortDescription": "Inspect, service and replace brake and suspension components.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 39,
+    "currency": "USD",
+    "durationMinutes": 420,
+    "sessionsCount": 28,
+    "rating": 4.7,
+    "ratingCount": 138
+  },
+  {
+    "id": "c3",
+    "slug": "battery-and-electrical",
+    "title": "Battery and electrical",
+    "shortDescription": "Test batteries, alternators and wiring without guessing.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 35,
+    "currency": "USD",
+    "durationMinutes": 360,
+    "sessionsCount": 24,
+    "rating": 4.6,
+    "ratingCount": 97
+  }
+]

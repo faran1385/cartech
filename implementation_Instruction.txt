@@ -1,0 +1,233 @@
+IMPLEMENTATION INSTRUCTIONS
+Car-repair company website: landing page, courses, payment, player, exam, certificate, auth, profile (admin later)
+
+Read this file fully before writing any code. Follow it on every page.
+Source documents: design instructions (design system), featurelist.md (features), landing-page handoff (landing design decisions).
+
+
+1. TECH STACK (fixed)
+---------------------
+- Framework: Next.js (App Router)
+- Language: TypeScript, strict mode ("strict": true, no "any" unless commented why)
+- State management: Zustand
+- Styling: Tailwind CSS
+- API calls: Axios
+- Icons: lucide-react (matches the "Lucide-style line icons" in the design instructions)
+- Fonts: Roboto (English) and Vazirmatn (Farsi), self-hosted with next/font/local, weights 400/500/700. Files live in app/fonts (from the Fontsource packages). Do not use next/font/google: it needs network access at build time.
+- Package manager: npm (not pnpm or yarn; commit package-lock.json)
+
+Next.js version note: this repo runs Next.js 16.4.6 with Cache Components enabled. It differs from older Next.js (middleware is now proxy.ts, caching uses 'use cache', params/cookies/headers are async). Read the docs in node_modules/next/dist/docs before using any API you are not sure about.
+
+Small additions that are allowed because they solve a problem the stack above does not:
+- next-themes: dark/light mode without a flash on load.
+- clsx + tailwind-merge: one small cn() helper for conditional classes.
+Do not add any other library without asking.
+
+
+2. PRIORITIES (in order)
+------------------------
+1. Core Web Vitals (LCP, CLS, INP). This is why Next.js was chosen.
+2. Visual fidelity to the approved design (desktop v3 is the source of truth).
+3. Clean component composition and readable code.
+4. Everything else.
+
+
+3. CORE WEB VITALS RULES
+------------------------
+- Server Components by default. Add "use client" only to the smallest leaf component that needs state, effects, or browser APIs. Never put "use client" on a page or layout just for convenience.
+- Zustand stores and hooks live only in client components. Server components never import a store.
+- Images: always next/image with width/height or fill + sizes. Hero image gets priority. Everything below the fold is lazy.
+- Fonts: next/font/local only, display: swap, no external font links.
+- No layout shift: reserve space for images, video, phone mockups, and skeletons.
+- Heavy client code is loaded lazily with next/dynamic: video player, rich text editor, exam page logic, PDF/certificate preview. The landing page must ship almost no JS beyond the header menu, FAQ accordion, and theme toggle.
+- No large animation libraries. CSS transitions first. Respect prefers-reduced-motion.
+- Static pages (landing, course list, course detail) should be statically rendered or ISR where possible. Dynamic only where the data is per-user (profile, player progress, exam).
+- Keep the first-load JS of the landing page small. Check with `next build` output and Lighthouse before calling a page done.
+- Add loading.tsx and error.tsx per route group (design instructions require meaningful loading, empty, and error states).
+- Use metadata API for title/description/Open Graph on every page.
+
+
+4. DESIGN TOKENS (colors never change)
+--------------------------------------
+Define all colors once, as CSS variables, and map them in the Tailwind config. Components use semantic names only (bg-surface, text-secondary, border-default, bg-brand). No hard-coded hex values inside components. No Tailwind default palette colors (no bg-blue-500, etc).
+
+Light theme:
+  background        #FFFFFF
+  text              #111318
+  text-secondary    #5F6573   (decided: use the landing value, not the design doc's #858B98)
+  brand             #3478F6   (buttons and links use #2B6AE8 for contrast)
+  surface           #F7F8FA
+  border            #E9ECF1
+  success           #16A783
+  warning           #E9A23B
+  error             #E45D68
+  accent            #8B7CF6
+
+Dark theme:
+  background        #0B0D12
+  text              #F4F6FA
+  text-secondary    #9299A8
+  brand             #4D8DFF
+  surface           #151922
+  surface-elevated  #1C222E
+  border            #272D39
+  success           #28B991
+  warning           #F2B65C
+  error             #F0717B
+  accent            #A397FF
+
+Implementation:
+- Variables on :root and on [data-theme="dark"] (or .dark) in globals.css.
+- Tailwind theme.extend.colors points to var(--color-...).
+- Light and dark are designed separately, not auto-inverted.
+
+Other tokens: radius 12 to 18px (use 12 / 14 / 18 consistently), subtle borders instead of heavy outlines, shadows only when necessary, tabular-nums for any number display, consistent button heights, 44px minimum touch targets.
+Typography (mobile): h1 28px/700, h2 24px/700, card titles 18px, body 15px, buttons 16px/500, side padding 24px. Desktop scales up from the approved v3 design.
+
+
+5. LAYOUT AND RESPONSIVENESS
+----------------------------
+- One responsive codebase, mobile-first Tailwind classes, main breakpoint at 768px (md:).
+- Mobile is a major client priority: every page must be checked at 390px width, not just desktop.
+- Use logical properties for RTL: ms-/me-/ps-/pe-/start-/end- and text-start/text-end instead of ml/mr/pl/pr/left/right. This applies to every component, including the player and the editor.
+- Icons that imply direction (arrows, chevrons) must flip in RTL.
+
+
+6. PROJECT STRUCTURE
+--------------------
+(repo root, no src/ folder; the "@/*" alias points at the repo root)
+app/
+  [locale]/                        root layout lives here (html, fonts, theme, Header, Footer)
+    layout.tsx
+    page.tsx                       landing
+    (marketing)/courses/page.tsx
+    (marketing)/courses/[slug]/page.tsx
+    (basket)/basket/page.tsx
+    (player)/learn/[slug]/page.tsx
+    (player)/learn/[slug]/exam/[examId]/page.tsx
+    (auth)/login/page.tsx
+    (auth)/signup/page.tsx
+    (account)/profile/page.tsx
+    certificate/[id]/page.tsx      standalone public certificate page
+  api/                             mock route handlers (section 8)
+  fonts/                           self-hosted font files
+  globals.css                      design tokens
+proxy.ts                           locale redirect (/ -> /en or /fa)
+components/
+  ui/                              primitives: Button, Container, Input, Select, Tabs, Modal, Accordion, Badge, Skeleton, Rating, ProgressBar...
+  layout/                          Header, Footer, ThemeToggle, LanguageSwitcher, ThemeProvider
+  landing/                         sections of the landing page
+  courses/                         CourseCard, CourseFilters, Curriculum, ...
+  player/                          VideoPlayer, QuickAccessPanel, Comments, ...
+  exam/                            QuestionCard, ExamTimer, ...
+  profile/ ...
+stores/                            Zustand stores (one file per domain)
+services/                          Axios service functions, client side (one file per domain)
+mocks/                             JSON files with fake data (one per endpoint/domain)
+lib/
+  cn.ts                            class name helper
+  api.ts                           shared Axios instance + ApiError
+  data/                            server-side data functions ("use cache")
+  i18n/                            config.ts (locales, dir, localizedHref), server.ts (getLocale, getDictionary)
+types/                             shared TypeScript types
+hooks/
+messages/                          translation JSON (en.json, fa.json)
+
+Locale routing (built in, no i18n library): proxy.ts redirects paths without a locale to /en or /fa (cookie NEXT_LOCALE, then Accept-Language). The locale is read in Server Components with getLocale() from lib/i18n/server.ts, which uses next/root-params. Texts come from messages/*.json via getDictionary(locale) and are passed to components as props. Client components receive already translated strings. Always build links with localizedHref(locale, path).
+
+Rules:
+- Pages are thin: they fetch data and compose components. No big JSX blobs inside page.tsx.
+- Primitives in components/ui are generic and know nothing about courses or cars.
+- Feature components compose primitives.
+- One component per file, named export or default consistently (pick default for components, named for utils).
+- Colocate small sub-components with their parent only if they are never reused.
+
+
+7. COMPONENT COMPOSITION
+------------------------
+- Prefer composition over giant prop lists. Example: <Card><Card.Header/><Card.Body/></Card>, or children + slots, instead of a Card with 15 props.
+- Components take typed props, render, and nothing more. Data fetching happens in pages/server components or in hooks, not inside presentational components.
+- Section components on the landing page take their content via props or from a typed content object, so copy can change without touching markup.
+- Variants (primary / secondary / tertiary buttons, sizes) are handled with a small variant map, not duplicated components.
+- Accessibility: semantic HTML, labels on inputs, focus-visible states, aria attributes on accordions/menus/tabs, keyboard support, sufficient contrast.
+
+
+8. MOCK API (applies to every place that needs data)
+----------------------------------------------------
+Goal: the frontend talks to the API exactly as it will talk to the real backend, so swapping later is a config change.
+
+For every endpoint:
+1. Create a JSON file in mocks/ with realistic fake data (e.g. mocks/courses.json, mocks/course-detail.json, mocks/exam.json, mocks/profile.json).
+2. Define the TypeScript types in types/ for the response shape. The JSON must satisfy the type.
+3. Create a Next.js route handler in app/api/... that reads the JSON and returns it. Add a small artificial delay (200 to 600ms) in development so loading states are real. Support basic query params (search, filters, pagination) where the feature list needs them.
+4. Create a service function in services/ that calls the endpoint through the shared Axios instance. Components and stores never call axios directly.
+5. Mutations (purchase, submit exam, post comment, rate course) also go through a route handler that fakes success/failure and returns the updated object. In-memory only, no database.
+
+Shared Axios instance (lib/api.ts):
+- baseURL from NEXT_PUBLIC_API_URL (defaults to the local /api).
+- Interceptors for auth token and error normalization (one ApiError type).
+- When the real backend exists, only the baseURL and maybe the route paths change.
+
+Caching (Cache Components is on):
+- Server components must NOT call their own /api route. Server-side reads go through lib/data/*.ts functions marked with "use cache" + cacheLife(...). The route handler and the server function share the same query function (see lib/data/courses.ts: queryCourses), so they cannot drift apart.
+- Axios (services/*) is for client-side calls: filters, search, mutations, anything that happens after load.
+- Anything that reads cookies, headers, searchParams or other request data must sit inside a <Suspense> boundary so the rest of the page can still be prerendered. Per-user pages (profile, player progress, exam) follow this rule.
+- Dynamic route params need generateStaticParams (at least one value) or the build fails.
+
+
+9. STATE MANAGEMENT (Zustand)
+-----------------------------
+- One store per domain: usePlayerStore, useExamStore, useAuthStore, useCartStore/useCheckoutStore, useUiStore. No single giant store.
+- Store only what must be shared across components on the client: player progress and current lesson, exam answers and timer, auth session, UI preferences.
+- Server data (course lists, course details) is not copied into stores unless a feature truly needs it. Fetch it where it is used.
+- Typed state and actions, selectors to avoid re-render storms (select only what a component needs).
+- Persist only what is useful (e.g. theme/language via their own mechanisms, player resume position via persist middleware).
+- No store access in server components.
+
+
+10. WORKFLOW AND PHASES
+-----------------------
+Phase 0, foundation (before any page) [DONE on branch base: tokens, themes, fonts, locale routing, Axios + mock API example (courses), Button, Container, Header, Footer. Header still needs the mobile menu and basket icon; they come with the landing and basket work]:
+  - Next.js + TypeScript + Tailwind + ESLint/Prettier setup
+  - Tokens, themes (light/dark), Roboto, cn() helper
+  - i18n + RTL setup
+  - Axios instance, types folder, mocks and api route pattern, one example endpoint end to end
+  - ui primitives needed by the first page, Header and Footer
+
+Phase 1, UI for all pages (in this order, one page at a time):
+  1. Landing page (approved design v3, mobile and desktop)
+  2. Auth: login, sign up
+  3. Course catalog
+  4. Course page
+  5. Payment page
+  6. Video player page
+  7. Exam page
+  8. Certificate page
+  9. Profile page
+  (Admin panel is not designed yet, so it is out of scope for now.)
+  Each page is built against mock data (section 8) from day one, so the UI always renders real-shaped data and has loading/empty/error states. No hard-coded content inside JSX.
+
+Phase 2, logic, page by page in the same order:
+  - Real interactions: filters/search, progress tracking, resume, exam timer and attempts, comments, rating, payment flow, auth, device list, etc.
+  - Zustand stores are filled in here.
+  Exception: for the player and exam pages, define the store shape and types during the UI phase so the UI does not need rework.
+
+Definition of done per page:
+  - Matches the design on desktop and at 390px mobile
+  - Works in light and dark theme
+  - Works in RTL (Farsi) without broken layout
+  - Loading, empty and error states exist
+  - Keyboard accessible, semantic HTML
+  - No TypeScript errors, no ESLint warnings
+  - `next build` passes; Lighthouse performance check on the page recorded in the PR description
+  - Committed on its own branch with a clear PR/commit message
+
+Git: one branch per page (feat/landing-ui, feat/course-page-ui, ...), small focused commits, main always builds.
+
+
+11. OPEN ITEMS (ask before building the affected part)
+------------------------------------------------------
+- i18n (decided): Next.js built-in routing, no library. Locales /en and /fa. Farsi is RTL (Vazirmatn font); English is LTR (Roboto). Launch languages: English and Farsi.
+- Landing content that is placeholder (brand name, logo, headline, app screens, company story, course names, certificate fields) lives in one content file so it can be replaced easily.
+- Auth methods, subscription rules, device rules, exam grading rules, certificate ID format: marked "to confirm with customer" in featurelist.md. Build UI with the most flexible assumption and keep the logic phase for these until confirmed.
+- Video hosting and payment provider are unknown. Wrap them behind service functions so they can be swapped.

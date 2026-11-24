@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by next-themes via the data-theme attribute. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------
+   Design tokens. Colors are fixed by the design system and must not
+   change. Components use the semantic names only (bg-surface,
+   text-muted, ...), never raw hex values.
+   --------------------------------------------------------------- */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111318;
+  --muted: #5f6573;
+  --brand: #3478f6;
+  --brand-action: #2b6ae8; /* buttons and links, better contrast */
+  --surface: #f7f8fa;
+  --elevated: #ffffff;
+  --border: #e9ecf1;
+  --success: #16a783;
+  --warning: #e9a23b;
+  --error: #e45d68;
+  --accent: #8b7cf6;
+}
+
+[data-theme="dark"] {
+  --background: #0b0d12;
+  --foreground: #f4f6fa;
+  --muted: #9299a8;
+  --brand: #4d8dff;
+  --brand-action: #4d8dff;
+  --surface: #151922;
+  --elevated: #1c222e;
+  --border: #272d39;
+  --success: #28b991;
+  --warning: #f2b65c;
+  --error: #f0717b;
+  --accent: #a397ff;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-action: var(--brand-action);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-accent: var(--accent);
+  --font-sans: var(--app-font);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+/* Roboto for English, Vazirmatn for Farsi (RTL). */
+:root {
+  --app-font: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+}
+
+[dir="rtl"] {
+  --app-font: var(--font-vazirmatn), var(--font-roboto), ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--app-font);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 16px;
+    }
+  }
+
+  /* Tabular numbers wherever numbers are displayed. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
