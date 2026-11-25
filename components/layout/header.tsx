@@ -7,18 +7,15 @@ import { BasketLink } from "./basket-link";
 import { HeaderSearch } from "./header-search";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
-import {
-  MobileMenuToggle,
-  MobilePanels,
-  MobileSearchToggle,
-} from "./mobile-nav";
+import { MobileMenu } from "./mobile-menu";
+import { MobileSearch } from "./mobile-search";
 import { ThemeToggle } from "./theme-toggle";
 
 type Props = { locale: Locale; dict: Dictionary };
 
 /**
- * Header: logo, course search, basket, account, Get the app.
- * Desktop: one row, not sticky. Mobile: sticky; search and menu open as panels under the bar.
+ * Header. Desktop: one row with search, preferences, basket, account and Get the app.
+ * Mobile: sticky bar with logo, search and menu; everything else is in the drawer.
  */
 export function Header({ locale, dict }: Props) {
   const nav = dict.nav;
@@ -32,21 +29,8 @@ export function Header({ locale, dict }: Props) {
     href: localizedHref(locale, "/profile"),
     label: nav.profile,
   };
-  const basket = (
-    <BasketLink
-      href={localizedHref(locale, "/basket")}
-      locale={locale}
-      labels={nav.basket}
-    />
-  );
-  const getApp = (
-    <Button
-      href={`${localizedHref(locale)}#app`}
-      className="rounded-[10px] px-3 text-[14px] font-medium md:px-[18px] md:text-[15px] md:font-bold"
-    >
-      {nav.getApp}
-    </Button>
-  );
+  const basketHref = localizedHref(locale, "/basket");
+  const app = { href: `${localizedHref(locale)}#app`, label: nav.getApp };
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background md:static">
@@ -58,9 +42,14 @@ export function Header({ locale, dict }: Props) {
           <div className="ms-auto flex items-center gap-1">
             <LanguageSwitcher locale={locale} label={dict.language.label} />
             <ThemeToggle label={dict.theme.toggle} />
-            {basket}
+            <BasketLink href={basketHref} locale={locale} labels={nav.basket} />
             <AccountLink login={login} profile={profile} />
-            <span className="ms-1">{getApp}</span>
+            <Button
+              href={app.href}
+              className="ms-1 rounded-[10px] px-[18px] text-[15px] font-bold"
+            >
+              {app.label}
+            </Button>
           </div>
         </div>
 
@@ -72,20 +61,24 @@ export function Header({ locale, dict }: Props) {
             size="sm"
             className="me-auto"
           />
-          <MobileSearchToggle label={nav.search} />
-          {basket}
-          {getApp}
-          <MobileMenuToggle label={nav.menu} />
+          <MobileSearch search={search} closeLabel={nav.closeSearch} />
+          <MobileMenu
+            locale={locale}
+            login={login}
+            profile={profile}
+            basketHref={basketHref}
+            app={app}
+            labels={{
+              menu: nav.menu,
+              close: nav.closeMenu,
+              language: dict.language.name,
+              theme: dict.theme,
+              basketTitle: nav.basketTitle,
+              basket: nav.basket,
+            }}
+          />
         </div>
       </Container>
-
-      <MobilePanels
-        locale={locale}
-        search={search}
-        login={login}
-        profile={profile}
-        labels={{ language: dict.language.label, theme: dict.theme.toggle }}
-      />
     </header>
   );
 }

@@ -12,8 +12,6 @@ type Props = {
   label: string;
   placeholder: string;
   className?: string;
-  /** "lg" is the taller field used in the mobile search panel. */
-  size?: "md" | "lg";
   autoFocus?: boolean;
   onSubmit?: () => void;
 };
@@ -25,7 +23,6 @@ function SearchFieldView({
   label,
   placeholder,
   className,
-  size = "md",
   autoFocus,
   onSubmit,
   defaultValue,
@@ -51,10 +48,9 @@ function SearchFieldView({
         autoComplete="off"
         enterKeyHint="search"
         autoFocus={autoFocus}
-        className={cn(
-          "w-full rounded-md border border-border bg-surface ps-[42px] pe-3.5 text-foreground placeholder:text-muted hover:border-brand focus:border-brand",
-          size === "md" ? "h-11 text-[15px]" : "h-12 text-base",
-        )}
+        // The border colour is the focus cue, so the global outline is off here.
+        // 16px on mobile stops iOS from zooming in on focus.
+        className="search-input h-11 w-full rounded-md border border-border bg-surface ps-[42px] pe-3.5 text-base text-foreground outline-none transition-colors placeholder:text-muted focus:border-brand focus-visible:outline-none md:text-[15px]"
       />
     </Form>
   );

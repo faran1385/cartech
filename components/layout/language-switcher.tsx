@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { iconButtonClass } from "@/components/ui/icon-button";
 import { cn } from "@/lib/cn";
-import { LOCALE_COOKIE, locales, type Locale } from "@/lib/i18n/config";
+import { locales, type Locale } from "@/lib/i18n/config";
+import { rememberLocale, switchLocalePath } from "@/lib/i18n/switch";
 
 type Props = {
   locale: Locale;
@@ -16,19 +17,12 @@ export function LanguageSwitcher({ locale, label }: Props) {
   const pathname = usePathname();
   const target = locales.find((l) => l !== locale) ?? locale;
 
-  // Swap the first path segment (the locale) and keep the rest.
-  const segments = pathname.split("/");
-  segments[1] = target;
-  const href = segments.join("/") || `/${target}`;
-
   return (
     <Link
-      href={href}
+      href={switchLocalePath(pathname, target)}
       hrefLang={target}
       aria-label={label}
-      onClick={() => {
-        document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
-      }}
+      onClick={() => rememberLocale(target)}
       className={cn(iconButtonClass, "px-3 text-[15px] font-medium")}
     >
       {locale.toUpperCase()}

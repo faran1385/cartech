@@ -22,13 +22,21 @@
       "empty": "Basket, empty",
       "one": "Basket, {count} course",
       "other": "Basket, {count} courses"
-    }
+    },
+    "closeMenu": "Close menu",
+    "closeSearch": "Close search",
+    "basketTitle": "Basket"
   },
   "theme": {
-    "toggle": "Switch theme"
+    "toggle": "Switch theme",
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   },
   "language": {
-    "label": "Change language"
+    "label": "Change language",
+    "name": "Language"
   },
   "footer": {
     "tagline": "A diagnostic assistant for your car, and the courses to understand it.",

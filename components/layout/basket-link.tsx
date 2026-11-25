@@ -5,12 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { iconButtonClass } from "@/components/ui/icon-button";
+import { formatBasketLabel, type BasketLabels } from "@/lib/basket-label";
 import { useCartStore } from "@/stores/cart";
 
 type Props = {
   href: string;
   locale: string;
-  labels: { empty: string; one: string; other: string };
+  labels: BasketLabels;
 };
 
 /** Basket icon with a count badge. Visible to everyone, logged in or not. */
@@ -18,11 +19,7 @@ export function BasketLink({ href, locale, labels }: Props) {
   const count = useCartStore((state) => state.courseIds.length);
   const active = usePathname() === href;
 
-  // Locale digits: 3 in English, ۳ in Farsi.
-  const text = new Intl.NumberFormat(locale).format(count);
-  const template =
-    count === 0 ? labels.empty : count === 1 ? labels.one : labels.other;
-  const label = template.replace("{count}", text);
+  const { count: text, label } = formatBasketLabel(locale, labels, count);
 
   return (
     <Link

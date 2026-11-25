@@ -9,25 +9,11 @@ import { useAuthStore } from "@/stores/auth";
 type Props = {
   login: { href: string; label: string };
   profile: { href: string; label: string };
-  /** "bar" is the desktop header; "menu" is the row inside the mobile menu panel. */
-  variant?: "bar" | "menu";
 };
 
-/** "Log in" for visitors, a profile link for logged in users. */
-export function AccountLink({ login, profile, variant = "bar" }: Props) {
+/** Desktop header: "Log in" for visitors, a profile link for logged in users. */
+export function AccountLink({ login, profile }: Props) {
   const user = useAuthStore((state) => state.user);
-
-  if (variant === "menu") {
-    const link = user ? profile : login;
-    return (
-      <Link
-        href={link.href}
-        className="me-auto flex h-11 items-center pe-4 text-[17px] font-medium text-brand-action"
-      >
-        {link.label}
-      </Link>
-    );
-  }
 
   if (user) {
     return (

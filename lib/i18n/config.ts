@@ -4,6 +4,12 @@ export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 
+/** Each language written in itself, for language pickers. */
+export const localeNames: Record<Locale, string> = {
+  en: "English",
+  fa: "فارسی",
+};
+
 const rtlLocales: readonly Locale[] = ["fa"];
 
 export const LOCALE_COOKIE = "NEXT_LOCALE";
