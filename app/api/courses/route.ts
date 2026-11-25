@@ -11,6 +11,7 @@ export async function GET(request: NextRequest) {
   }
 
   const result = queryCourses({
+    locale: params.get("locale") ?? undefined,
     search: params.get("search") ?? undefined,
     page: Number(params.get("page")) || undefined,
     pageSize: Number(params.get("pageSize")) || undefined,

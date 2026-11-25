@@ -1,0 +1,156 @@
+{
+  "hero": {
+    "title": "Car trouble? Scan it and follow the steps.",
+    "description": "{brand} is a diagnostic assistant for your phone. It finds out what is wrong, then walks you through the fix. Stuck? Ask the chatbot, or talk to a person.",
+    "primary": "Get the app",
+    "secondary": "See the courses"
+  },
+  "app": {
+    "title": "Everything you need when the car will not start.",
+    "counterTotal": "/ {total}",
+    "steps": {
+      "scan": {
+        "title": "Start with a scan",
+        "body": "Or pick your car model, or enter an error code."
+      },
+      "narrow": {
+        "title": "Narrow it down",
+        "body": "Engine, battery, brakes or something else. A few quick questions."
+      },
+      "fix": {
+        "title": "Fix it, step by step",
+        "body": "One clear instruction at a time, until it is sorted."
+      }
+    },
+    "chat": {
+      "title": "Just describe it. Even the noise.",
+      "body": "Tell the chatbot what you see, hear or smell. It asks the right follow-ups."
+    },
+    "support": {
+      "title": "Need a person? Talk to one.",
+      "body": "Message the support team directly, or buy credits to call them."
+    }
+  },
+  "screens": {
+    "scan": {
+      "title": "Check your car",
+      "action": "New check",
+      "model": "Model",
+      "code": "Code",
+      "scan": "Scan",
+      "finding": "Battery · check",
+      "manual": "Or enter it yourself",
+      "carModel": "Car model",
+      "errorCode": "Error code",
+      "start": "Start check"
+    },
+    "question": {
+      "progress": "Step 2 of 6",
+      "close": "Close",
+      "title": "What is the problem?",
+      "hint": "Pick the closest match.",
+      "engine": "Engine",
+      "battery": "Battery",
+      "brakes": "Brakes",
+      "other": "Something else",
+      "ask": "Not sure? Ask the assistant"
+    },
+    "step": {
+      "progress": "Step 3 of 6",
+      "close": "Close",
+      "title": "Check the battery terminals",
+      "body": "Look for white or green crust on the metal clamps. They should be clean and tight.",
+      "primary": "Found corrosion",
+      "secondary": "Looks fine"
+    },
+    "chat": {
+      "title": "Assistant",
+      "status": "Online",
+      "user": "There is a grinding noise when I brake.",
+      "question": "Does it happen every time, or only when you brake hard?",
+      "replies": [
+        "Every time",
+        "Only hard braking",
+        "Only when cold"
+      ],
+      "answer": "That usually points to worn brake pads. I can walk you through checking them.",
+      "start": "Start guided check",
+      "input": "Describe the problem"
+    },
+    "support": {
+      "title": "Support",
+      "credits": "12 credits",
+      "team": "Support team",
+      "available": "Available",
+      "greeting": "Hi! Tell me what is happening and I will help.",
+      "message": "Message the team",
+      "call": "Call",
+      "callNote": "Uses credits",
+      "buy": "Buy credits"
+    }
+  },
+  "courses": {
+    "title": "Learn it properly. Finish with a certificate.",
+    "body": "Video courses with an exam at the end. Complete a course and {brand} gives you a certificate.",
+    "points": [
+      "Video lessons at your own pace",
+      "Your progress is saved on every device",
+      "A certificate from {brand} when you complete a course"
+    ],
+    "browse": "Browse courses",
+    "player": {
+      "chapter": "Remove the caliper",
+      "lesson": "Replacing brake pads",
+      "position": "Lesson 4 of 12"
+    },
+    "card": {
+      "lessons": "{count} lessons",
+      "duration": "{hours} h {minutes} min",
+      "minutesOnly": "{minutes} min",
+      "minutesDigits": 2,
+      "preview": "Free preview",
+      "certificate": "Certificate included"
+    },
+    "empty": "Courses are on their way. Check back soon."
+  },
+  "company": {
+    "photo": "[Team or workshop photo]",
+    "title": "Built for the person standing next to the car.",
+    "body": "{brand} makes car repairs easier to understand, with an app that diagnoses the problem and courses that teach the skills behind it.",
+    "story": "[Add the company story here: who is behind {brand}, why it exists and where it is based.]"
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "question": "What does the app do?",
+        "answer": "It helps you find out what is wrong with your car. You scan it, enter its model or an error code, and answer a few questions. The app then guides you through the fix step by step."
+      },
+      {
+        "question": "Do I get a certificate from the courses?",
+        "answer": "Yes. When you complete a course, you receive a certificate from {brand}."
+      },
+      {
+        "question": "How does support work?",
+        "answer": "You can message the support team directly from the app. To speak to someone by phone, buy credits and use them for calls."
+      },
+      {
+        "question": "Do I need an account to take a course?",
+        "answer": "Yes. An account keeps your purchases and progress, so you can continue on any device."
+      }
+    ]
+  },
+  "download": {
+    "title": "Get {brand} before you need it.",
+    "stores": [
+      {
+        "label": "App Store",
+        "href": "#"
+      },
+      {
+        "label": "Google Play",
+        "href": "#"
+      }
+    ]
+  }
+}

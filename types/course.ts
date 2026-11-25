@@ -12,9 +12,17 @@ export type Course = {
   sessionsCount: number;
   rating: number;
   ratingCount: number;
+  /** Line illustration to show while a course has no cover photo. */
+  artwork: CourseArtworkName;
+  hasFreePreview: boolean;
+  hasCertificate: boolean;
 };
 
+export type CourseArtworkName = "engine" | "brakes" | "battery";
+
 export type CoursesQuery = {
+  /** Language of titles and descriptions. */
+  locale?: string;
   search?: string;
   page?: number;
   pageSize?: number;

@@ -8,10 +8,20 @@
     "teacher": "Placeholder Teacher",
     "price": 49,
     "currency": "USD",
-    "durationMinutes": 540,
-    "sessionsCount": 36,
+    "durationMinutes": 190,
+    "sessionsCount": 14,
     "rating": 4.8,
-    "ratingCount": 212
+    "ratingCount": 212,
+    "artwork": "engine",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "موتور و عیب‌یابی",
+        "shortDescription": "کدهای خطا را بخوانید، قطعه‌ی خراب را پیدا کنید و تعمیر را تأیید کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
   },
   {
     "id": "c2",
@@ -22,10 +32,20 @@
     "teacher": "Placeholder Teacher",
     "price": 39,
     "currency": "USD",
-    "durationMinutes": 420,
-    "sessionsCount": 28,
+    "durationMinutes": 160,
+    "sessionsCount": 12,
     "rating": 4.7,
-    "ratingCount": 138
+    "ratingCount": 138,
+    "artwork": "brakes",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "ترمز و تعلیق",
+        "shortDescription": "قطعات ترمز و تعلیق را بررسی، سرویس و تعویض کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
   },
   {
     "id": "c3",
@@ -36,9 +56,19 @@
     "teacher": "Placeholder Teacher",
     "price": 35,
     "currency": "USD",
-    "durationMinutes": 360,
-    "sessionsCount": 24,
+    "durationMinutes": 125,
+    "sessionsCount": 10,
     "rating": 4.6,
-    "ratingCount": 97
+    "ratingCount": 97,
+    "artwork": "battery",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "باتری و برق خودرو",
+        "shortDescription": "باتری، دینام و سیم‌کشی را بدون حدس زدن آزمایش کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
   }
 ]

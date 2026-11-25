@@ -49,12 +49,5 @@
     "terms": "Terms",
     "privacy": "Privacy",
     "copyright": "© 2026 {brand}"
-  },
-  "home": {
-    "title": "Base setup is ready",
-    "description": "This placeholder page proves the foundation works: locale routing, themes, fonts and the mock API.",
-    "coursesTitle": "Courses from the mock API",
-    "lessons": "lessons",
-    "minutes": "min"
   }
 }
