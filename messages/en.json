@@ -14,7 +14,15 @@
     "faq": "FAQ",
     "login": "Log in",
     "getApp": "Get the app",
-    "menu": "Menu"
+    "menu": "Menu",
+    "search": "Search courses",
+    "searchPlaceholder": "Search courses",
+    "profile": "Profile",
+    "basket": {
+      "empty": "Basket, empty",
+      "one": "Basket, {count} course",
+      "other": "Basket, {count} courses"
+    }
   },
   "theme": {
     "toggle": "Switch theme"

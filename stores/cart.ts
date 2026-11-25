@@ -1,0 +1,36 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+
+type CartState = {
+  /** Ids of the courses in the basket. Anyone can add; buying needs login. */
+  courseIds: string[];
+  add: (courseId: string) => void;
+  remove: (courseId: string) => void;
+  clear: () => void;
+};
+
+export const useCartStore = create<CartState>()(
+  persist(
+    (set) => ({
+      courseIds: [],
+      add: (courseId) =>
+        set((state) =>
+          state.courseIds.includes(courseId)
+            ? state
+            : { courseIds: [...state.courseIds, courseId] },
+        ),
+      remove: (courseId) =>
+        set((state) => ({
+          courseIds: state.courseIds.filter((id) => id !== courseId),
+        })),
+      clear: () => set({ courseIds: [] }),
+    }),
+    {
+      name: "cartech-cart",
+      partialize: (state) => ({ courseIds: state.courseIds }),
+      // Server HTML and the first client render must match (empty basket),
+      // so the saved basket is loaded after hydration by <StoreHydrator />.
+      skipHydration: true,
+    },
+  ),
+);

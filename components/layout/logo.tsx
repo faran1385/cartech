@@ -16,7 +16,7 @@ export function Logo({ locale, name, size = "md", className }: Props) {
     <Link
       href={localizedHref(locale)}
       className={cn(
-        "flex min-h-11 items-center font-bold ltr:tracking-[-0.03em]",
+        "flex min-h-11 items-center whitespace-nowrap font-bold ltr:tracking-[-0.03em]",
         size === "md" ? "text-[22px]" : "text-[20px]",
         className,
       )}

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { iconButtonClass } from "@/components/ui/icon-button";
+import { cn } from "@/lib/cn";
 import { LOCALE_COOKIE, locales, type Locale } from "@/lib/i18n/config";
 
 type Props = {
@@ -27,7 +29,7 @@ export function LanguageSwitcher({ locale, label }: Props) {
       onClick={() => {
         document.cookie = `${LOCALE_COOKIE}=${target}; path=/; max-age=31536000; samesite=lax`;
       }}
-      className="inline-flex h-11 items-center px-3 text-[15px] font-medium text-muted transition-colors hover:text-foreground"
+      className={cn(iconButtonClass, "px-3 text-[15px] font-medium")}
     >
       {locale.toUpperCase()}
     </Link>
