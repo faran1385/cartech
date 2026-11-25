@@ -24,6 +24,11 @@
   --error: #e45d68;
   --accent: #8b7cf6;
   --scrim: rgba(17, 19, 24, 0.4); /* dims the page behind overlays */
+  /* Product mockups. The video screen stays dark in both themes. */
+  --screen: #0b0d12;
+  --on-screen: #f4f6fa;
+  --screen-accent: #4d8dff;
+  --phone-shadow: 0 30px 60px -30px rgba(17, 19, 24, 0.35);
 }
 
 [data-theme="dark"] {
@@ -42,6 +47,7 @@
   --error: #f0717b;
   --accent: #a397ff;
   --scrim: rgba(0, 0, 0, 0.6);
+  --phone-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
   color-scheme: dark;
 }
 
@@ -61,6 +67,12 @@
   --color-error: var(--error);
   --color-accent: var(--accent);
   --color-scrim: var(--scrim);
+  --color-screen: var(--screen);
+  --color-on-screen: var(--on-screen);
+  --color-screen-accent: var(--screen-accent);
+  --shadow-phone: var(--phone-shadow);
+  --shadow-deck: 0 -6px 20px -10px rgba(17, 19, 24, 0.25);
+  --shadow-chip: 0 1px 3px rgba(17, 19, 24, 0.14);
   --font-sans: var(--app-font);
 }
 
@@ -166,6 +178,13 @@
   .search-bar,
   .search-scrim {
     animation: fade-in 160ms ease-out;
+  }
+
+  /* Phone mockups on mobile fade out where they are cut off. */
+  @media (max-width: 767px) {
+    .phone-crop {
+      mask-image: linear-gradient(to bottom, #000 66%, transparent);
+    }
   }
 
   /* No browser-drawn clear button or decoration in search fields. */

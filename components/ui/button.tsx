@@ -13,6 +13,8 @@ const variants = {
 const sizes = {
   md: "h-11 px-5 text-base",
   sm: "h-9 px-4 text-sm",
+  /** Landing page calls to action: 48px on mobile, 54px on desktop. */
+  lg: "h-12 rounded-md px-7 text-base md:h-[54px] md:text-[17px] md:font-bold",
 } as const;
 
 type BaseProps = {

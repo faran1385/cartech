@@ -19,7 +19,7 @@ function FooterNav({
 }) {
   return (
     <nav aria-label={title} className="flex min-w-[110px] flex-col md:min-w-[120px]">
-      <span className="pb-2 text-sm font-bold">{title}</span>
+      <span className="pb-2 text-[14px] font-bold">{title}</span>
       {links.map((link) => (
         <Link key={link.label} href={link.href} className={linkClass}>
           {link.label}
@@ -35,7 +35,7 @@ export function Footer({ locale, dict }: Props) {
   const f = dict.footer;
 
   return (
-    <footer className="mt-18 border-t border-border md:mt-0">
+    <footer className="mt-18 border-t border-border leading-[normal] md:mt-0">
       <Container className="flex flex-col gap-8 pt-10 pb-6 md:gap-12 md:pt-14 md:pb-8">
         <div className="flex flex-wrap justify-between gap-x-16 gap-y-10">
           <div className="flex max-w-[360px] flex-[1_1_280px] flex-col gap-3 md:gap-3.5">
@@ -73,7 +73,7 @@ export function Footer({ locale, dict }: Props) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border pt-5 text-sm text-muted md:gap-y-2 md:pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-border pt-5 text-[14px] text-muted md:gap-y-2 md:pt-6">
           <span>{f.copyright.replace("{brand}", dict.brand.name)}</span>
           <div className="flex flex-wrap gap-x-6 gap-y-1">
             <Link href="#" className={linkClass.replace("text-[15px] ", "")}>

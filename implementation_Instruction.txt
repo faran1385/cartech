@@ -195,7 +195,7 @@ Phase 0, foundation (before any page) [DONE on branch base: tokens, themes, font
   - ui primitives needed by the first page, Header and Footer
 
 Phase 1, UI for all pages (in this order, one page at a time):
-  1. Landing page (approved design v3, mobile and desktop)
+  1. Landing page (approved design v3, mobile and desktop) [UI done on feat/landing-ui]
   2. Auth: login, sign up
   3. Course catalog
   4. Course page

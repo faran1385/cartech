@@ -1,35 +1,52 @@
-import { Container } from "@/components/ui/container";
-import { getCourses } from "@/lib/data/courses";
-import { getDictionary, getLocale } from "@/lib/i18n/server";
+import type { Metadata } from "next";
+import { AppSection } from "@/components/landing/app-section";
+import { CompanySection } from "@/components/landing/company-section";
+import { CoursesSection } from "@/components/landing/courses-section";
+import { DownloadSection } from "@/components/landing/download-section";
+import { FaqSection } from "@/components/landing/faq-section";
+import { Hero } from "@/components/landing/hero";
+import { localizedHref } from "@/lib/i18n/config";
+import { getDictionary, getLandingContent, getLocale } from "@/lib/i18n/server";
 
-// Temporary page that proves the foundation works end to end.
-// Replaced by the real landing page in feat/landing-ui.
-export default async function HomePage() {
+export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const dict = await getDictionary(locale);
-  const { items } = await getCourses();
+  const { title, description } = dict.meta;
+  return {
+    description,
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      siteName: dict.brand.name,
+      locale: locale === "fa" ? "fa_IR" : "en_US",
+    },
+  };
+}
+
+/** Landing page, in the order the client asked for: app, courses, company, FAQ. */
+export default async function LandingPage() {
+  const locale = await getLocale();
+  const text = await getLandingContent(locale);
+  const home = localizedHref(locale);
 
   return (
-    <Container className="py-12 md:py-20">
-      <h1 className="text-[28px] font-bold md:text-5xl">{dict.home.title}</h1>
-      <p className="mt-4 max-w-xl text-muted">{dict.home.description}</p>
-
-      <h2 className="mt-12 text-2xl font-bold">{dict.home.coursesTitle}</h2>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {items.map((course) => (
-          <li
-            key={course.id}
-            className="rounded-xl border border-border bg-surface p-5"
-          >
-            <h3 className="text-lg font-bold">{course.title}</h3>
-            <p className="mt-2 text-sm text-muted">{course.shortDescription}</p>
-            <p className="tabular mt-4 text-sm">
-              {course.sessionsCount} {dict.home.lessons} ·{" "}
-              {course.durationMinutes} {dict.home.minutes}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </Container>
+    <div className="leading-[normal]">
+      <Hero
+        text={text.hero}
+        screens={text.screens}
+        appHref={`${home}#app`}
+        coursesHref={`${home}#courses`}
+      />
+      <AppSection locale={locale} text={text.app} screens={text.screens} />
+      <CoursesSection
+        locale={locale}
+        text={text.courses}
+        browseHref={localizedHref(locale, "/courses")}
+      />
+      <CompanySection text={text.company} />
+      <FaqSection text={text.faq} />
+      <DownloadSection text={text.download} />
+    </div>
   );
 }
