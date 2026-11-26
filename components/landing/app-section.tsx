@@ -6,6 +6,7 @@ import { FeatureCard } from "./feature-card";
 import { ChatScreen } from "./phones/chat-screen";
 import { QuestionScreen } from "./phones/question-screen";
 import { ScanScreen } from "./phones/scan-screen";
+import { ScreenAnimation } from "./phones/screen-animation";
 import { StepScreen } from "./phones/step-screen";
 import { SupportScreen } from "./phones/support-screen";
 import { StepCard } from "./step-card";
@@ -56,8 +57,10 @@ export function AppSection({ locale, text, screens }: Props) {
       </ol>
 
       <div className="flex flex-col gap-5 md:flex-row md:flex-wrap md:gap-6">
-        <FeatureCard {...text.chat}>
-          <ChatScreen text={screens.chat} />
+        <FeatureCard {...text.chat} windowClassName="[--crop-fade:84%]">
+          <ScreenAnimation scene="chat">
+            <ChatScreen text={screens.chat} />
+          </ScreenAnimation>
         </FeatureCard>
         <FeatureCard {...text.support} tone="tint">
           <SupportScreen text={screens.support} />

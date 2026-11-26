@@ -1,5 +1,5 @@
 /* Small pieces shared by the app screen mockups. */
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export function ScreenBar({ children }: { children: ReactNode }) {
@@ -129,12 +129,11 @@ export function StepProgress({ done, total }: { done: number; total: number }) {
 export function Bubble({
   from,
   children,
-}: {
-  from: "user" | "assistant";
-  children: ReactNode;
-}) {
+  ...props
+}: ComponentProps<"div"> & { from: "user" | "assistant" }) {
   return (
     <div
+      {...props}
       className={cn(
         "rounded-lg px-3.5 py-2.5 text-[13.5px] leading-[1.4] rtl:leading-[1.65]",
         from === "user"

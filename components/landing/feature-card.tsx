@@ -7,6 +7,7 @@ type Props = {
   body: string;
   /** Background: plain surface or the blue tint. */
   tone?: "surface" | "tint";
+  windowClassName?: string;
   children: ReactNode;
 };
 
@@ -14,6 +15,7 @@ export function FeatureCard({
   title,
   body,
   tone = "surface",
+  windowClassName,
   children,
 }: Props) {
   return (
@@ -31,7 +33,7 @@ export function FeatureCard({
           {body}
         </p>
       </div>
-      <ScreenWindow>{children}</ScreenWindow>
+      <ScreenWindow className={windowClassName}>{children}</ScreenWindow>
     </article>
   );
 }

@@ -21,6 +21,7 @@ Next.js version note: this repo runs Next.js 16.4.6 with Cache Components enable
 Small additions that are allowed because they solve a problem the stack above does not:
 - next-themes: dark/light mode without a flash on load.
 - clsx + tailwind-merge: one small cn() helper for conditional classes.
+- gsap: timeline animations (see section 3).
 Do not add any other library without asking.
 
 
@@ -40,7 +41,9 @@ Do not add any other library without asking.
 - Fonts: next/font/local only, display: swap, no external font links.
 - No layout shift: reserve space for images, video, phone mockups, and skeletons.
 - Heavy client code is loaded lazily with next/dynamic: video player, rich text editor, exam page logic, PDF/certificate preview. The landing page must ship almost no JS beyond the header menu, FAQ accordion, and theme toggle.
-- No large animation libraries. CSS transitions first. Respect prefers-reduced-motion.
+- CSS transitions first. GSAP is the one animation library, for multi-step scenes such as
+  the phone mockups. Load it with a dynamic import() when the scene gets near the viewport,
+  never in the first-load JS. Respect prefers-reduced-motion.
 - Static pages (landing, course list, course detail) should be statically rendered or ISR where possible. Dynamic only where the data is per-user (profile, player progress, exam).
 - Keep the first-load JS of the landing page small. Check with `next build` output and Lighthouse before calling a page done.
 - Add loading.tsx and error.tsx per route group (design instructions require meaningful loading, empty, and error states).

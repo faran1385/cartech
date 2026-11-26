@@ -1,0 +1,108 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
+/** Each scene is its own chunk and brings GSAP with it. */
+const scenes = {
+  chat: () => import("./scenes/chat"),
+};
+
+type Props = {
+  scene: keyof typeof scenes;
+  children: ReactNode;
+};
+
+/**
+ * Animates the phone screen inside it. Nothing is downloaded until the phone is
+ * near the viewport, it only plays while on screen, and it stays still for
+ * people who ask for reduced motion.
+ */
+export function ScreenAnimation({ scene, children }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    // The card's window is what cuts the phone off, so watch and measure that.
+    const crop = node?.closest<HTMLElement>(".phone-crop");
+    if (!node || !crop) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let context: { revert: () => void } | undefined;
+    let timeline: gsap.core.Timeline | undefined;
+    let near = false;
+    let visible = false;
+    let width = 0;
+    let run = 0;
+
+    const sync = () => timeline?.paused(!visible);
+
+    const stop = () => {
+      run += 1;
+      context?.revert();
+      context = timeline = undefined;
+    };
+
+    const build = async () => {
+      stop();
+      if (!near || motion.matches) return;
+      const current = run;
+      try {
+        const [{ createScene }, { gsap }] = await Promise.all([
+          scenes[scene](),
+          import("gsap"),
+          document.fonts.ready, // positions are measured from the text
+        ]);
+        if (current !== run) return;
+        context = gsap.context(() => {
+          timeline = createScene(node);
+        });
+        sync();
+      } catch {
+        // The still screen is complete on its own.
+      }
+    };
+
+    const nearby = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near = true;
+        nearby.disconnect();
+        void build();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    const onScreen = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.5;
+        sync();
+      },
+      { threshold: [0, 0.5] },
+    );
+    // A new width re-wraps the text, so the scene has to be measured again.
+    const resize = new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.width);
+      if (width && next !== width) void build();
+      width = next;
+    });
+    const onMotionChange = () => void build();
+
+    nearby.observe(crop);
+    onScreen.observe(crop);
+    resize.observe(crop);
+    motion.addEventListener("change", onMotionChange);
+
+    return () => {
+      nearby.disconnect();
+      onScreen.disconnect();
+      resize.disconnect();
+      motion.removeEventListener("change", onMotionChange);
+      stop();
+    };
+  }, [scene]);
+
+  return (
+    <div ref={ref} className="flex min-w-0 justify-center">
+      {children}
+    </div>
+  );
+}

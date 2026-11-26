@@ -88,8 +88,9 @@
 }
 
 [dir="rtl"] {
-  --app-font: var(--font-vazirmatn), var(--font-roboto), ui-sans-serif,
-    system-ui, sans-serif;
+  --app-font:
+    var(--font-vazirmatn), var(--font-roboto), ui-sans-serif, system-ui,
+    sans-serif;
 }
 
 @layer base {
@@ -183,7 +184,11 @@
   /* Phone mockups on mobile fade out where they are cut off. */
   @media (max-width: 767px) {
     .phone-crop {
-      mask-image: linear-gradient(to bottom, #000 66%, transparent);
+      mask-image: linear-gradient(
+        to bottom,
+        #000 var(--crop-fade, 66%),
+        transparent
+      );
     }
   }
 
