@@ -36,48 +36,42 @@ export function Caption({
   );
 }
 
-type OptionProps = {
-  children: ReactNode;
+type OptionProps = ComponentProps<"div"> & {
   icon?: ReactNode;
   /** Right-hand side in English, left-hand side in Farsi. */
   tail?: ReactNode;
   selected?: boolean;
-  className?: string;
 };
 
+/**
+ * The selected look hangs off data-selected, so a scene can pick an option by
+ * switching that attribute.
+ */
 export function ScreenOption({
   children,
   icon,
   tail,
-  selected,
+  selected = false,
   className,
+  ...props
 }: OptionProps) {
   return (
     <div
+      {...props}
+      data-selected={selected}
       className={cn(
-        "flex min-h-12 items-center gap-3 rounded-lg border border-border bg-background px-3.5 text-[14px] font-medium",
-        selected && "border-brand bg-brand-tint",
+        "group flex min-h-12 items-center gap-3 rounded-lg border border-border bg-background px-3.5 text-[14px] font-medium transition-colors data-[selected=true]:border-brand data-[selected=true]:bg-brand-tint",
         className,
       )}
     >
       {icon && (
-        <span
-          className={cn(
-            "flex size-[30px] flex-none items-center justify-center rounded-[9px] bg-surface",
-            selected && "bg-brand-action text-on-brand",
-          )}
-        >
+        <span className="flex size-[30px] flex-none items-center justify-center rounded-[9px] bg-surface transition-colors group-data-[selected=true]:bg-brand-action group-data-[selected=true]:text-on-brand">
           {icon}
         </span>
       )}
       {children}
       {tail && (
-        <span
-          className={cn(
-            "ms-auto flex text-muted",
-            selected && "text-brand-action",
-          )}
-        >
+        <span className="ms-auto flex text-muted group-data-[selected=true]:text-brand-action">
           {tail}
         </span>
       )}
@@ -108,17 +102,33 @@ export function ScreenButton({
 }
 
 /** Segmented progress bar for the guided steps. */
-export function StepProgress({ done, total }: { done: number; total: number }) {
+export function StepProgress({
+  done,
+  total,
+  nextProps,
+}: {
+  done: number;
+  total: number;
+  /** Adds a hidden fill to the next segment, for a scene to grow. */
+  nextProps?: ComponentProps<"span"> & Record<`data-${string}`, string>;
+}) {
   return (
     <div className="flex h-[5px] flex-none gap-1">
       {Array.from({ length: total }, (_, index) => (
         <span
           key={index}
           className={cn(
-            "flex-1 rounded-[3px]",
+            "flex-1 overflow-hidden rounded-[3px]",
             index < done ? "bg-brand" : "bg-border",
           )}
-        />
+        >
+          {nextProps && index === done && (
+            <span
+              {...nextProps}
+              className="invisible block h-full bg-brand opacity-0"
+            />
+          )}
+        </span>
       ))}
     </div>
   );

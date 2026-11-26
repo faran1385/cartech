@@ -46,6 +46,7 @@
     },
     "question": {
       "progress": "Step 2 of 6",
+      "nextProgress": "Step 3 of 6",
       "close": "Close",
       "title": "What is the problem?",
       "hint": "Pick the closest match.",

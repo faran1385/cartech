@@ -31,7 +31,12 @@ export function AppSection({ locale, text, screens }: Props) {
     },
     {
       ...text.steps.narrow,
-      screen: <QuestionScreen text={screens.question} />,
+      screen: (
+        <ScreenAnimation scene="question">
+          <QuestionScreen text={screens.question} />
+        </ScreenAnimation>
+      ),
+      windowClassName: "[--crop-fade:84%]",
     },
     { ...text.steps.fix, screen: <StepScreen text={screens.step} /> },
   ];

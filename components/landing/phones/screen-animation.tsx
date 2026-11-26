@@ -21,6 +21,7 @@ function isCovered(element: HTMLElement) {
 /** Each scene is its own chunk and brings GSAP with it. */
 const scenes = {
   chat: () => import("./scenes/chat"),
+  question: () => import("./scenes/question"),
   scan: () => import("./scenes/scan"),
   support: () => import("./scenes/support"),
 };
