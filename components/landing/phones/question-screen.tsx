@@ -71,7 +71,9 @@ export function QuestionScreen({ text, className }: Props) {
       >
         {text.other}
       </ScreenOption>
-      <Caption className="pt-1.5 text-center">{text.ask}</Caption>
+      <div data-question="option" className="flex justify-center pt-1.5">
+        <Caption>{text.ask}</Caption>
+      </div>
     </PhoneFrame>
   );
 }

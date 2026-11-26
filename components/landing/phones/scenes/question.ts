@@ -19,6 +19,14 @@ export const createScene: CreateScene = (root) => {
   const rtl = getComputedStyle(root).direction === "rtl";
   // Options come in from the end side; the bar grows from the start side.
   const from = rtl ? -32 : 32;
+  // How far each one has to fall to leave the part of the phone that shows.
+  const cropBottom = root
+    .closest(".phone-crop")!
+    .getBoundingClientRect().bottom;
+  const drops = Array.from(
+    options,
+    (option) => cropBottom - option.getBoundingClientRect().top,
+  );
 
   gsap.set(options, { autoAlpha: 0, x: from });
   gsap.set(check, { autoAlpha: 0, scale: 0 });
@@ -60,12 +68,19 @@ export const createScene: CreateScene = (root) => {
       { autoAlpha: 1, y: 0, duration: 0.3, immediateRender: false },
       "<0.1",
     )
-    // Hold on the answer, then reset for the next round.
+    // A short look at the answer, then everything drops out, lowest first, so
+    // the next round can bring it back in.
     .to(
-      [...options, fill, nextProgress],
-      { autoAlpha: 0, duration: 0.4 },
-      "+=2",
+      options,
+      {
+        y: (index) => drops[index],
+        duration: 0.55,
+        ease: "power2.in",
+        stagger: { each: 0.08, from: "end" },
+      },
+      "+=1.1",
     )
+    .to([fill, nextProgress], { autoAlpha: 0, duration: 0.3 }, "<0.3")
     .to(progress, { autoAlpha: 1, y: 0, duration: 0.3 }, "<0.2");
 
   // The markup ships with the answer already picked; start without it.

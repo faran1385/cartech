@@ -15,13 +15,29 @@ export const createScene: CreateScene = (root) => {
   const answer = find("answer");
   const start = find("start");
   const typing = find("typing");
-  const chips = Array.from(replies.children);
+  const chips = Array.from(replies.children) as HTMLElement[];
+  const [choice, ...otherChips] = chips;
 
   const room = visibleRoom(root, viewport);
+  // Once a reply is chosen the others leave, and the row closes up by this much.
+  const saved = replies.offsetHeight - choice.offsetHeight;
+  const chipTop = replies.offsetTop;
+  const chipBottom = chipTop + choice.offsetHeight;
 
-  /** How far the conversation scrolls up so this element can be read. */
-  const scrollFor = (element: HTMLElement) =>
-    Math.min(0, room - element.offsetTop - element.offsetHeight);
+  /** How far the conversation scrolls up so content ending here can be read. */
+  const scrollFor = (bottom: number) => Math.min(0, room - bottom);
+  const bottomOf = (element: HTMLElement) =>
+    element.offsetTop + element.offsetHeight;
+
+  /**
+   * The same once the row has closed up. The chosen reply is never left half
+   * under the title bar: it stays whole, or scrolls away completely.
+   */
+  const scrollAfterChoice = (bottom: number) => {
+    const y = scrollFor(bottom - saved);
+    const cutsChip = -y > chipTop && -y < chipBottom;
+    return cutsChip ? -chipBottom : y;
+  };
 
   const corners = bubbleCorners(root);
 
@@ -40,23 +56,18 @@ export const createScene: CreateScene = (root) => {
     defaults: { duration: 0.45, ease: "power3.out" },
   });
 
-  const scrollTo = (element: HTMLElement, position?: string) =>
-    timeline.to(
-      track,
-      { y: scrollFor(element), duration: 0.6, ease: "power2.inOut" },
-      position,
-    );
+  const scrollTo = (y: number, position?: string) =>
+    timeline.to(track, { y, duration: 0.6, ease: "power2.inOut" }, position);
 
-  const show = (element: HTMLElement, position?: string) => {
-    scrollTo(element, position);
+  const show = (element: HTMLElement, y: number, position?: string) => {
+    scrollTo(y, position);
     timeline.to(element, { autoAlpha: 1, y: 0, scale: 1 }, "<0.1");
   };
 
   /** Three bouncing dots in the spot where the next message will land. */
-  const think = (next: HTMLElement) => {
-    const bottom = next.offsetTop + typing.offsetHeight;
-    timeline.set(typing, { top: next.offsetTop }, "+=0.35").to(track, {
-      y: Math.min(0, room - bottom),
+  const think = (top: number, y: number) => {
+    timeline.set(typing, { top }, "+=0.35").to(track, {
+      y,
       duration: 0.45,
       ease: "power2.inOut",
     });
@@ -64,23 +75,32 @@ export const createScene: CreateScene = (root) => {
   };
 
   timeline.to({}, { duration: 0.3 });
-  show(user);
+  show(user, scrollFor(bottomOf(user)));
 
-  think(question);
-  show(question, ">");
+  think(
+    question.offsetTop,
+    scrollFor(question.offsetTop + typing.offsetHeight),
+  );
+  show(question, scrollFor(bottomOf(question)), ">");
   timeline.to(chips, { autoAlpha: 1, y: 0, stagger: 0.08 }, ">-0.1");
-  scrollTo(replies, "<");
+  scrollTo(scrollFor(bottomOf(replies)), "<");
 
   // The first reply gets tapped.
-  const choice = chips[0];
   timeline
     .to(choice, { scale: 0.92, duration: 0.14, ease: "power2.in" }, "+=0.8")
     .set(choice, { attr: { "data-selected": "true" } })
-    .to(choice, { scale: 1, duration: 0.35, ease: "back.out(3)" });
+    .to(choice, { scale: 1, duration: 0.35, ease: "back.out(3)" })
+    .to(otherChips, { autoAlpha: 0, duration: 0.25 }, "+=0.1")
+    .to(
+      replies,
+      { height: choice.offsetHeight, duration: 0.35, ease: "power2.inOut" },
+      "<0.1",
+    );
 
-  think(answer);
-  show(answer, ">");
-  show(start, "+=0.25");
+  const answerTop = answer.offsetTop - saved;
+  think(answerTop, scrollAfterChoice(answer.offsetTop + typing.offsetHeight));
+  show(answer, scrollAfterChoice(bottomOf(answer)), ">");
+  show(start, scrollAfterChoice(bottomOf(start)), "+=0.25");
 
   // Hold on the finished conversation, then clear it for the next round.
   timeline.to(track, { autoAlpha: 0, duration: 0.4 }, "+=2");

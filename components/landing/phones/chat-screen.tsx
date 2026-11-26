@@ -28,7 +28,10 @@ export function ChatScreen({ text, className }: Props) {
       </ScreenBar>
 
       {/* The data-chat hooks drive the animation in scenes/chat.ts. */}
-      <div data-chat="viewport" className="min-h-0 flex-1 overflow-hidden">
+      <div
+        data-chat="viewport"
+        className="-mx-4 min-h-0 flex-1 overflow-hidden px-4"
+      >
         <div data-chat="track" className="relative flex flex-col gap-3">
           <Bubble from="user" data-chat="user">
             {text.user}

@@ -47,7 +47,7 @@ export function StepScreen({ text, className }: Props) {
 
       <div
         data-step="viewport"
-        className="flex min-h-0 flex-1 flex-col overflow-hidden"
+        className="-mx-4 flex min-h-0 flex-1 flex-col overflow-hidden px-4"
       >
         <div
           data-step="track"

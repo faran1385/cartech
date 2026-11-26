@@ -31,7 +31,7 @@ export function SupportScreen({ text, className }: Props) {
           Without it the screen shows the menu; the conversation is hidden. */}
       <div
         data-support="viewport"
-        className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
+        className="relative -mx-4 flex min-h-0 flex-1 flex-col overflow-hidden px-4"
       >
         <div
           data-support="track"
@@ -98,7 +98,7 @@ export function SupportScreen({ text, className }: Props) {
 
         <div
           data-support="composer"
-          className="invisible absolute inset-x-0 top-0 flex h-11 items-center gap-2 rounded-[22px] border border-border bg-background ps-4 pe-1.5 text-[13.5px] opacity-0"
+          className="invisible absolute inset-x-4 top-0 flex h-11 items-center gap-2 rounded-[22px] border border-border bg-background ps-4 pe-1.5 text-[13.5px] opacity-0"
         >
           {/* Aligned to the end, so a long draft scrolls like a real field. */}
           <span className="flex min-w-0 flex-1 justify-end overflow-hidden whitespace-nowrap">
