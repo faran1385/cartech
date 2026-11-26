@@ -7,6 +7,7 @@ import {
   ScreenOption,
   ScreenTitle,
   StatusDot,
+  TypingDots,
 } from "./parts";
 import { PhoneFrame } from "./phone-frame";
 
@@ -58,17 +59,7 @@ export function ChatScreen({ text, className }: Props) {
               {text.start}
             </ScreenOption>
           </div>
-          <span
-            data-chat="typing"
-            className="invisible absolute start-0 flex h-9 items-center gap-1.5 rounded-lg rounded-es-[4px] bg-surface px-3.5 opacity-0"
-          >
-            {[0, 1, 2].map((dot) => (
-              <span
-                key={dot}
-                className="size-1.5 rounded-full bg-muted opacity-40"
-              />
-            ))}
-          </span>
+          <TypingDots data-chat="typing" />
         </div>
       </div>
 

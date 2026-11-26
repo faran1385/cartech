@@ -68,11 +68,7 @@
       "status": "Online",
       "user": "There is a grinding noise when I brake.",
       "question": "Does it happen every time, or only when you brake hard?",
-      "replies": [
-        "Every time",
-        "Only hard braking",
-        "Only when cold"
-      ],
+      "replies": ["Every time", "Only hard braking", "Only when cold"],
       "answer": "That usually points to worn brake pads. I can walk you through checking them.",
       "start": "Start guided check",
       "input": "Describe the problem"
@@ -86,7 +82,10 @@
       "message": "Message the team",
       "call": "Call",
       "callNote": "Uses credits",
-      "buy": "Buy credits"
+      "buy": "Buy credits",
+      "input": "Write a message",
+      "reply": "It clicks but will not start.",
+      "answer": "That sounds like the battery. Is it more than three years old?"
     }
   },
   "courses": {

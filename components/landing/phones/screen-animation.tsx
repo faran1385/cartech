@@ -5,6 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 /** Each scene is its own chunk and brings GSAP with it. */
 const scenes = {
   chat: () => import("./scenes/chat"),
+  support: () => import("./scenes/support"),
 };
 
 type Props = {

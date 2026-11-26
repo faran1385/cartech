@@ -89,13 +89,11 @@ export function ScreenButton({
   children,
   variant = "primary",
   className,
-}: {
-  children: ReactNode;
-  variant?: "primary" | "secondary";
-  className?: string;
-}) {
+  ...props
+}: ComponentProps<"div"> & { variant?: "primary" | "secondary" }) {
   return (
     <div
+      {...props}
       className={cn(
         "flex h-[46px] flex-none items-center justify-center rounded-md text-[14px] font-bold",
         variant === "primary"
@@ -129,6 +127,7 @@ export function StepProgress({ done, total }: { done: number; total: number }) {
 export function Bubble({
   from,
   children,
+  className,
   ...props
 }: ComponentProps<"div"> & { from: "user" | "assistant" }) {
   return (
@@ -139,10 +138,28 @@ export function Bubble({
         from === "user"
           ? "max-w-[84%] self-end rounded-ee-[4px] bg-brand-action text-on-brand"
           : "max-w-[90%] self-start rounded-es-[4px] bg-surface",
+        className,
       )}
     >
       {children}
     </div>
+  );
+}
+
+/** "Someone is typing", hidden until a scene shows it. */
+export function TypingDots({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      {...props}
+      className={cn(
+        "invisible absolute start-0 flex h-9 items-center gap-1.5 rounded-lg rounded-es-[4px] bg-surface px-3.5 opacity-0",
+        className,
+      )}
+    >
+      {[0, 1, 2].map((dot) => (
+        <span key={dot} className="size-1.5 rounded-full bg-muted opacity-40" />
+      ))}
+    </span>
   );
 }
 

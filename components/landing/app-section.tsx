@@ -62,8 +62,14 @@ export function AppSection({ locale, text, screens }: Props) {
             <ChatScreen text={screens.chat} />
           </ScreenAnimation>
         </FeatureCard>
-        <FeatureCard {...text.support} tone="tint">
-          <SupportScreen text={screens.support} />
+        <FeatureCard
+          {...text.support}
+          tone="tint"
+          windowClassName="[--crop-fade:84%]"
+        >
+          <ScreenAnimation scene="support">
+            <SupportScreen text={screens.support} />
+          </ScreenAnimation>
         </FeatureCard>
       </div>
     </section>
