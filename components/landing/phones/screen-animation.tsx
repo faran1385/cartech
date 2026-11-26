@@ -23,6 +23,7 @@ const scenes = {
   chat: () => import("./scenes/chat"),
   question: () => import("./scenes/question"),
   scan: () => import("./scenes/scan"),
+  step: () => import("./scenes/step"),
   support: () => import("./scenes/support"),
 };
 

@@ -27,7 +27,6 @@ export function AppSection({ locale, text, screens }: Props) {
           <ScanScreen text={screens.scan} />
         </ScreenAnimation>
       ),
-      windowClassName: "[--crop-fade:84%]",
     },
     {
       ...text.steps.narrow,
@@ -36,9 +35,15 @@ export function AppSection({ locale, text, screens }: Props) {
           <QuestionScreen text={screens.question} />
         </ScreenAnimation>
       ),
-      windowClassName: "[--crop-fade:84%]",
     },
-    { ...text.steps.fix, screen: <StepScreen text={screens.step} /> },
+    {
+      ...text.steps.fix,
+      screen: (
+        <ScreenAnimation scene="step">
+          <StepScreen text={screens.step} />
+        </ScreenAnimation>
+      ),
+    },
   ];
   const counterTotal = text.counterTotal.replace(
     "{total}",
@@ -63,9 +68,6 @@ export function AppSection({ locale, text, screens }: Props) {
             counterTotal={counterTotal}
             title={step.title}
             body={step.body}
-            windowClassName={
-              "windowClassName" in step ? step.windowClassName : undefined
-            }
           >
             {step.screen}
           </StepCard>
@@ -73,16 +75,12 @@ export function AppSection({ locale, text, screens }: Props) {
       </ol>
 
       <div className="flex flex-col gap-5 md:flex-row md:flex-wrap md:gap-6">
-        <FeatureCard {...text.chat} windowClassName="[--crop-fade:84%]">
+        <FeatureCard {...text.chat}>
           <ScreenAnimation scene="chat">
             <ChatScreen text={screens.chat} />
           </ScreenAnimation>
         </FeatureCard>
-        <FeatureCard
-          {...text.support}
-          tone="tint"
-          windowClassName="[--crop-fade:84%]"
-        >
+        <FeatureCard {...text.support} tone="tint">
           <ScreenAnimation scene="support">
             <SupportScreen text={screens.support} />
           </ScreenAnimation>

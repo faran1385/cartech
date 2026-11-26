@@ -62,7 +62,12 @@
       "title": "Check the battery terminals",
       "body": "Look for white or green crust on the metal clamps. They should be clean and tight.",
       "primary": "Found corrosion",
-      "secondary": "Looks fine"
+      "secondary": "Looks fine",
+      "nextProgress": "Step 4 of 6",
+      "nextTitle": "Clean the terminals",
+      "nextBody": "With the engine off, remove the black clamp first. Then brush the metal until it is clean.",
+      "nextPrimary": "Done",
+      "nextSecondary": "I need help"
     },
     "chat": {
       "title": "Assistant",
