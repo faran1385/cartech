@@ -2,9 +2,26 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+/**
+ * In the mobile deck a later card slides over an earlier one, which still counts
+ * as on screen. True once the next card reaches the middle of this phone.
+ */
+function isCovered(element: HTMLElement) {
+  const next = element.closest("li")?.nextElementSibling;
+  if (!next) return false;
+
+  const own = element.getBoundingClientRect();
+  const over = next.getBoundingClientRect();
+  // Side by side on desktop, so nothing overlaps there.
+  const overlaps = over.left < own.right && over.right > own.left;
+
+  return overlaps && over.top < own.top + own.height / 2;
+}
+
 /** Each scene is its own chunk and brings GSAP with it. */
 const scenes = {
   chat: () => import("./scenes/chat"),
+  scan: () => import("./scenes/scan"),
   support: () => import("./scenes/support"),
 };
 
@@ -15,8 +32,8 @@ type Props = {
 
 /**
  * Animates the phone screen inside it. Nothing is downloaded until the phone is
- * near the viewport, it only plays while on screen, and it stays still for
- * people who ask for reduced motion.
+ * near the viewport, it only plays while on screen and uncovered, and it stays
+ * still for people who ask for reduced motion.
  */
 export function ScreenAnimation({ scene, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -35,7 +52,7 @@ export function ScreenAnimation({ scene, children }: Props) {
     let width = 0;
     let run = 0;
 
-    const sync = () => timeline?.paused(!visible);
+    const sync = () => timeline?.paused(!visible || isCovered(crop));
 
     const stop = () => {
       run += 1;
@@ -86,17 +103,23 @@ export function ScreenAnimation({ scene, children }: Props) {
       width = next;
     });
     const onMotionChange = () => void build();
+    // Covering happens while scrolling, which the observers do not report.
+    const onScroll = () => {
+      if (visible) sync();
+    };
 
     nearby.observe(crop);
     onScreen.observe(crop);
     resize.observe(crop);
     motion.addEventListener("change", onMotionChange);
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       nearby.disconnect();
       onScreen.disconnect();
       resize.disconnect();
       motion.removeEventListener("change", onMotionChange);
+      window.removeEventListener("scroll", onScroll);
       stop();
     };
   }, [scene]);

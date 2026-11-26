@@ -20,7 +20,15 @@ type Props = {
 /** The app: three guided steps, then the chatbot and human support. */
 export function AppSection({ locale, text, screens }: Props) {
   const steps = [
-    { ...text.steps.scan, screen: <ScanScreen text={screens.scan} /> },
+    {
+      ...text.steps.scan,
+      screen: (
+        <ScreenAnimation scene="scan">
+          <ScanScreen text={screens.scan} />
+        </ScreenAnimation>
+      ),
+      windowClassName: "[--crop-fade:84%]",
+    },
     {
       ...text.steps.narrow,
       screen: <QuestionScreen text={screens.question} />,
@@ -50,6 +58,9 @@ export function AppSection({ locale, text, screens }: Props) {
             counterTotal={counterTotal}
             title={step.title}
             body={step.body}
+            windowClassName={
+              "windowClassName" in step ? step.windowClassName : undefined
+            }
           >
             {step.screen}
           </StepCard>

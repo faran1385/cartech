@@ -14,6 +14,7 @@ type Props = {
   counterTotal: string;
   title: string;
   body: string;
+  windowClassName?: string;
   children: ReactNode;
 };
 
@@ -27,6 +28,7 @@ export function StepCard({
   counterTotal,
   title,
   body,
+  windowClassName,
   children,
 }: Props) {
   const number = formatNumber(locale, index + 1);
@@ -61,7 +63,7 @@ export function StepCard({
           </p>
         </div>
       </div>
-      <ScreenWindow>{children}</ScreenWindow>
+      <ScreenWindow className={windowClassName}>{children}</ScreenWindow>
     </li>
   );
 }
