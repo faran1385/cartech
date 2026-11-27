@@ -12,7 +12,7 @@ type Props = {
   label: string;
 };
 
-/** Shows the current language code (EN / FA) like the design; clicking switches to the other language. */
+/** Shows the code of the language a click switches to: FA on English pages, EN on Farsi ones. */
 export function LanguageSwitcher({ locale, label }: Props) {
   const pathname = usePathname();
   const target = locales.find((l) => l !== locale) ?? locale;
@@ -25,7 +25,7 @@ export function LanguageSwitcher({ locale, label }: Props) {
       onClick={() => rememberLocale(target)}
       className={cn(iconButtonClass, "px-3 text-[15px] font-medium")}
     >
-      {locale.toUpperCase()}
+      {target.toUpperCase()}
     </Link>
   );
 }
