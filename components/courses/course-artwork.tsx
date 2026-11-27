@@ -41,7 +41,8 @@ const drawings: Record<CourseArtworkName, ReactNode> = {
 /** Line illustration at the top of a course card. */
 export function CourseArtwork({ name }: { name: CourseArtworkName }) {
   return (
-    <div className="flex h-[148px] items-center justify-center bg-surface text-brand-action md:h-[220px]">
+    // 16:9 at every width, the shape a real cover photo will use (e.g. 1280x720).
+    <div className="relative aspect-video w-full flex-none bg-surface text-brand-action">
       <svg
         viewBox="0 0 120 120"
         fill="none"
@@ -49,7 +50,7 @@ export function CourseArtwork({ name }: { name: CourseArtworkName }) {
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="size-[104px] md:size-[120px]"
+        className="absolute inset-0 m-auto h-[68%] w-full"
         aria-hidden
       >
         {/* The battery was drawn on a shorter canvas; centre it. */}

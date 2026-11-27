@@ -41,6 +41,9 @@ Do not add any other library without asking.
 - Fonts: next/font/local only, display: swap, no external font links.
 - No layout shift: reserve space for images, video, phone mockups, and skeletons.
 - Heavy client code is loaded lazily with next/dynamic: video player, rich text editor, exam page logic, PDF/certificate preview. The landing page must ship almost no JS beyond the header menu, FAQ accordion, and theme toggle.
+- Smooth scrolling: Lenis, only in components/layout/smooth-scroll.tsx. It loads when the
+  browser is idle and only for mouse/trackpad; touch keeps native scrolling. Anything that
+  scrolls on its own inside an overlay needs data-lenis-prevent.
 - CSS transitions first. GSAP is the one animation library, for multi-step scenes such as
   the phone mockups. Load it with a dynamic import() when the scene gets near the viewport,
   never in the first-load JS. Respect prefers-reduced-motion.

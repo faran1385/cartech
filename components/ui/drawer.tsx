@@ -84,7 +84,11 @@ export function DrawerHeader({ title, closeLabel, onClose }: HeaderProps) {
 /** The scrolling middle part. */
 export function DrawerBody({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+    // data-lenis-prevent: scrolls natively while the page's smooth scroll is stopped.
+    <div
+      data-lenis-prevent
+      className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3"
+    >
       {children}
     </div>
   );
