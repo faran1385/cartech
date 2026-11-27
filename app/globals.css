@@ -187,6 +187,23 @@
     translate: calc(var(--segment) * (-100% - 0.25rem)) 0;
   }
 
+  /* Smooth scrolling (Lenis). autoToggle follows the scroll locks below, and
+     the transition is how it notices them. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis-autoToggle {
+    transition-property: overflow;
+    transition-duration: 1ms;
+    transition-behavior: allow-discrete;
+  }
+
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
   /* Mobile search: the bar and the dimmed page fade in. */
   .search-bar,
   .search-scrim {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { StoreHydrator } from "@/components/layout/store-hydrator";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { getDir, locales } from "@/lib/i18n/config";
@@ -58,6 +59,7 @@ export default async function RootLayout({
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
           <StoreHydrator />
+          <SmoothScroll />
           <Header locale={locale} dict={dict} />
           <main className="flex-1">{children}</main>
           <Footer locale={locale} dict={dict} />
