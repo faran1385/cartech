@@ -38,7 +38,7 @@ export function CourseCard({ course, locale, labels, className }: Props) {
       )}
     >
       <CourseArtwork name={course.artwork} />
-      <div className="flex flex-col gap-3 px-5 pt-[18px] pb-5 md:p-6">
+      <div className="flex flex-1 flex-col gap-3 px-5 pt-[18px] pb-5 md:p-6">
         <h3 className="text-[18px] leading-[1.25] font-bold ltr:tracking-[-0.01em] rtl:leading-[1.5] md:text-[22px] md:leading-[normal] md:ltr:tracking-[-0.02em]">
           {course.title}
         </h3>
@@ -52,30 +52,33 @@ export function CourseCard({ course, locale, labels, className }: Props) {
             </span>
           )}
         </div>
-        {/* One mark per lesson; the first is the free preview. */}
-        <div aria-hidden className="flex h-1 gap-[3px]">
-          {Array.from({ length: course.sessionsCount }, (_, index) => (
-            <span
-              key={index}
-              className={cn(
-                "flex-1 rounded-[2px]",
-                index === 0 && course.hasFreePreview
-                  ? "bg-brand-action"
-                  : "bg-border",
-              )}
-            />
-          ))}
+        {/* Pinned to the bottom, so these line up across cards of equal height. */}
+        <div className="mt-auto flex flex-col gap-3">
+          {/* One mark per lesson; the first is the free preview. */}
+          <div aria-hidden className="flex h-1 gap-[3px]">
+            {Array.from({ length: course.sessionsCount }, (_, index) => (
+              <span
+                key={index}
+                className={cn(
+                  "flex-1 rounded-[2px]",
+                  index === 0 && course.hasFreePreview
+                    ? "bg-brand-action"
+                    : "bg-border",
+                )}
+              />
+            ))}
+          </div>
+          {course.hasCertificate && (
+            <span className="flex items-center gap-2 text-[14px] font-medium text-muted">
+              <Award
+                className="size-[18px] text-brand-action"
+                strokeWidth={1.75}
+                aria-hidden
+              />
+              {labels.certificate}
+            </span>
+          )}
         </div>
-        {course.hasCertificate && (
-          <span className="flex items-center gap-2 text-[14px] font-medium text-muted">
-            <Award
-              className="size-[18px] text-brand-action"
-              strokeWidth={1.75}
-              aria-hidden
-            />
-            {labels.certificate}
-          </span>
-        )}
       </div>
     </Link>
   );

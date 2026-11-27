@@ -5,10 +5,15 @@ import {
 import { getCourses } from "@/lib/data/courses";
 import type { Locale } from "@/lib/i18n/config";
 
-const listClass = "flex flex-col gap-4 md:flex-row md:flex-wrap md:gap-6";
-/** The first card is a little wider than the other two on desktop. */
+/**
+ * Equal cards: one column on phones, two from 560px, three from 1024px.
+ * auto-rows-fr gives every row the height of the tallest card.
+ */
+const listClass =
+  "grid auto-rows-fr grid-cols-1 gap-4 min-[560px]:grid-cols-4 md:gap-6 lg:grid-cols-3";
+/** In two columns a card left alone on the last row sits in the middle. */
 const itemClass =
-  "flex flex-col md:min-w-0 md:flex-[1_1_280px] md:first:flex-[1.3_1_340px]";
+  "flex min-w-0 flex-col min-[560px]:col-span-2 min-[560px]:max-lg:[&:last-child:nth-child(odd)]:col-start-2 lg:col-span-1";
 
 type Props = {
   locale: Locale;
