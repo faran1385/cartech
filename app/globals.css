@@ -175,6 +175,18 @@
     }
   }
 
+  /* Segmented control highlight: --segment is the index of the chosen option. */
+  .segment-indicator {
+    translate: calc(var(--segment) * (100% + 0.25rem)) 0;
+    /* !important beats the "no transitions" rule next-themes adds while the
+       theme changes, which is exactly when this has to move. */
+    transition: translate 320ms cubic-bezier(0.32, 0.72, 0, 1) !important;
+  }
+
+  [dir="rtl"] .segment-indicator {
+    translate: calc(var(--segment) * (-100% - 0.25rem)) 0;
+  }
+
   /* Mobile search: the bar and the dimmed page fade in. */
   .search-bar,
   .search-scrim {

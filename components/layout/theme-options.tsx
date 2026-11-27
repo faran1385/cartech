@@ -2,12 +2,12 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useId, useSyncExternalStore } from "react";
+import { useId, type CSSProperties } from "react";
 import {
-  segmentedActiveClass,
   segmentedItemClass,
   segmentedTrackClass,
 } from "@/components/ui/segmented";
+import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/cn";
 
 const options = [
@@ -20,34 +20,40 @@ type Props = {
   labels: { label: string; light: string; dark: string; system: string };
 };
 
-const noopSubscribe = () => () => {};
-
 /** Light / Dark / System. The saved theme is only known on the client. */
 export function ThemeOptions({ labels }: Props) {
   const { theme, setTheme } = useTheme();
   // Next keeps previous pages in the DOM, so the radio group name must be unique.
   const name = useId();
-  const hydrated = useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false,
-  );
+  const hydrated = useHydrated();
+  const active = hydrated
+    ? options.findIndex((option) => option.value === theme)
+    : -1;
 
   return (
     <div
       role="radiogroup"
       aria-label={labels.label}
-      className={segmentedTrackClass}
+      className={cn(segmentedTrackClass, "relative")}
     >
-      {options.map(({ value, icon: Icon }) => {
-        const checked = hydrated && theme === value;
+      {/* One highlight that slides to the chosen option. Mounted only once the
+          theme is known, so it appears in place instead of sliding in. */}
+      {active >= 0 && (
+        <span
+          aria-hidden
+          className="segment-indicator absolute inset-y-1 start-1 w-[calc((100%-1rem)/3)] rounded-[9px] border border-border bg-elevated"
+          style={{ "--segment": active } as CSSProperties}
+        />
+      )}
+      {options.map(({ value, icon: Icon }, index) => {
+        const checked = index === active;
         return (
           <label
             key={value}
             className={cn(
               segmentedItemClass,
               "relative has-focus-visible:outline-2 has-focus-visible:outline-brand",
-              checked && segmentedActiveClass,
+              checked && "text-foreground",
             )}
           >
             <input
