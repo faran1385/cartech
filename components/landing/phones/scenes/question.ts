@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { zoomOf } from "./shared";
 import type { CreateScene } from "./types";
 
 /** The answers arrive, "Battery" is tapped and the check moves on a step. */
@@ -6,7 +7,9 @@ export const createScene: CreateScene = (root) => {
   const find = <T extends Element = HTMLElement>(name: string) =>
     root.querySelector<T>(`[data-question="${name}"]`)!;
 
-  const options = root.querySelectorAll('[data-question="option"]');
+  const options = root.querySelectorAll<HTMLElement>(
+    '[data-question="option"]',
+  );
   const choice = find("choice");
   // Pressed as a whole, so its clipping never cuts the border of the option.
   const pressed = choice.parentElement;
@@ -25,7 +28,8 @@ export const createScene: CreateScene = (root) => {
     .getBoundingClientRect().bottom;
   const drops = Array.from(
     options,
-    (option) => cropBottom - option.getBoundingClientRect().top,
+    (option) =>
+      (cropBottom - option.getBoundingClientRect().top) / zoomOf(option),
   );
 
   gsap.set(options, { autoAlpha: 0, x: from });
@@ -70,6 +74,7 @@ export const createScene: CreateScene = (root) => {
     )
     // A short look at the answer, then everything drops out, lowest first, so
     // the next round can bring it back in.
+    .addLabel("outro", "+=1.1")
     .to(
       options,
       {
@@ -78,7 +83,7 @@ export const createScene: CreateScene = (root) => {
         ease: "power2.in",
         stagger: { each: 0.08, from: "end" },
       },
-      "+=1.1",
+      "outro",
     )
     .to([fill, nextProgress], { autoAlpha: 0, duration: 0.3 }, "<0.3")
     .to(progress, { autoAlpha: 1, y: 0, duration: 0.3 }, "<0.2");

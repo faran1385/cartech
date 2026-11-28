@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import type { LandingContent } from "@/lib/i18n/server";
+import { HeroPhones } from "./hero-phones";
 import { QuestionScreen } from "./phones/question-screen";
 import { ScanScreen } from "./phones/scan-screen";
 
@@ -48,18 +49,22 @@ export function Hero({ text, screens, appHref, coursesHref }: Props) {
       {/* Decorative: the app section below describes these screens in text. */}
       <div
         aria-hidden
-        className="order-first flex h-[272px] min-w-0 justify-center overflow-hidden rounded-3xl bg-surface pt-6 md:order-none md:h-[640px] md:flex-[1.1_1_540px] md:rounded-[28px] md:pt-14"
+        className="order-first h-[272px] min-w-0 overflow-hidden rounded-3xl bg-surface md:order-none md:h-[640px] md:flex-[1.1_1_540px] md:rounded-[28px]"
       >
-        <div className="phone-crop flex h-[248px] items-start justify-center overflow-hidden md:contents">
-          <ScanScreen
-            text={screens.scan}
-            className="relative z-[2] -me-10 max-w-none [zoom:0.6] md:-me-9 md:self-start md:[zoom:1]"
-          />
-          <QuestionScreen
-            text={screens.question}
-            className="mt-[60px] max-w-none [zoom:0.6] md:mt-[72px] md:self-start md:[zoom:1]"
-          />
-        </div>
+        <HeroPhones
+          front={
+            <ScanScreen
+              text={screens.scan}
+              className="max-w-none [zoom:0.6] md:[zoom:1]"
+            />
+          }
+          back={
+            <QuestionScreen
+              text={screens.question}
+              className="max-w-none [zoom:0.6] md:[zoom:1]"
+            />
+          }
+        />
       </div>
     </section>
   );

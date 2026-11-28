@@ -4,7 +4,16 @@
 const BOTTOM_GAP = 12;
 
 /**
- * How many px of `element` can be seen. The card cuts the phone off, and on
+ * How much smaller or larger the screen is drawn than it is laid out (the hero
+ * phones are zoomed down on mobile). Measured sizes are divided by this before
+ * they are used as movement inside the screen.
+ */
+export function zoomOf(element: HTMLElement) {
+  return element.getBoundingClientRect().width / element.offsetWidth || 1;
+}
+
+/**
+ * How many px of `element` can be seen, in the screen's own px. The card cuts the phone off, and on
  * small screens it also fades towards that edge (--crop-fade in globals.css).
  */
 export function visibleRoom(root: HTMLElement, element: HTMLElement) {
@@ -16,10 +25,10 @@ export function visibleRoom(root: HTMLElement, element: HTMLElement) {
     ? (crop.clientHeight * fadeStart) / 100
     : crop.clientHeight - BOTTOM_GAP;
 
-  return (
-    bottom -
-    (element.getBoundingClientRect().top - crop.getBoundingClientRect().top)
-  );
+  const above =
+    element.getBoundingClientRect().top - crop.getBoundingClientRect().top;
+
+  return (bottom - above) / zoomOf(element);
 }
 
 /** Transform origins for a message growing out of its speaker's corner. */

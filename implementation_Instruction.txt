@@ -47,6 +47,8 @@ Do not add any other library without asking.
 - CSS transitions first. GSAP is the one animation library, for multi-step scenes such as
   the phone mockups. Load it with a dynamic import() when the scene gets near the viewport,
   never in the first-load JS. Respect prefers-reduced-motion.
+- Entrance fades: add data-reveal to section headings and cards only, and render
+  <ScrollReveal /> once on the page. Never on the first screen's content.
 - Static pages (landing, course list, course detail) should be statically rendered or ISR where possible. Dynamic only where the data is per-user (profile, player progress, exam).
 - Keep the first-load JS of the landing page small. Check with `next build` output and Lighthouse before calling a page done.
 - Add loading.tsx and error.tsx per route group (design instructions require meaningful loading, empty, and error states).

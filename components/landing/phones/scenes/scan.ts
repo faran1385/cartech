@@ -71,10 +71,11 @@ export const createScene: CreateScene = (root) => {
     })
     .to(finding, { autoAlpha: 1, y: 0, scale: 1, ease: "back.out(2)" }, "<0.2")
     // Hold on the result, then clear it for the next round.
+    .addLabel("outro", "+=2")
     .to(
       [car, line, dot, finding, ...corners],
       { autoAlpha: 0, duration: 0.4 },
-      "+=2",
+      "outro",
     );
 
   return timeline;
