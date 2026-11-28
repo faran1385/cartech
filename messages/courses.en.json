@@ -26,6 +26,7 @@
   },
   "filters": {
     "toggle": "Filters",
+    "close": "Close filters",
     "duration": "Duration",
     "durations": {
       "short": "Under 2 hours",

@@ -1,12 +1,12 @@
 "use client";
 
-import { SlidersHorizontal } from "lucide-react";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { ArrowUpDown, SlidersHorizontal } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
+import { Dropdown } from "@/components/ui/dropdown";
 import { cn } from "@/lib/cn";
 import type { CoursesContent } from "@/lib/i18n/server";
 import { CategoryChips, type CategoryValue } from "./category-chips";
-import { FilterPanel } from "./filter-panel";
-import { SortSelect } from "./sort-select";
+import { FilterDrawer } from "./filter-drawer";
 
 type Props = {
   title: string;
@@ -17,8 +17,11 @@ type Props = {
   text: Pick<CoursesContent, "sort" | "categories" | "filters">;
 };
 
+type SortValue = keyof CoursesContent["sort"]["options"];
+
+// Filled instead of outlined; keyboard focus uses the tint, like the open state.
 const controlClass =
-  "relative flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-background px-3 text-[15px] font-medium transition-colors hover:border-brand md:px-4";
+  "flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-surface px-3 text-[15px] font-medium transition-colors hover:bg-border focus-visible:bg-brand-tint focus-visible:text-brand-action focus-visible:outline-none aria-expanded:bg-brand-tint aria-expanded:text-brand-action md:px-4";
 
 /**
  * Title, sort, filters and categories above the course list.
@@ -31,8 +34,11 @@ export function CatalogToolbar({
   applyLabel,
   text,
 }: Props) {
-  const panelId = useId();
-  const toggle = useRef<HTMLButtonElement>(null);
+  const drawerId = useId();
+  const sortOptions = (Object.keys(text.sort.options) as SortValue[]).map(
+    (value) => ({ value, label: text.sort.options[value] }),
+  );
+  const [sort, setSort] = useState<SortValue>("popular");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [category, setCategory] = useState<CategoryValue>("all");
 
@@ -50,25 +56,36 @@ export function CatalogToolbar({
           {description}
         </p>
         <div className="col-span-2 flex gap-2 md:col-span-1 md:col-start-3 md:row-span-2 md:row-start-1 md:gap-3 md:self-center">
-          <SortSelect
+          <Dropdown
             label={text.sort.label}
-            options={text.sort.options}
-            className={cn(
-              controlClass,
-              "flex-1 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand md:flex-none",
-            )}
-          />
+            options={sortOptions}
+            value={sort}
+            onChange={setSort}
+            className="flex-1 md:flex-none"
+            triggerClassName={controlClass}
+            // Phones: from the button's start. Desktop: ends under the button.
+            menuClassName="md:start-auto md:end-0"
+          >
+            <ArrowUpDown
+              className="size-[18px]"
+              strokeWidth={1.75}
+              aria-hidden
+            />
+            <span>
+              {text.sort.label}
+              {/* Phones only have room for the label. */}
+              <span className="hidden md:inline">
+                : {text.sort.options[sort]}
+              </span>
+            </span>
+          </Dropdown>
           <button
-            ref={toggle}
             type="button"
+            aria-haspopup="dialog"
             aria-expanded={filtersOpen}
-            aria-controls={panelId}
-            onClick={() => setFiltersOpen((open) => !open)}
-            className={cn(
-              controlClass,
-              "flex-1 cursor-pointer md:flex-none",
-              filtersOpen && "border-brand bg-brand-tint",
-            )}
+            aria-controls={drawerId}
+            onClick={() => setFiltersOpen(true)}
+            className={cn(controlClass, "flex-1 md:w-auto md:flex-none")}
           >
             <SlidersHorizontal
               className="size-[18px]"
@@ -88,29 +105,13 @@ export function CatalogToolbar({
         />
       </div>
 
-      {/* Opens like the accordion; hidden when closed, so it cannot be tabbed to. */}
-      <div
-        id={panelId}
-        className={cn(
-          "grid transition-[grid-template-rows,visibility,opacity] duration-300 ease-out",
-          filtersOpen
-            ? "visible grid-rows-[1fr] opacity-100"
-            : "invisible grid-rows-[0fr] opacity-0",
-        )}
-      >
-        <div className="min-h-0 overflow-hidden">
-          <div className="pt-4 md:pt-6">
-            <FilterPanel
-              labels={text.filters}
-              applyLabel={applyLabel}
-              onApply={() => {
-                setFiltersOpen(false);
-                toggle.current?.focus();
-              }}
-            />
-          </div>
-        </div>
-      </div>
+      <FilterDrawer
+        id={drawerId}
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        labels={text.filters}
+        applyLabel={applyLabel}
+      />
     </div>
   );
 }
