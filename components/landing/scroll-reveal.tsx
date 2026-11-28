@@ -46,8 +46,9 @@ export function ScrollReveal() {
             });
           });
       },
-      // A little way in, so the fade is seen and not over at the very edge.
-      { rootMargin: "0px 0px -8% 0px" },
+      // Starts about a quarter of the way up the screen, where it is being
+      // looked at, so the fade is not over before anyone sees it.
+      { rootMargin: "0px 0px -24% 0px" },
     );
 
     for (const element of elements) {
