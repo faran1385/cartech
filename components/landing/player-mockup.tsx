@@ -1,15 +1,18 @@
 import { cn } from "@/lib/cn";
 import type { LandingContent } from "@/lib/i18n/server";
-import { BrakeDrawing } from "./brake-drawing";
+import { WheelDrawing } from "./lesson/wheel-drawing";
 import { ScreenAnimation } from "./phones/screen-animation";
 
 /** Chapter lengths of the segmented progress bar, in the order of the labels. */
 const chapterSizes = [2, 3, 4, 3, 2];
-/** The still picture is paused this far into the third chapter. */
-const paused = { chapter: 2, fill: 45, position: "48.6%" };
+/**
+ * The chapter that is drawn ("Take off the wheel"). The still picture is paused
+ * at its beginning, and the animation plays it.
+ */
+const shown = { chapter: 1, position: "15.4%" };
 
 /**
- * A picture of the course video player that plays through the lesson's chapters.
+ * A picture of the course video player that plays one chapter of the lesson.
  * Not interactive. The data-player hooks drive phones/scenes/player.ts; without
  * it this is a paused video.
  */
@@ -25,7 +28,7 @@ export function PlayerMockup({
     >
       <ScreenAnimation scene="player">
         <div className="relative flex aspect-[16/10] w-full items-center justify-center bg-screen text-on-screen md:aspect-video">
-          <BrakeDrawing className="absolute inset-x-0 top-[7%] h-[calc(93%-62px)] w-full overflow-visible opacity-35" />
+          <WheelDrawing className="absolute inset-0 size-full" />
           <span
             data-player="button"
             className="relative flex size-[52px] items-center justify-center rounded-full border-[1.5px] border-on-screen/75 bg-screen/60 md:size-14"
@@ -56,14 +59,9 @@ export function PlayerMockup({
                   <span
                     data-player="fill"
                     className="block h-full origin-left bg-screen-accent"
+                    // Everything before the shown chapter has been played.
                     style={{
-                      transform: `scaleX(${
-                        index < paused.chapter
-                          ? 1
-                          : index === paused.chapter
-                            ? paused.fill / 100
-                            : 0
-                      })`,
+                      transform: `scaleX(${index < shown.chapter ? 1 : 0})`,
                     }}
                   />
                 </span>
@@ -72,13 +70,14 @@ export function PlayerMockup({
             <span
               data-player="knob"
               className="absolute top-1/2 -mt-1.5 -ml-1.5 size-3 rounded-full bg-on-screen"
-              style={{ left: paused.position }}
+              style={{ left: shown.position }}
             />
             {/* Follows the knob; each chapter's label sits centred on it. */}
             <span
               data-player="labels"
               className="absolute bottom-3.5 h-[26px] w-0"
-              style={{ left: paused.position }}
+              // Never so close to the start that the label is cut off.
+              style={{ left: `max(${shown.position}, 56px)` }}
             >
               {text.chapters.map((chapter, index) => (
                 <span
@@ -90,7 +89,7 @@ export function PlayerMockup({
                     dir="auto"
                     className={cn(
                       "flex h-full items-center rounded-[8px] bg-on-screen px-2.5 text-[12px] font-medium whitespace-nowrap text-screen",
-                      index !== paused.chapter && "invisible opacity-0",
+                      index !== shown.chapter && "invisible opacity-0",
                     )}
                   >
                     {chapter}
