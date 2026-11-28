@@ -8,7 +8,7 @@ type Props = { locale: Locale; dict: Dictionary };
 type FooterLink = { href: string; label: string };
 
 const linkClass =
-  "flex min-h-10 items-center text-[15px] text-muted transition-colors hover:text-foreground md:min-h-9";
+  "flex min-h-10 w-fit items-center text-[15px] text-muted transition-colors hover:text-foreground md:min-h-9";
 
 function FooterNav({
   title,
