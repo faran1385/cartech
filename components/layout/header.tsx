@@ -9,13 +9,15 @@ import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { MobileSearch } from "./mobile-search";
+import { StickyHeader } from "./sticky-header";
 import { ThemeToggle } from "./theme-toggle";
 
 type Props = { locale: Locale; dict: Dictionary };
 
 /**
- * Header. Desktop: one row with search, preferences, basket, account and Get the app.
- * Mobile: sticky bar with logo, search and menu; everything else is in the drawer.
+ * Header, sticky on every screen size.
+ * Desktop: one row with search, preferences, basket, account and Get the app.
+ * Mobile: logo, search and menu; everything else is in the drawer.
  */
 export function Header({ locale, dict }: Props) {
   const nav = dict.nav;
@@ -33,7 +35,7 @@ export function Header({ locale, dict }: Props) {
   const app = { href: `${localizedHref(locale)}#app`, label: nav.getApp };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background md:static">
+    <StickyHeader>
       <Container className="py-1.5 md:py-3">
         {/* Desktop */}
         <div className="hidden items-center gap-x-8 md:flex">
@@ -79,6 +81,6 @@ export function Header({ locale, dict }: Props) {
           />
         </div>
       </Container>
-    </header>
+    </StickyHeader>
   );
 }
