@@ -26,6 +26,7 @@
   },
   "filters": {
     "toggle": "فیلترها",
+    "close": "بستن فیلترها",
     "duration": "مدت‌زمان",
     "durations": {
       "short": "کمتر از ۲ ساعت",
