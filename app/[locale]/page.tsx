@@ -5,7 +5,6 @@ import { CoursesSection } from "@/components/landing/courses-section";
 import { DownloadSection } from "@/components/landing/download-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { Hero } from "@/components/landing/hero";
-import { ScrollReveal } from "@/components/landing/scroll-reveal";
 import { localizedHref } from "@/lib/i18n/config";
 import { getDictionary, getLandingContent, getLocale } from "@/lib/i18n/server";
 
@@ -48,7 +47,6 @@ export default async function LandingPage() {
       <CompanySection text={text.company} />
       <FaqSection text={text.faq} />
       <DownloadSection text={text.download} />
-      <ScrollReveal />
     </div>
   );
 }

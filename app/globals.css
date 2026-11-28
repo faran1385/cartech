@@ -290,19 +290,6 @@
     }
   }
 
-  /* Entrance fades (scroll-reveal.tsx). Only elements that start below the
-     screen are ever hidden, so nothing depends on the script to be visible. */
-  [data-reveal="pending"] {
-    opacity: 0;
-    translate: 0 14px;
-  }
-
-  [data-reveal="shown"] {
-    transition:
-      opacity 450ms ease-out var(--reveal-delay, 0ms),
-      translate 450ms cubic-bezier(0.32, 0.72, 0, 1) var(--reveal-delay, 0ms);
-  }
-
   /* No browser-drawn clear button or decoration in search fields. */
   .search-input::-webkit-search-cancel-button,
   .search-input::-webkit-search-decoration {

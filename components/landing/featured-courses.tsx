@@ -35,7 +35,7 @@ export async function FeaturedCourses({ locale, labels }: Props) {
   return (
     <ul className={listClass}>
       {items.map((course) => (
-        <li key={course.id} data-reveal className={itemClass}>
+        <li key={course.id} className={itemClass}>
           <CourseCard
             course={course}
             locale={locale}
