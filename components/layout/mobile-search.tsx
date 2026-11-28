@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, Search } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { iconButtonClass } from "@/components/ui/icon-button";
 import { useMobilePanel } from "@/hooks/use-mobile-panel";
 import { cn } from "@/lib/cn";
@@ -12,14 +12,29 @@ type Props = {
   closeLabel: string;
 };
 
+/** How long the outro runs. Matches the exit animations in globals.css. */
+const EXIT_MS = 240;
+
 /**
  * Search icon in the mobile header. Tapping it turns the header bar itself into
- * the search field and dims the page behind it.
- * The overlay is positioned against the <header>, which is sticky.
+ * the search field, which opens out of the icon, and dims the page behind it.
+ * Closing plays the same motion backwards.
+ * The overlay is positioned against the header bar.
  */
 export function MobileSearch({ search, closeLabel }: Props) {
   const { open, show, close } = useMobilePanel("search");
   const toggle = useRef<HTMLButtonElement>(null);
+  // The overlay stays mounted after closing until its outro has played.
+  const [present, setPresent] = useState(false);
+  // A new field for every opening, so it takes focus even mid-outro.
+  const [session, setSession] = useState(0);
+  if (open && !present) setPresent(true);
+
+  useEffect(() => {
+    if (open || !present) return;
+    const timer = window.setTimeout(() => setPresent(false), EXIT_MS);
+    return () => window.clearTimeout(timer);
+  }, [open, present]);
 
   /** For Back and Escape: keyboard users land where they started. */
   function dismiss() {
@@ -45,28 +60,34 @@ export function MobileSearch({ search, closeLabel }: Props) {
         type="button"
         aria-label={search.label}
         aria-expanded={open}
-        onClick={show}
+        onClick={() => {
+          setSession((value) => value + 1);
+          show();
+        }}
         className={cn(iconButtonClass, "text-foreground")}
       >
         <Search className="size-[22px]" strokeWidth={1.75} aria-hidden />
       </button>
 
-      {open && (
+      {present && (
         <div
-          data-scroll-lock
-          className="md:hidden"
+          data-state={open ? "open" : "closed"}
+          data-scroll-lock={open || undefined}
+          inert={!open}
+          className="mobile-search md:hidden"
           // Tabbing out of the search closes it.
           onBlur={(event) => {
             const next = event.relatedTarget;
             if (next && !event.currentTarget.contains(next)) close();
           }}
         >
-          <div className="search-bar absolute inset-0 z-10 flex items-center gap-1 bg-background ps-3.5 pe-6">
+          <div className="absolute inset-0 z-10 flex items-center gap-1 ps-3.5 pe-6">
+            <div aria-hidden className="search-backdrop absolute inset-0 bg-background" />
             <button
               type="button"
               aria-label={closeLabel}
               onClick={dismiss}
-              className={cn(iconButtonClass, "text-foreground")}
+              className={cn(iconButtonClass, "search-back text-foreground")}
             >
               <ArrowLeft
                 className="size-[22px] rtl:-scale-x-100"
@@ -75,9 +96,10 @@ export function MobileSearch({ search, closeLabel }: Props) {
               />
             </button>
             <HeaderSearch
+              key={session}
               {...search}
               autoFocus
-              className="min-w-0 flex-1"
+              className="search-field min-w-0 flex-1"
               // A search on the course list keeps the pathname, so close here too.
               onSubmit={close}
             />

@@ -53,7 +53,7 @@ export function AppSection({ locale, text, screens }: Props) {
   return (
     <section
       id="app"
-      className="mx-auto flex max-w-[1240px] scroll-mt-14 flex-col gap-7 px-6 pt-18 md:scroll-mt-0 md:gap-6 md:px-8 md:py-[clamp(64px,8vw,112px)]"
+      className="mx-auto flex max-w-[1240px] scroll-mt-(--header-height) flex-col gap-7 px-6 pt-18 md:gap-6 md:px-8 md:py-[clamp(64px,8vw,112px)]"
     >
       <SectionTitle className="max-w-[720px] md:pb-6">
         {text.title}

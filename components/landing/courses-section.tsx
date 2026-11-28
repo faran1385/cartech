@@ -16,7 +16,7 @@ export function CoursesSection({ locale, text, browseHref }: Props) {
   return (
     <section
       id="courses"
-      className="scroll-mt-14 border-border md:scroll-mt-0 md:border-t"
+      className="scroll-mt-(--header-height) border-border md:border-t"
     >
       <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 pt-18 md:gap-18 md:px-8 md:py-[clamp(64px,8vw,112px)]">
         <div className="flex flex-col gap-10 md:flex-row md:flex-wrap md:items-center md:gap-x-18 md:gap-y-12">

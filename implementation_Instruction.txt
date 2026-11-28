@@ -193,7 +193,7 @@ Caching (Cache Components is on):
 
 10. WORKFLOW AND PHASES
 -----------------------
-Phase 0, foundation (before any page) [DONE on branch base: tokens, themes, fonts, locale routing, Axios + mock API example (courses), Button, Container, Header, Footer. Mobile header: logo, search and menu; everything else is in a Drawer]:
+Phase 0, foundation (before any page) [DONE on branch base: tokens, themes, fonts, locale routing, Axios + mock API example (courses), Button, Container, Header, Footer. Mobile header: logo, search and menu; everything else is in a Drawer. The header is sticky on all screen sizes (--header-height in globals.css; use it for scroll margins)]:
   - Next.js + TypeScript + Tailwind + ESLint/Prettier setup
   - Tokens, themes (light/dark), Roboto, cn() helper
   - i18n + RTL setup
