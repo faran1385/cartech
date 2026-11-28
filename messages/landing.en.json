@@ -104,7 +104,13 @@
     ],
     "browse": "Browse courses",
     "player": {
-      "chapter": "Remove the caliper",
+      "chapters": [
+        "Lift the car",
+        "Take off the wheel",
+        "Remove the caliper",
+        "Swap the pads",
+        "Refit and test"
+      ],
       "lesson": "Replacing brake pads",
       "position": "Lesson 4 of 12"
     },

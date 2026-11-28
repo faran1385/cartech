@@ -281,6 +281,28 @@
     }
   }
 
+  /* Hero phones wait out of sight until their entrance is ready. If the script
+     is slow or never arrives, they show up on their own after a few seconds. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .hero-phone:not([data-ready]) {
+      opacity: 0;
+      animation: show 0s 4s forwards;
+    }
+  }
+
+  /* Entrance fades (scroll-reveal.tsx). Only elements that start below the
+     screen are ever hidden, so nothing depends on the script to be visible. */
+  [data-reveal="pending"] {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  [data-reveal="shown"] {
+    transition:
+      opacity 450ms ease-out var(--reveal-delay, 0ms),
+      translate 450ms cubic-bezier(0.32, 0.72, 0, 1) var(--reveal-delay, 0ms);
+  }
+
   /* No browser-drawn clear button or decoration in search fields. */
   .search-input::-webkit-search-cancel-button,
   .search-input::-webkit-search-decoration {
@@ -291,6 +313,12 @@
   html:has(.drawer[open]),
   html:has([data-scroll-lock]) {
     overflow: hidden;
+  }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
   }
 }
 

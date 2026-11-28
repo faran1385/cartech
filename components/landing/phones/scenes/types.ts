@@ -1,6 +1,7 @@
 /**
  * Builds the looping timeline for one phone screen, paused. It only moves
  * elements that are already in the markup, so the screen without JavaScript is
- * the finished picture.
+ * the finished picture. Scenes the hero uses also label where their clearing
+ * starts ("outro"), with the finished result still on screen.
  */
 export type CreateScene = (root: HTMLElement) => gsap.core.Timeline;

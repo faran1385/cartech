@@ -21,6 +21,7 @@ function isCovered(element: HTMLElement) {
 /** Each scene is its own chunk and brings GSAP with it. */
 const scenes = {
   chat: () => import("./scenes/chat"),
+  player: () => import("./scenes/player"),
   question: () => import("./scenes/question"),
   scan: () => import("./scenes/scan"),
   step: () => import("./scenes/step"),
@@ -33,18 +34,18 @@ type Props = {
 };
 
 /**
- * Animates the phone screen inside it. Nothing is downloaded until the phone is
- * near the viewport, it only plays while on screen and uncovered, and it stays
- * still for people who ask for reduced motion.
+ * Animates the mockup inside it: a phone screen or the course video. Nothing is
+ * downloaded until it is near the viewport, it only plays while on screen and
+ * uncovered, and it stays still for people who ask for reduced motion.
  */
 export function ScreenAnimation({ scene, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const node = ref.current;
-    // The card's window is what cuts the phone off, so watch and measure that.
-    const crop = node?.closest<HTMLElement>(".phone-crop");
-    if (!node || !crop) return;
+    if (!node) return;
+    // A card's window is what cuts a phone off, so watch and measure that.
+    const crop = node.closest<HTMLElement>(".phone-crop") ?? node;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let context: { revert: () => void } | undefined;

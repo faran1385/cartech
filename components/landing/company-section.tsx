@@ -19,7 +19,7 @@ export function CompanySection({ text }: { text: LandingContent["company"] }) {
           <span className="text-[14px] font-medium">{text.photo}</span>
         </div>
         <div className="flex min-w-0 flex-col gap-4 md:flex-[1_1_380px] md:gap-5">
-          <SectionTitle>{text.title}</SectionTitle>
+          <SectionTitle data-reveal>{text.title}</SectionTitle>
           <p className="max-w-[460px] text-[15px] leading-[1.6] text-muted rtl:leading-[1.85] md:text-[18px]">
             {text.body}
           </p>
