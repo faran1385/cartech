@@ -84,8 +84,8 @@ export function ScreenAnimation({ scene, children }: Props) {
     };
 
     const nearby = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
         near = true;
         nearby.disconnect();
         void build();
@@ -93,8 +93,9 @@ export function ScreenAnimation({ scene, children }: Props) {
       { rootMargin: "600px 0px" },
     );
     const onScreen = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.intersectionRatio >= 0.5;
+      (entries) => {
+        // Several changes can arrive at once; only the latest still holds.
+        visible = entries[entries.length - 1].intersectionRatio >= 0.5;
         sync();
       },
       { threshold: [0, 0.5] },
