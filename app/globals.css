@@ -28,6 +28,8 @@
   --screen: #0b0d12;
   --on-screen: #f4f6fa;
   --screen-accent: #4d8dff;
+  --screen-warning: #f2b65c; /* the dark theme's status colours */
+  --screen-success: #28b991;
   /* Flat shades between the video screen and its text colour, for the drawing
      in the lesson. Higher is lighter. */
   --screen-1: color-mix(in srgb, var(--on-screen) 5%, var(--screen));
@@ -90,6 +92,8 @@
   --color-screen: var(--screen);
   --color-on-screen: var(--on-screen);
   --color-screen-accent: var(--screen-accent);
+  --color-screen-warning: var(--screen-warning);
+  --color-screen-success: var(--screen-success);
   --color-screen-1: var(--screen-1);
   --color-screen-2: var(--screen-2);
   --color-screen-3: var(--screen-3);

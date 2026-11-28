@@ -1,13 +1,13 @@
 import { gsap } from "gsap";
-import { createWheelScene } from "../../lesson/wheel-scene";
+import { createLesson } from "../../lesson/lesson-scene";
 import type { CreateScene } from "./types";
 
 /** When the lesson starts, after the tap on the play button. */
 const START = 0.55;
 
 /**
- * Play is pressed, then the chapter loops: the drawing does the job while its
- * stretch of the progress bar fills and the knob carries the chapter's name.
+ * Play is pressed, then the lesson loops: the drawing does the job while the
+ * progress bar fills chapter by chapter and the knob carries each one's name.
  */
 export const createScene: CreateScene = (root) => {
   const find = <T extends Element = HTMLElement>(name: string) =>
@@ -19,39 +19,46 @@ export const createScene: CreateScene = (root) => {
   const bar = find("bar");
   const knob = find("knob");
   const holder = find("labels");
-  const chapters = all("chapter");
+  const segments = all("chapter");
   const fills = all("fill");
-  // The still picture shows the label of the chapter that plays.
   const labels = all("label");
-  const current = labels.findIndex(
-    (label) => getComputedStyle(label).visibility !== "hidden",
-  );
-  const chapter = chapters[current];
-  const label = labels[current];
 
-  const playback = { progress: 0 };
+  const { timeline: picture, chapters } = createLesson(root);
+  const veil = root.querySelector('[data-lesson="veil"]')!;
+  const lesson = gsap.timeline({ repeat: -1 });
+
   const render = () => {
-    gsap.set(fills[current], { scaleX: playback.progress });
-    const x = chapter.offsetLeft + playback.progress * chapter.offsetWidth;
+    const time = lesson.time();
+    const current = chapters.findLastIndex(({ start }) => time >= start);
+    const { start, duration } = chapters[current];
+    const played = gsap.utils.clamp(0, 1, (time - start) / duration);
+
+    fills.forEach((fill, index) => {
+      const scaleX = index === current ? played : index < current ? 1 : 0;
+      gsap.set(fill, { scaleX });
+    });
+    const segment = segments[current];
+    const x = segment.offsetLeft + played * segment.offsetWidth;
     gsap.set(knob, { x: x - knob.offsetLeft - knob.offsetWidth / 2 });
     gsap.set(holder, { x: x - holder.offsetLeft });
-    // A label near either end stops at the edge of the bar.
-    const half = label.offsetWidth / 2;
-    const centre = gsap.utils.clamp(half, bar.offsetWidth - half, x);
-    gsap.set(label, { x: centre - x });
+
+    // Each new chapter's name rises into place.
+    const arrived =
+      current === 0 ? 1 : gsap.utils.clamp(0, 1, (time - start) / 0.3);
+    labels.forEach((label, index) => {
+      const shown = index === current ? arrived : 0;
+      // A label near either end stops at the edge of the bar.
+      const half = label.offsetWidth / 2;
+      const centre = gsap.utils.clamp(half, bar.offsetWidth - half, x);
+      gsap.set(label, {
+        autoAlpha: shown,
+        x: centre - x,
+        y: (1 - shown) * 6,
+      });
+    });
   };
   render();
-
-  const veil = root.querySelector('[data-wheel="veil"]')!;
-  const picture = createWheelScene(root);
-  const lesson = gsap.timeline({ repeat: -1, onUpdate: render });
-  lesson
-    .add(picture, 0)
-    .to(
-      playback,
-      { progress: 1, duration: picture.duration(), ease: "none" },
-      0,
-    );
+  lesson.add(picture, 0).eventCallback("onUpdate", render);
 
   const timeline = gsap.timeline({ paused: true });
   timeline
