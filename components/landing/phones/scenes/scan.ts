@@ -21,6 +21,8 @@ export const createScene: CreateScene = (root) => {
   const finding = find("finding");
   const corners = root.querySelectorAll('[data-scan="corner"]');
   const shapes = car.querySelectorAll("path, circle");
+  // Spread over a fixed time, however many shapes the car is made of.
+  const stagger = { amount: 0.48 };
 
   const bottom =
     Math.min(viewfinder.clientHeight, visibleRoom(root, viewfinder)) -
@@ -50,11 +52,11 @@ export const createScene: CreateScene = (root) => {
     .to(corners, { autoAlpha: 1, scale: 1, stagger: 0.05 }, 0.2)
     .to(
       shapes,
-      { drawSVG: "100%", duration: 1.1, ease: "power2.inOut", stagger: 0.08 },
+      { drawSVG: "100%", duration: 1.1, ease: "power2.inOut", stagger },
       "<0.15",
     )
     // Each shape appears as its own stroke begins.
-    .to(shapes, { autoAlpha: 1, duration: 0.15, stagger: 0.08 }, "<0.05")
+    .to(shapes, { autoAlpha: 1, duration: 0.15, stagger }, "<0.05")
     // Down, up, then settle across the car.
     .to(line, { autoAlpha: 1, duration: 0.25 }, "+=0.1")
     .to(line, { y: sweepTo(bottom), duration: 1, ease: "sine.inOut" }, "<")
