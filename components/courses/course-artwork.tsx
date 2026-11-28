@@ -26,6 +26,115 @@ const drawings: Record<CourseArtworkName, ReactNode> = {
       ))}
     </>
   ),
+  codes: (
+    <>
+      <rect x="32" y="10" width="56" height="100" rx="12" />
+      <rect x="42" y="22" width="36" height="30" rx="5" />
+      <path d="M48 33h14M48 42h22" />
+      <circle cx="48" cy="72" r="4" />
+      <circle cx="72" cy="72" r="4" />
+      <circle cx="60" cy="90" r="4" />
+    </>
+  ),
+  oil: (
+    <>
+      <path d="M60 14C60 14 28 50 28 74a32 32 0 0 0 64 0C92 50 60 14 60 14Z" />
+      <path d="M44 76a16 16 0 0 0 16 16" />
+    </>
+  ),
+  tires: (
+    <>
+      <circle cx="60" cy="60" r="46" />
+      <circle cx="60" cy="60" r="30" />
+      <circle cx="60" cy="60" r="8" />
+      <path d="M60 52V30M67.6 57.5 88.5 50.7M64.7 66.5 77.6 84.3M55.3 66.5 42.4 84.3M52.4 57.5 31.5 50.7" />
+    </>
+  ),
+  cooling: (
+    <>
+      <path d="M50 24a10 10 0 0 1 20 0v44.5a18 18 0 1 1-20 0Z" />
+      <path d="M60 40v38" />
+      <circle cx="60" cy="84" r="7" fill="currentColor" />
+      <path d="M80 30h10M80 44h10M80 58h10" />
+    </>
+  ),
+  gearbox: (
+    <>
+      <circle cx="60" cy="60" r="26" />
+      <circle cx="60" cy="60" r="10" />
+      <rect x="54" y="18" width="12" height="16" rx="2" />
+      <rect
+        x="54"
+        y="18"
+        width="12"
+        height="16"
+        rx="2"
+        transform="rotate(45 60 60)"
+      />
+      <rect
+        x="54"
+        y="18"
+        width="12"
+        height="16"
+        rx="2"
+        transform="rotate(90 60 60)"
+      />
+      <rect
+        x="54"
+        y="18"
+        width="12"
+        height="16"
+        rx="2"
+        transform="rotate(135 60 60)"
+      />
+      <rect
+        x="54"
+        y="18"
+        width="12"
+        height="16"
+        rx="2"
+        transform="rotate(180 60 60)"
+      />
+      <rect
+        x="54"
+        y="18"
+        width="12"
+        height="16"
+        rx="2"
+        transform="rotate(225 60 60)"
+      />
+      <rect
+        x="54"
+        y="18"
+        width="12"
+        height="16"
+        rx="2"
+        transform="rotate(270 60 60)"
+      />
+      <rect
+        x="54"
+        y="18"
+        width="12"
+        height="16"
+        rx="2"
+        transform="rotate(315 60 60)"
+      />
+    </>
+  ),
+  sensors: (
+    <>
+      <rect x="36" y="36" width="48" height="48" rx="8" />
+      <rect x="50" y="50" width="20" height="20" rx="3" />
+      <path d="M48 36V24M60 36V24M72 36V24M48 84v12M60 84v12M72 84v12M36 48H24M36 60H24M36 72H24M84 48h12M84 60h12M84 72h12" />
+    </>
+  ),
+  climate: (
+    <>
+      <path d="M60 16V104M22 38l76 44M22 82l76-44" />
+      <path d="m50 26 10 10 10-10M50 94l10-10 10 10" />
+      <circle cx="60" cy="60" r="6" />
+    </>
+  ),
   battery: (
     <>
       <rect x="12" y="34" width="96" height="56" rx="8" />

@@ -21,7 +21,8 @@
         "shortDescription": "کدهای خطا را بخوانید، قطعه‌ی خراب را پیدا کنید و تعمیر را تأیید کنید.",
         "teacher": "مدرس نمونه"
       }
-    }
+    },
+    "category": "engine"
   },
   {
     "id": "c2",
@@ -45,7 +46,8 @@
         "shortDescription": "قطعات ترمز و تعلیق را بررسی، سرویس و تعویض کنید.",
         "teacher": "مدرس نمونه"
       }
-    }
+    },
+    "category": "brakes"
   },
   {
     "id": "c3",
@@ -67,6 +69,532 @@
       "fa": {
         "title": "باتری و برق خودرو",
         "shortDescription": "باتری، دینام و سیم‌کشی را بدون حدس زدن آزمایش کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    },
+    "category": "electrical"
+  },
+  {
+    "id": "c4",
+    "slug": "reading-error-codes",
+    "title": "Reading error codes",
+    "shortDescription": "What the warning lights and error codes mean, and what to check first.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 29,
+    "currency": "USD",
+    "durationMinutes": 90,
+    "sessionsCount": 8,
+    "rating": 4.9,
+    "ratingCount": 94,
+    "category": "engine",
+    "artwork": "codes",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "خواندن کدهای خطا",
+        "shortDescription": "چراغ‌های هشدار و کدهای خطا یعنی چه و اول باید چه چیزی را بررسی کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c5",
+    "slug": "oil-filters-and-fluids",
+    "title": "Oil, filters and fluids",
+    "shortDescription": "Change the oil and filters and top up every fluid, step by step.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 25,
+    "currency": "USD",
+    "durationMinutes": 110,
+    "sessionsCount": 9,
+    "rating": 4.6,
+    "ratingCount": 91,
+    "category": "maintenance",
+    "artwork": "oil",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "روغن، فیلترها و مایعات",
+        "shortDescription": "روغن و فیلترها را عوض کنید و همه‌ی مایعات را قدم‌به‌قدم پر کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c6",
+    "slug": "tires-and-wheels",
+    "title": "Tires and wheels",
+    "shortDescription": "Read wear and pressure, rotate the wheels and fix a puncture safely.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 25,
+    "currency": "USD",
+    "durationMinutes": 85,
+    "sessionsCount": 7,
+    "rating": 4.7,
+    "ratingCount": 86,
+    "category": "maintenance",
+    "artwork": "tires",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "لاستیک و چرخ",
+        "shortDescription": "سایش و باد لاستیک را بخوانید، چرخ‌ها را جابه‌جا کنید و پنچری را ایمن رفع کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c7",
+    "slug": "cooling-system",
+    "title": "Cooling system",
+    "shortDescription": "Why engines overheat, how to find a leak and how to flush the system.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 35,
+    "currency": "USD",
+    "durationMinutes": 135,
+    "sessionsCount": 11,
+    "rating": 4.5,
+    "ratingCount": 79,
+    "category": "engine",
+    "artwork": "cooling",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "سیستم خنک‌کننده",
+        "shortDescription": "چرا موتور داغ می‌کند، نشتی را چطور پیدا کنید و سیستم را چطور شست‌وشو دهید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c8",
+    "slug": "gearbox-and-clutch",
+    "title": "Gearbox and clutch",
+    "shortDescription": "How manual and automatic gearboxes work, and the signs one is wearing out.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 45,
+    "currency": "USD",
+    "durationMinutes": 200,
+    "sessionsCount": 13,
+    "rating": 4.8,
+    "ratingCount": 74,
+    "category": "drivetrain",
+    "artwork": "gearbox",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "گیربکس و کلاچ",
+        "shortDescription": "گیربکس دستی و اتومات چطور کار می‌کنند و نشانه‌های فرسودگی آن‌ها چیست.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c9",
+    "slug": "sensors-and-electronics",
+    "title": "Sensors and electronics",
+    "shortDescription": "Understand the sensors your car relies on and test them with a multimeter.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 39,
+    "currency": "USD",
+    "durationMinutes": 175,
+    "sessionsCount": 12,
+    "rating": 4.6,
+    "ratingCount": 68,
+    "category": "electrical",
+    "artwork": "sensors",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "سنسورها و الکترونیک",
+        "shortDescription": "سنسورهایی که خودرو به آن‌ها تکیه دارد را بشناسید و با مولتی‌متر تست کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c10",
+    "slug": "heating-and-air-conditioning",
+    "title": "Heating and air conditioning",
+    "shortDescription": "Fix weak airflow, bad smells and a cabin that will not cool down.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 19,
+    "currency": "USD",
+    "durationMinutes": 70,
+    "sessionsCount": 6,
+    "rating": 4.4,
+    "ratingCount": 63,
+    "category": "maintenance",
+    "artwork": "climate",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "گرمایش و تهویه مطبوع",
+        "shortDescription": "جریان هوای ضعیف، بوی بد و کابینی که خنک نمی‌شود را رفع کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c11",
+    "slug": "ignition-and-spark-plugs",
+    "title": "Ignition and spark plugs",
+    "shortDescription": "Find a misfire, read the plugs and replace worn ignition parts.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 29,
+    "currency": "USD",
+    "durationMinutes": 95,
+    "sessionsCount": 8,
+    "rating": 4.7,
+    "ratingCount": 59,
+    "category": "engine",
+    "artwork": "engine",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "جرقه‌زنی و شمع‌ها",
+        "shortDescription": "احتراق ناقص را پیدا کنید، شمع‌ها را بررسی و قطعات فرسوده را تعویض کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c12",
+    "slug": "fuel-system-basics",
+    "title": "Fuel system basics",
+    "shortDescription": "Follow fuel from tank to injector and check pressure safely.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 29,
+    "currency": "USD",
+    "durationMinutes": 120,
+    "sessionsCount": 9,
+    "rating": 4.5,
+    "ratingCount": 54,
+    "category": "engine",
+    "artwork": "oil",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "اصول سیستم سوخت‌رسانی",
+        "shortDescription": "مسیر سوخت از باک تا انژکتور را دنبال کنید و فشار را ایمن بررسی کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c13",
+    "slug": "starter-and-alternator",
+    "title": "Starter and alternator",
+    "shortDescription": "Tell a dead battery from a failing starter or alternator.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 35,
+    "currency": "USD",
+    "durationMinutes": 105,
+    "sessionsCount": 8,
+    "rating": 4.6,
+    "ratingCount": 50,
+    "category": "electrical",
+    "artwork": "battery",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "استارت و دینام",
+        "shortDescription": "باتری خالی را از استارت یا دینام خراب تشخیص دهید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c14",
+    "slug": "lights-fuses-and-wiring",
+    "title": "Lights, fuses and wiring",
+    "shortDescription": "Trace a dead light, swap fuses and repair a damaged wire.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 19,
+    "currency": "USD",
+    "durationMinutes": 80,
+    "sessionsCount": 7,
+    "rating": 4.4,
+    "ratingCount": 46,
+    "category": "electrical",
+    "artwork": "sensors",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "چراغ‌ها، فیوزها و سیم‌کشی",
+        "shortDescription": "علت خاموشی چراغ را پیدا کنید، فیوز را عوض و سیم آسیب‌دیده را تعمیر کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c15",
+    "slug": "steering-and-alignment",
+    "title": "Steering and alignment",
+    "shortDescription": "Spot play in the steering and understand what alignment fixes.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 29,
+    "currency": "USD",
+    "durationMinutes": 100,
+    "sessionsCount": 8,
+    "rating": 4.5,
+    "ratingCount": 42,
+    "category": "brakes",
+    "artwork": "tires",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "فرمان و تنظیم زوایای چرخ",
+        "shortDescription": "لقی فرمان را تشخیص دهید و بدانید تنظیم زوایا چه چیزی را درست می‌کند.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c16",
+    "slug": "shock-absorbers-and-springs",
+    "title": "Shock absorbers and springs",
+    "shortDescription": "Test worn dampers and learn how springs are replaced safely.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 35,
+    "currency": "USD",
+    "durationMinutes": 115,
+    "sessionsCount": 9,
+    "rating": 4.6,
+    "ratingCount": 39,
+    "category": "brakes",
+    "artwork": "brakes",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "کمک‌فنر و فنرها",
+        "shortDescription": "کمک‌فنر فرسوده را آزمایش کنید و تعویض ایمن فنرها را یاد بگیرید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c17",
+    "slug": "automatic-transmission-care",
+    "title": "Automatic transmission care",
+    "shortDescription": "Check the fluid, recognise slipping and avoid expensive damage.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 39,
+    "currency": "USD",
+    "durationMinutes": 130,
+    "sessionsCount": 10,
+    "rating": 4.7,
+    "ratingCount": 35,
+    "category": "drivetrain",
+    "artwork": "gearbox",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "نگهداری گیربکس اتومات",
+        "shortDescription": "روغن را بررسی کنید، بکسوات را بشناسید و از خرابی پرهزینه جلوگیری کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c18",
+    "slug": "driveshafts-and-joints",
+    "title": "Driveshafts and joints",
+    "shortDescription": "Locate clicking noises and inspect boots and joints.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 19,
+    "currency": "USD",
+    "durationMinutes": 75,
+    "sessionsCount": 6,
+    "rating": 4.3,
+    "ratingCount": 31,
+    "category": "drivetrain",
+    "artwork": "gearbox",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "پلوس و مفصل‌ها",
+        "shortDescription": "منشأ صدای تق‌تق را پیدا کنید و گردگیر و مفصل‌ها را بررسی کنید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c19",
+    "slug": "exhaust-and-emissions",
+    "title": "Exhaust and emissions",
+    "shortDescription": "Understand the exhaust path, sensors and common test failures.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 25,
+    "currency": "USD",
+    "durationMinutes": 90,
+    "sessionsCount": 7,
+    "rating": 4.4,
+    "ratingCount": 27,
+    "category": "engine",
+    "artwork": "codes",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "اگزوز و آلایندگی",
+        "shortDescription": "مسیر اگزوز، سنسورها و دلایل رایج رد شدن در معاینه را بشناسید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c20",
+    "slug": "seasonal-car-check",
+    "title": "Seasonal car check",
+    "shortDescription": "A short routine to get your car ready for summer and winter.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 15,
+    "currency": "USD",
+    "durationMinutes": 60,
+    "sessionsCount": 5,
+    "rating": 4.8,
+    "ratingCount": 23,
+    "category": "maintenance",
+    "artwork": "cooling",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "بازبینی فصلی خودرو",
+        "shortDescription": "یک برنامه‌ی کوتاه برای آماده کردن خودرو برای تابستان و زمستان.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c21",
+    "slug": "belts-and-hoses",
+    "title": "Belts and hoses",
+    "shortDescription": "Know when to replace belts and hoses, before they fail.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 19,
+    "currency": "USD",
+    "durationMinutes": 70,
+    "sessionsCount": 6,
+    "rating": 4.5,
+    "ratingCount": 19,
+    "category": "maintenance",
+    "artwork": "engine",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "تسمه‌ها و شلنگ‌ها",
+        "shortDescription": "بدانید تسمه‌ها و شلنگ‌ها را کی باید پیش از خرابی عوض کرد.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c22",
+    "slug": "handbrake-and-abs",
+    "title": "Handbrake and ABS",
+    "shortDescription": "Adjust the handbrake and read what an ABS warning is saying.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 25,
+    "currency": "USD",
+    "durationMinutes": 85,
+    "sessionsCount": 7,
+    "rating": 4.6,
+    "ratingCount": 15,
+    "category": "brakes",
+    "artwork": "brakes",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "ترمز دستی و ABS",
+        "shortDescription": "ترمز دستی را تنظیم کنید و معنی چراغ هشدار ABS را بفهمید.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c23",
+    "slug": "clutch-replacement",
+    "title": "Clutch replacement",
+    "shortDescription": "See the whole job, from removing the gearbox to the first test drive.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 49,
+    "currency": "USD",
+    "durationMinutes": 180,
+    "sessionsCount": 12,
+    "rating": 4.7,
+    "ratingCount": 11,
+    "category": "drivetrain",
+    "artwork": "gearbox",
+    "hasFreePreview": true,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "تعویض کلاچ",
+        "shortDescription": "کل کار را ببینید، از باز کردن گیربکس تا اولین رانندگی آزمایشی.",
+        "teacher": "مدرس نمونه"
+      }
+    }
+  },
+  {
+    "id": "c24",
+    "slug": "hybrid-basics",
+    "title": "Hybrid basics",
+    "shortDescription": "How hybrid cars work and which jobs to leave to a specialist.",
+    "coverImage": "/course-placeholder.svg",
+    "teacher": "Placeholder Teacher",
+    "price": 39,
+    "currency": "USD",
+    "durationMinutes": 110,
+    "sessionsCount": 8,
+    "rating": 4.5,
+    "ratingCount": 8,
+    "category": "electrical",
+    "artwork": "battery",
+    "hasFreePreview": false,
+    "hasCertificate": true,
+    "translations": {
+      "fa": {
+        "title": "آشنایی با خودرو هیبریدی",
+        "shortDescription": "خودروی هیبرید چطور کار می‌کند و چه کارهایی را باید به متخصص سپرد.",
         "teacher": "مدرس نمونه"
       }
     }

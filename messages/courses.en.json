@@ -1,0 +1,75 @@
+{
+  "title": "All courses",
+  "description": "Video lessons with an exam at the end. Complete a course and {brand} gives you a certificate.",
+  "metaDescription": "Car repair video courses with an exam at the end and a certificate from {brand}.",
+  "count": {
+    "one": "{count} course",
+    "other": "{count} courses"
+  },
+  "sort": {
+    "label": "Sort",
+    "options": {
+      "popular": "Most popular",
+      "rating": "Top rated",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    }
+  },
+  "categories": {
+    "label": "Categories",
+    "all": "All",
+    "engine": "Engine",
+    "electrical": "Electrical",
+    "brakes": "Brakes and suspension",
+    "maintenance": "Maintenance",
+    "drivetrain": "Drivetrain"
+  },
+  "filters": {
+    "toggle": "Filters",
+    "duration": "Duration",
+    "durations": {
+      "short": "Under 2 hours",
+      "medium": "2 to 3 hours",
+      "long": "Over 3 hours"
+    },
+    "rating": "Rating",
+    "ratings": {
+      "any": "Any rating",
+      "four": "4.0 and up",
+      "fourHalf": "4.5 and up"
+    },
+    "show": "Show",
+    "preview": "Has a free preview",
+    "reset": "Reset",
+    "apply": {
+      "one": "Show {count} course",
+      "other": "Show {count} courses"
+    }
+  },
+  "card": {
+    "lessons": "{count} lessons",
+    "duration": "{hours} h {minutes} min",
+    "minutesOnly": "{minutes} min",
+    "minutesDigits": 2,
+    "preview": "Free preview",
+    "certificate": "Certificate",
+    "rating": "Rated {rating} out of 5 by {count}"
+  },
+  "results": {
+    "label": "Results for “{query}”",
+    "clear": "Clear search"
+  },
+  "empty": {
+    "title": "No courses found",
+    "searchBody": "Nothing matches “{query}”. Try a shorter or different word.",
+    "body": "Courses are on their way. Check back soon.",
+    "action": "Show all courses"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}"
+  },
+  "loading": "Loading courses"
+}
