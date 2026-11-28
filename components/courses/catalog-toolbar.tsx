@@ -63,8 +63,6 @@ export function CatalogToolbar({
             onChange={setSort}
             className="flex-1 md:flex-none"
             triggerClassName={controlClass}
-            // Phones: from the button's start. Desktop: ends under the button.
-            menuClassName="md:start-auto md:end-0"
           >
             <ArrowUpDown
               className="size-[18px]"

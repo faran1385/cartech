@@ -22,8 +22,6 @@ type Props<T extends string> = {
   children: ReactNode;
   className?: string;
   triggerClassName?: string;
-  /** Position of the menu; it opens from the start edge by default. */
-  menuClassName?: string;
 };
 
 /**
@@ -38,7 +36,6 @@ export function Dropdown<T extends string>({
   children,
   className,
   triggerClassName,
-  menuClassName,
 }: Props<T>) {
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -121,12 +118,12 @@ export function Dropdown<T extends string>({
         aria-activedescendant={optionId(active)}
         tabIndex={-1}
         onKeyDown={onListKey}
+        // Lines up with the button's start edge: left in English, right in Farsi.
         className={cn(
           "absolute start-0 top-full z-20 mt-2 flex min-w-full flex-col gap-0.5 rounded-lg border border-border bg-elevated p-1.5 whitespace-nowrap shadow-menu outline-none duration-200 ease-out",
           open
             ? "visible opacity-100 transition-opacity"
             : "invisible opacity-0 transition-[opacity,visibility]",
-          menuClassName,
         )}
       >
         {options.map((option, index) => (
