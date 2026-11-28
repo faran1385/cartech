@@ -21,7 +21,7 @@ export function CoursesSection({ locale, text, browseHref }: Props) {
       <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 pt-18 md:gap-18 md:px-8 md:py-[clamp(64px,8vw,112px)]">
         <div className="flex flex-col gap-10 md:flex-row md:flex-wrap md:items-center md:gap-x-18 md:gap-y-12">
           <div className="flex min-w-0 flex-col items-start gap-4 md:flex-[1_1_380px] md:gap-6">
-            <SectionTitle data-reveal>{text.title}</SectionTitle>
+            <SectionTitle>{text.title}</SectionTitle>
             <p className="max-w-[460px] text-[15px] leading-[1.55] text-muted rtl:leading-[1.85] md:text-[18px]">
               {text.body}
             </p>
