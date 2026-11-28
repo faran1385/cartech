@@ -12,13 +12,27 @@ export type Course = {
   sessionsCount: number;
   rating: number;
   ratingCount: number;
+  category: CourseCategory;
   /** Line illustration to show while a course has no cover photo. */
   artwork: CourseArtworkName;
   hasFreePreview: boolean;
   hasCertificate: boolean;
 };
 
-export type CourseArtworkName = "engine" | "brakes" | "battery";
+export type CourseCategory =
+  "engine" | "electrical" | "brakes" | "maintenance" | "drivetrain";
+
+export type CourseArtworkName =
+  | "engine"
+  | "brakes"
+  | "battery"
+  | "codes"
+  | "oil"
+  | "tires"
+  | "cooling"
+  | "gearbox"
+  | "sensors"
+  | "climate";
 
 export type CoursesQuery = {
   /** Language of titles and descriptions. */

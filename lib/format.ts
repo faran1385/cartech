@@ -29,3 +29,30 @@ export function formatDuration(
     .replace("{hours}", formatNumber(locale, hours))
     .replace("{minutes}", formatNumber(locale, minutes, labels.minutesDigits));
 }
+
+/** Whole prices: $49 in English, locale digits in Farsi. */
+export function formatPrice(locale: string, value: number, currency: string) {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    minimumFractionDigits: 0,
+  }).format(value);
+}
+
+/** Always one decimal: 4.0, ۴٫۸. */
+export function formatRating(locale: string, value: number) {
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
+/** Picks the singular or plural template and fills in {count}. */
+export function formatCount(
+  locale: string,
+  labels: { one: string; other: string },
+  total: number,
+) {
+  const template = total === 1 ? labels.one : labels.other;
+  return template.replace("{count}", formatNumber(locale, total));
+}

@@ -1,0 +1,75 @@
+{
+  "title": "همه‌ی دوره‌ها",
+  "description": "دوره‌های ویدیویی با آزمون پایانی. دوره را که تمام کنید، {brand} به شما گواهینامه می‌دهد.",
+  "metaDescription": "دوره‌های ویدیویی تعمیر خودرو با آزمون پایانی و گواهینامه از {brand}.",
+  "count": {
+    "one": "{count} دوره",
+    "other": "{count} دوره"
+  },
+  "sort": {
+    "label": "مرتب‌سازی",
+    "options": {
+      "popular": "محبوب‌ترین",
+      "rating": "بالاترین امتیاز",
+      "priceAsc": "قیمت: کم به زیاد",
+      "priceDesc": "قیمت: زیاد به کم"
+    }
+  },
+  "categories": {
+    "label": "دسته‌بندی‌ها",
+    "all": "همه",
+    "engine": "موتور",
+    "electrical": "برق",
+    "brakes": "ترمز و تعلیق",
+    "maintenance": "سرویس و نگهداری",
+    "drivetrain": "انتقال قدرت"
+  },
+  "filters": {
+    "toggle": "فیلترها",
+    "duration": "مدت‌زمان",
+    "durations": {
+      "short": "کمتر از ۲ ساعت",
+      "medium": "۲ تا ۳ ساعت",
+      "long": "بیش از ۳ ساعت"
+    },
+    "rating": "امتیاز",
+    "ratings": {
+      "any": "هر امتیازی",
+      "four": "۴٫۰ به بالا",
+      "fourHalf": "۴٫۵ به بالا"
+    },
+    "show": "نمایش",
+    "preview": "دارای پیش‌نمایش رایگان",
+    "reset": "بازنشانی",
+    "apply": {
+      "one": "نمایش {count} دوره",
+      "other": "نمایش {count} دوره"
+    }
+  },
+  "card": {
+    "lessons": "{count} درس",
+    "duration": "{hours} ساعت و {minutes} دقیقه",
+    "minutesOnly": "{minutes} دقیقه",
+    "minutesDigits": 1,
+    "preview": "پیش‌نمایش رایگان",
+    "certificate": "گواهینامه",
+    "rating": "امتیاز {rating} از ۵ از {count} نفر"
+  },
+  "results": {
+    "label": "نتایج برای «{query}»",
+    "clear": "پاک کردن جستجو"
+  },
+  "empty": {
+    "title": "دوره‌ای پیدا نشد",
+    "searchBody": "چیزی مطابق «{query}» پیدا نشد. واژه‌ی کوتاه‌تر یا دیگری را امتحان کنید.",
+    "body": "دوره‌ها به‌زودی اضافه می‌شوند.",
+    "action": "نمایش همه‌ی دوره‌ها"
+  },
+  "pagination": {
+    "label": "صفحه‌بندی",
+    "previous": "صفحه‌ی قبل",
+    "next": "صفحه‌ی بعد",
+    "page": "صفحه‌ی {page}"
+  },
+  "loading": "در حال بارگذاری دوره‌ها"
+}

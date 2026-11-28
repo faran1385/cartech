@@ -26,6 +26,31 @@ const landingContent = {
 
 export type LandingContent = Awaited<ReturnType<(typeof landingContent)["en"]>>;
 
+const coursesContent = {
+  en: () => import("@/messages/courses.en.json").then((m) => m.default),
+  fa: () => import("@/messages/courses.fa.json").then((m) => m.default),
+};
+
+export type CoursesContent = Awaited<ReturnType<(typeof coursesContent)["en"]>>;
+
+/** Replaces {brand} in every string of a content file. */
+async function withBrand<T>(content: T, locale: Locale): Promise<T> {
+  const dict = await getDictionary(locale);
+  return JSON.parse(
+    JSON.stringify(content).replaceAll(
+      "{brand}",
+      JSON.stringify(dict.brand.name).slice(1, -1),
+    ),
+  ) as T;
+}
+
+/** Course list copy. Edit messages/courses.*.json to change the text. */
+export async function getCoursesContent(
+  locale: Locale,
+): Promise<CoursesContent> {
+  return withBrand(await coursesContent[locale](), locale);
+}
+
 /**
  * All landing page copy (placeholders included) for one language, with the
  * brand name filled in. Edit messages/landing.*.json to change the text.
@@ -33,14 +58,5 @@ export type LandingContent = Awaited<ReturnType<(typeof landingContent)["en"]>>;
 export async function getLandingContent(
   locale: Locale,
 ): Promise<LandingContent> {
-  const [content, dict] = await Promise.all([
-    landingContent[locale](),
-    getDictionary(locale),
-  ]);
-  return JSON.parse(
-    JSON.stringify(content).replaceAll(
-      "{brand}",
-      JSON.stringify(dict.brand.name).slice(1, -1),
-    ),
-  ) as LandingContent;
+  return withBrand(await landingContent[locale](), locale);
 }
