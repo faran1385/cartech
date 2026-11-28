@@ -12,21 +12,20 @@ type Props = {
   closeLabel: string;
 };
 
-/** How long the outro runs. Matches the exit animations in globals.css. */
-const EXIT_MS = 240;
+/** How long the overlay stays after closing: the fade out in globals.css, plus a frame. */
+const EXIT_MS = 220;
 
 /**
  * Search icon in the mobile header. Tapping it turns the header bar itself into
- * the search field, which opens out of the icon, and dims the page behind it.
- * Closing plays the same motion backwards.
+ * the search field and dims the page behind it, fading in and out.
  * The overlay is positioned against the header bar.
  */
 export function MobileSearch({ search, closeLabel }: Props) {
   const { open, show, close } = useMobilePanel("search");
   const toggle = useRef<HTMLButtonElement>(null);
-  // The overlay stays mounted after closing until its outro has played.
+  // The overlay stays mounted after closing until it has faded out.
   const [present, setPresent] = useState(false);
-  // A new field for every opening, so it takes focus even mid-outro.
+  // A new field for every opening, so it takes focus even mid-fade.
   const [session, setSession] = useState(0);
   if (open && !present) setPresent(true);
 
@@ -81,13 +80,12 @@ export function MobileSearch({ search, closeLabel }: Props) {
             if (next && !event.currentTarget.contains(next)) close();
           }}
         >
-          <div className="absolute inset-0 z-10 flex items-center gap-1 ps-3.5 pe-6">
-            <div aria-hidden className="search-backdrop absolute inset-0 bg-background" />
+          <div className="search-bar absolute inset-0 z-10 flex items-center gap-1 bg-background ps-3.5 pe-6">
             <button
               type="button"
               aria-label={closeLabel}
               onClick={dismiss}
-              className={cn(iconButtonClass, "search-back text-foreground")}
+              className={cn(iconButtonClass, "text-foreground")}
             >
               <ArrowLeft
                 className="size-[22px] rtl:-scale-x-100"
@@ -99,7 +97,7 @@ export function MobileSearch({ search, closeLabel }: Props) {
               key={session}
               {...search}
               autoFocus
-              className="search-field min-w-0 flex-1"
+              className="min-w-0 flex-1"
               // A search on the course list keeps the pathname, so close here too.
               onSubmit={close}
             />

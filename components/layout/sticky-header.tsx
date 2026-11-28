@@ -22,7 +22,11 @@ export function StickyHeader({ children }: { children: ReactNode }) {
       for (const entry of entries) {
         if (entry.target === top) {
           if (entry.isIntersecting) delete node.dataset.stuck;
-        } else if (!entry.isIntersecting) {
+        } else if (entry.isIntersecting) {
+          // Almost back at the top: the shadow starts fading before the hand-off.
+          node.dataset.nearTop = "";
+        } else {
+          delete node.dataset.nearTop;
           node.dataset.stuck = "";
         }
       }
