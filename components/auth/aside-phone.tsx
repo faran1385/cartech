@@ -79,10 +79,11 @@ export function AsidePhone({ children }: { children: ReactNode }) {
 
   return (
     // .phone-crop: the box that cuts the phone off, which the scenes measure.
-    // The top padding is the room the springy entrance overshoots into.
+    // The top padding is the room the springy entrance overshoots into. The
+    // scenes keep their content above where the fade starts (--crop-fade).
     <div
       ref={ref}
-      className="phone-crop flex min-h-0 flex-1 items-start justify-center overflow-hidden pt-12"
+      className="phone-crop phone-fade flex min-h-0 flex-1 items-start justify-center overflow-hidden pt-12 [--crop-fade:84%]"
     >
       <div data-aside-phone className="intro-phone flex-none">
         {children}

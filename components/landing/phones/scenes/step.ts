@@ -46,11 +46,12 @@ export const createScene: CreateScene = (root) => {
   const scroll = Math.min(0, room - buttonBottom - BUTTON_GAP);
 
   // The next instruction has to be readable too: the drawing shrinks first, and
-  // the screen stays scrolled by whatever is still missing.
-  const missing = Math.max(
-    0,
-    text.offsetTop + nextInstruction.offsetHeight + BUTTON_GAP - room,
-  );
+  // the screen stays scrolled by whatever is still missing. The auth panel also
+  // keeps the next button clear of its bottom fade.
+  const nextBottom = root.closest(".phone-fade")
+    ? buttonBottom
+    : text.offsetTop + nextInstruction.offsetHeight;
+  const missing = Math.max(0, nextBottom + BUTTON_GAP - room);
   const shrink = Math.min(missing, art.offsetHeight - MIN_ART_HEIGHT);
   const nextScroll = shrink - missing;
 
@@ -110,6 +111,13 @@ export const createScene: CreateScene = (root) => {
         duration: 0.7,
         ease: "power2.inOut",
       },
+      "<",
+    )
+    // The buttons sit at the bottom of the phone, so a shorter drawing does not
+    // move them: they follow the text up by the same amount.
+    .to(
+      [primary, secondary],
+      { y: lift - shrink, duration: 0.7, ease: "power2.inOut" },
       "<",
     )
     .to(

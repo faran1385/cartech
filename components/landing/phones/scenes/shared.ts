@@ -13,8 +13,9 @@ export function zoomOf(element: HTMLElement) {
 }
 
 /**
- * How many px of `element` can be seen, in the screen's own px. The card cuts the phone off, and on
- * small screens it also fades towards that edge (--crop-fade in globals.css).
+ * How many px of `element` can be seen, in the screen's own px. The card cuts
+ * the phone off, and on small screens and in the auth panel it also fades
+ * towards that edge (--crop-fade in globals.css).
  */
 export function visibleRoom(root: HTMLElement, element: HTMLElement) {
   const crop = root.closest<HTMLElement>(".phone-crop")!;

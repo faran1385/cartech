@@ -291,6 +291,15 @@
     }
   }
 
+  /* The auth side panel's phone fades out at the panel's bottom edge. */
+  .phone-fade {
+    mask-image: linear-gradient(
+      to bottom,
+      #000 var(--crop-fade, 66%),
+      transparent
+    );
+  }
+
   /* Phone mockups on mobile fade out where they are cut off. */
   @media (max-width: 767px) {
     .phone-crop {
