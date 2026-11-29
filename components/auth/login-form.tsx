@@ -7,6 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { Choice } from "@/components/ui/choice";
 import { useIdentifier, type IdentifierProblem } from "@/hooks/use-identifier";
 import { useSubmit } from "@/hooks/use-submit";
+import { takeReturnToBasket } from "@/lib/auth/return-path";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import type { AuthContent } from "@/lib/i18n/server";
 import { login, signInWithGoogle } from "@/services/auth";
@@ -45,7 +46,8 @@ export function LoginForm({ locale, text }: Props) {
 
   function enter({ user }: SessionResponse) {
     setUser(user);
-    router.push(localizedHref(locale, "/courses"));
+    const next = takeReturnToBasket() ? "/basket" : "/courses";
+    router.push(localizedHref(locale, next));
   }
 
   function submit(event: FormEvent) {

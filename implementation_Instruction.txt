@@ -206,7 +206,7 @@ Phase 1, UI for all pages (in this order, one page at a time):
   2. Auth: login, sign up
   3. Course catalog [UI done on feat/course-list]
   4. Course page
-  5. Payment page
+  5. Basket page (replaces the payment page) [UI done on feat/basket]
   6. Video player page
   7. Exam page
   8. Certificate page [UI done on feat/certificate]

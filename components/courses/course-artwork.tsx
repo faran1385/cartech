@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import type { CourseArtworkName } from "@/types/course";
 
 const drawings: Record<CourseArtworkName, ReactNode> = {
@@ -147,11 +148,22 @@ const drawings: Record<CourseArtworkName, ReactNode> = {
   ),
 };
 
-/** Line illustration at the top of a course card. */
-export function CourseArtwork({ name }: { name: CourseArtworkName }) {
+type Props = {
+  name: CourseArtworkName;
+  /** Overrides the shape, such as a small thumbnail. */
+  className?: string;
+};
+
+/** Line illustration of a course: the top of its card, or a thumbnail. */
+export function CourseArtwork({ name, className }: Props) {
   return (
     // 16:9 at every width, the shape a real cover photo will use (e.g. 1280x720).
-    <div className="relative aspect-video w-full flex-none bg-surface text-brand-action">
+    <div
+      className={cn(
+        "relative aspect-video w-full flex-none bg-surface text-brand-action",
+        className,
+      )}
+    >
       <svg
         viewBox="0 0 120 120"
         fill="none"

@@ -110,6 +110,7 @@
         "email": "Your email is verified. Pick a course and start watching."
       },
       "action": "Browse courses",
+      "basketAction": "Back to your basket",
       "googleText": "Your Google account is connected. Pick a course and start watching."
     }
   },

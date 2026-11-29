@@ -7,6 +7,7 @@ import { Choice } from "@/components/ui/choice";
 import { FieldError } from "@/components/ui/field-error";
 import { useIdentifier, type IdentifierProblem } from "@/hooks/use-identifier";
 import { useSubmit } from "@/hooks/use-submit";
+import { takeReturnToBasket } from "@/lib/auth/return-path";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/validation";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import type { AuthContent } from "@/lib/i18n/server";
@@ -29,7 +30,7 @@ type Step =
   | { name: "form" }
   | { name: "otp"; resendAfter: number }
   /** Google accounts have nothing left to verify. */
-  | { name: "done"; verified: boolean };
+  | { name: "done"; verified: boolean; toBasket: boolean };
 
 type Problems = {
   identifier?: IdentifierProblem;
@@ -58,6 +59,10 @@ export function SignupFlow({ locale, text }: Props) {
     setProblems({});
     account.clear();
     google.clear();
+  }
+
+  function finish(verified: boolean) {
+    setStep({ name: "done", verified, toBasket: takeReturnToBasket() });
   }
 
   function submit(event: FormEvent) {
@@ -95,7 +100,7 @@ export function SignupFlow({ locale, text }: Props) {
         onChange={() => setStep({ name: "form" })}
         onVerified={(response) => {
           if (response.purpose === "signup") setUser(response.user);
-          setStep({ name: "done", verified: true });
+          finish(true);
         }}
         text={text}
       />
@@ -109,10 +114,17 @@ export function SignupFlow({ locale, text }: Props) {
         text={
           step.verified ? t.done.text[identifier.method] : t.done.googleText
         }
-        action={{
-          href: localizedHref(locale, "/courses"),
-          label: t.done.action,
-        }}
+        action={
+          step.toBasket
+            ? {
+                href: localizedHref(locale, "/basket"),
+                label: t.done.basketAction,
+              }
+            : {
+                href: localizedHref(locale, "/courses"),
+                label: t.done.action,
+              }
+        }
       />
     );
   }
@@ -199,7 +211,7 @@ export function SignupFlow({ locale, text }: Props) {
             void google.run(async () => {
               const { user } = await signInWithGoogle();
               setUser(user);
-              setStep({ name: "done", verified: false });
+              finish(false);
             })
           }
         />
