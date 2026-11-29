@@ -113,6 +113,7 @@ app/
     (player)/learn/[slug]/exam/[examId]/page.tsx
     (auth)/login/page.tsx
     (auth)/signup/page.tsx
+    (auth)/reset-password/page.tsx
     (account)/profile/page.tsx
     certificate/[id]/page.tsx      standalone public certificate page
   api/                             mock route handlers (section 8)
