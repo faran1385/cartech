@@ -6,11 +6,13 @@ import { PhoneFrame } from "./phone-frame";
 type Props = {
   text: LandingContent["screens"]["question"];
   className?: string;
+  /** Without the phone frame around it. */
+  bare?: boolean;
 };
 
-export function QuestionScreen({ text, className }: Props) {
+export function QuestionScreen({ text, className, bare }: Props) {
   return (
-    <PhoneFrame className={className}>
+    <PhoneFrame className={className} bare={bare}>
       {/* The data-question hooks drive the animation in scenes/question.ts. */}
       <ScreenBar>
         <span className="grid *:col-start-1 *:row-start-1">

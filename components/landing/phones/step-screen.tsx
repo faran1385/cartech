@@ -25,11 +25,13 @@ function Instruction({
 type Props = {
   text: LandingContent["screens"]["step"];
   className?: string;
+  /** Without the phone frame around it. */
+  bare?: boolean;
 };
 
-export function StepScreen({ text, className }: Props) {
+export function StepScreen({ text, className, bare }: Props) {
   return (
-    <PhoneFrame className={className}>
+    <PhoneFrame className={className} bare={bare}>
       {/* The data-step hooks drive the animation in scenes/step.ts. The "next"
           texts are the following instruction, hidden until the scene shows it. */}
       <ScreenBar>

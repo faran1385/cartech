@@ -1,16 +1,35 @@
+import { PhoneFrame } from "@/components/landing/phones/phone-frame";
+import { QuestionScreen } from "@/components/landing/phones/question-screen";
+import { ScanScreen } from "@/components/landing/phones/scan-screen";
+import { StepScreen } from "@/components/landing/phones/step-screen";
 import { cn } from "@/lib/cn";
-import type { AuthContent } from "@/lib/i18n/server";
+import type { AuthContent, LandingContent } from "@/lib/i18n/server";
+import { AsidePhone } from "./aside-phone";
 
-/** Wide screens only: what the account is for, with a glimpse of the app. */
-export function AuthAside({ text }: { text: AuthContent["aside"] }) {
-  const { screen } = text;
+type Props = {
+  text: AuthContent["aside"];
+  screens: LandingContent["screens"];
+};
+
+/** Wide screens only: what the account is for, with the app's three steps. */
+export function AuthAside({ text, screens }: Props) {
+  // The order they play in. The first one is the still picture.
+  const steps = [
+    { name: "scan", screen: <ScanScreen bare text={screens.scan} /> },
+    {
+      name: "question",
+      screen: <QuestionScreen bare text={screens.question} />,
+    },
+    { name: "step", screen: <StepScreen bare text={screens.step} /> },
+  ];
 
   return (
     <aside
       aria-hidden
-      className="me-8 mb-8 hidden min-h-[640px] min-w-0 flex-1 flex-col justify-between overflow-hidden rounded-[28px] bg-surface min-[900px]:flex"
+      // Shorter than the page and centred beside the form.
+      className="my-8 me-8 hidden h-[clamp(560px,calc(100dvh-200px),640px)] min-w-0 flex-1 flex-col self-center overflow-hidden rounded-[28px] bg-surface min-[900px]:flex"
     >
-      <div className="flex max-w-[480px] flex-col gap-3.5 px-[clamp(32px,4vw,56px)] pt-[clamp(32px,4vw,56px)]">
+      <div className="flex max-w-[480px] flex-col gap-3.5 px-[clamp(32px,4vw,56px)] pt-[clamp(32px,4vw,48px)]">
         <p className="text-[clamp(26px,2.4vw,32px)] leading-[1.12] font-bold ltr:tracking-[-0.03em] rtl:leading-[1.4]">
           {text.title}
         </p>
@@ -18,29 +37,25 @@ export function AuthAside({ text }: { text: AuthContent["aside"] }) {
           {text.text}
         </p>
       </div>
-      <div className="mt-10 flex h-[360px] w-[264px] flex-col gap-[18px] self-center rounded-t-[40px] border-8 border-b-0 border-screen bg-background px-[18px] pt-6">
-        <span className="text-[13px] font-medium text-muted">
-          {screen.label}
-        </span>
-        <span className="text-xl leading-[1.2] font-bold ltr:tracking-[-0.02em] rtl:leading-[1.4]">
-          {screen.question}
-        </span>
-        <div className="flex flex-col gap-2.5">
-          {screen.options.map((option, index) => (
-            <span
-              key={option}
-              className={cn(
-                "flex h-[52px] items-center rounded-lg border px-4 text-[15px]",
-                index === 0
-                  ? "border-brand bg-brand-tint font-bold"
-                  : "border-border font-medium",
-              )}
-            >
-              {option}
-            </span>
-          ))}
-        </div>
-      </div>
+      <AsidePhone>
+        <PhoneFrame>
+          {/* One frame, with the screens stacked inside it. */}
+          <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]">
+            {steps.map((step, index) => (
+              <div
+                key={step.name}
+                data-aside-screen={step.name}
+                className={cn(
+                  "col-start-1 row-start-1 flex min-h-0 flex-col",
+                  index > 0 && "invisible",
+                )}
+              >
+                {step.screen}
+              </div>
+            ))}
+          </div>
+        </PhoneFrame>
+      </AsidePhone>
     </aside>
   );
 }

@@ -1,16 +1,7 @@
 {
   "aside": {
     "title": "Car trouble? Follow the steps.",
-    "text": "One account for the {brand} app and your courses.",
-    "screen": {
-      "label": "Diagnosis",
-      "question": "What is the problem?",
-      "options": [
-        "Engine",
-        "Battery",
-        "Something else"
-      ]
-    }
+    "text": "One account for the {brand} app and your courses."
   },
   "method": {
     "phone": "Phone",

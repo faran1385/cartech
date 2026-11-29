@@ -302,10 +302,12 @@
     }
   }
 
-  /* Hero phones wait out of sight until their entrance is ready. If the script
-     is slow or never arrives, they show up on their own after a few seconds. */
+  /* Hero and auth panel phones wait out of sight until their entrance is ready.
+     If the script is slow or never arrives, they show up on their own after a
+     few seconds. */
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .hero-phone:not([data-ready]) {
+    .hero-phone:not([data-ready]),
+    .intro-phone:not([data-ready]) {
       opacity: 0;
       animation: show 0s 4s forwards;
     }

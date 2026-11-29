@@ -129,7 +129,8 @@ export const createScene: CreateScene = (root) => {
     )
     .to(circle, { strokeDashoffset: -90, duration: 2.2, ease: "none" }, "<")
     // Hold on the new instruction, then clear it for the next round.
-    .to([track, fill, nextProgress], { autoAlpha: 0, duration: 0.4 }, ">-0.1")
+    .addLabel("outro", ">-0.1")
+    .to([track, fill, nextProgress], { autoAlpha: 0, duration: 0.4 }, "outro")
     .to(progress, { autoAlpha: 1, y: 0, duration: 0.3 }, "<0.2");
 
   return timeline;

@@ -13,6 +13,8 @@ import { PhoneFrame } from "./phone-frame";
 type Props = {
   text: LandingContent["screens"]["scan"];
   className?: string;
+  /** Without the phone frame around it. */
+  bare?: boolean;
 };
 
 const corner = "absolute size-6 border-brand";
@@ -56,13 +58,13 @@ function CarOutline() {
   );
 }
 
-export function ScanScreen({ text, className }: Props) {
+export function ScanScreen({ text, className, bare }: Props) {
   const chevron = (
     <ChevronRight className="size-4 rtl:-scale-x-100" strokeWidth={2} />
   );
 
   return (
-    <PhoneFrame className={className}>
+    <PhoneFrame className={className} bare={bare}>
       <ScreenBar>
         <ScreenTitle>{text.title}</ScreenTitle>
         <Caption>{text.action}</Caption>
