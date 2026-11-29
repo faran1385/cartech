@@ -35,3 +35,5 @@ export const requestPasswordReset = (body: OtpRequest) =>
 
 export const resetPassword = (body: PasswordResetRequest) =>
   post<{ ok: true }>("/password/reset", body);
+
+export const logout = () => post<{ ok: true }>("/logout");

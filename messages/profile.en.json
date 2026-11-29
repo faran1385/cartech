@@ -1,0 +1,149 @@
+{
+  "metaTitle": "Your profile",
+  "metaDescription": "Your courses, certificates and account settings.",
+  "loading": "Loading your profile",
+  "title": "Your profile",
+  "logout": "Log out",
+  "logoutFailed": "Could not log out. Check your connection and try again.",
+  "prompt": {
+    "title": "Add your name and address",
+    "text": "Your name is printed on your certificates. Your address is used for billing and shipping.",
+    "action": "Complete profile"
+  },
+  "tabs": {
+    "label": "Profile sections",
+    "courses": "My courses",
+    "certificates": "Certificates",
+    "account": "Account"
+  },
+  "courses": {
+    "title": "My courses",
+    "count": { "one": "{count} course", "other": "{count} courses" },
+    "status": {
+      "notStarted": "Not started",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
+    "watched": "{watched} of {total} lessons watched",
+    "start": "Start course",
+    "continue": "Continue watching",
+    "open": "Open course",
+    "certificate": "View certificate",
+    "empty": {
+      "title": "No courses yet",
+      "text": "Courses you buy show up here, with your progress and a button to pick up where you stopped.",
+      "action": "Browse courses"
+    }
+  },
+  "certificates": {
+    "title": "Certificates",
+    "count": { "one": "{count} certificate", "other": "{count} certificates" },
+    "issued": "Issued {date}",
+    "view": "View",
+    "pdf": "PDF",
+    "image": "Image",
+    "print": "Print",
+    "more": "More actions",
+    "downloadPdf": "Download PDF",
+    "downloadImage": "Download image",
+    "locked": {
+      "title": "Add your name to open your certificates",
+      "text": "Your first and last name are printed on them.",
+      "action": "Add name"
+    },
+    "empty": {
+      "title": "No certificates yet",
+      "text": "Finish a course and pass its exam to get a certificate from {brand}. You can view, download and print it here.",
+      "action": "Browse courses"
+    }
+  },
+  "account": {
+    "save": "Save changes",
+    "saved": "Saved",
+    "personal": {
+      "title": "Personal info",
+      "text": "Your name is printed on your certificates.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "firstNameRequired": "Enter your first name.",
+      "lastNameRequired": "Enter your last name."
+    },
+    "avatar": {
+      "upload": "Upload photo",
+      "remove": "Remove",
+      "alt": "Your photo",
+      "invalid": "Choose a JPG, PNG or WebP image under 2 MB."
+    },
+    "contact": {
+      "title": "Phone and email",
+      "text": "You can log in with either one. Each can belong to one account only.",
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "change": "Change",
+      "changeLabel": { "phone": "Change phone number", "email": "Change email" },
+      "verify": "Verify",
+      "add": "Add and verify",
+      "addHint": "We will send a code to confirm it.",
+      "verifyHint": {
+        "phone": "We will send a code to this number.",
+        "email": "We will send a code to this email."
+      },
+      "emailPlaceholder": "Add an email address",
+      "taken": {
+        "phone": "This number already belongs to another account.",
+        "email": "This email already belongs to another account."
+      },
+      "same": {
+        "phone": "This is already your number.",
+        "email": "This is already your email."
+      },
+      "drawer": {
+        "title": {
+          "phone": "Phone number",
+          "email": "Email"
+        },
+        "close": "Close",
+        "enter": {
+          "phone": "Enter the new number. We will send it a code.",
+          "email": "Enter the new email. We will send it a code."
+        },
+        "send": "Send code",
+        "done": {
+          "phone": "Your phone number is verified.",
+          "email": "Your email is verified."
+        },
+        "finish": "Done"
+      }
+    },
+    "billing": {
+      "title": "Billing and shipping",
+      "text": "Used for invoices and for anything we ship to you.",
+      "address": "Address",
+      "addressPlaceholder": "Street, building and unit",
+      "postalCode": "Postal code",
+      "postalCodeInvalid": "This postal code does not look right."
+    },
+    "password": {
+      "title": "Password",
+      "text": "Choose a strong password you do not use anywhere else.",
+      "label": "Password",
+      "change": "Change password",
+      "changeShort": "Change",
+      "close": "Close",
+      "current": "Current password",
+      "currentPlaceholder": "Your current password",
+      "currentRequired": "Enter your current password.",
+      "wrong": "The current password is wrong.",
+      "same": "Choose a password different from the current one.",
+      "submit": "Save password",
+      "done": "Your password is changed.",
+      "finish": "Done"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "text": "Language and theme for this website.",
+      "language": "Language",
+      "theme": "Theme"
+    }
+  }
+}

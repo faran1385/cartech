@@ -1,0 +1,43 @@
+{
+  "active": {
+    "profile": {
+      "id": "u_1001",
+      "firstName": "Amir",
+      "lastName": "Rezaei",
+      "avatarUrl": null,
+      "phone": { "value": "+989123456789", "verified": true },
+      "email": { "value": "amir.rezaei@example.com", "verified": false },
+      "address": "No. 12, Valiasr Street, Tehran",
+      "postalCode": "1234567890"
+    },
+    "translations": {
+      "fa": {
+        "firstName": "امیر",
+        "lastName": "رضایی",
+        "address": "تهران، خیابان ولیعصر، پلاک ۱۲"
+      }
+    },
+    "enrollments": [
+      { "courseId": "c2", "watchedCount": 7 },
+      { "courseId": "c3", "watchedCount": 10 },
+      { "courseId": "c6", "watchedCount": 0 }
+    ],
+    "certificates": [
+      { "id": "cert-7f3a21", "courseId": "c3", "issuedAt": "2026-11-12" }
+    ]
+  },
+  "new": {
+    "profile": {
+      "id": "u_1002",
+      "firstName": null,
+      "lastName": null,
+      "avatarUrl": null,
+      "phone": { "value": "+989123456789", "verified": true },
+      "email": null,
+      "address": null,
+      "postalCode": null
+    },
+    "enrollments": [],
+    "certificates": []
+  }
+}

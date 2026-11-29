@@ -40,6 +40,15 @@ const authContent = {
 
 export type AuthContent = Awaited<ReturnType<(typeof authContent)["en"]>>;
 
+const profileContent = {
+  en: () => import("@/messages/profile.en.json").then((m) => m.default),
+  fa: () => import("@/messages/profile.fa.json").then((m) => m.default),
+};
+
+export type ProfileContent = Awaited<
+  ReturnType<(typeof profileContent)["en"]>
+>;
+
 /** Replaces {brand} in every string of a content file. */
 async function withBrand<T>(content: T, locale: Locale): Promise<T> {
   const dict = await getDictionary(locale);
@@ -61,6 +70,13 @@ export async function getCoursesContent(
 /** Log in, sign up and password reset copy: messages/auth.*.json. */
 export async function getAuthContent(locale: Locale): Promise<AuthContent> {
   return withBrand(await authContent[locale](), locale);
+}
+
+/** Profile page copy: messages/profile.*.json. */
+export async function getProfileContent(
+  locale: Locale,
+): Promise<ProfileContent> {
+  return withBrand(await profileContent[locale](), locale);
 }
 
 /**
