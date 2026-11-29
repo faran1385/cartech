@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { StoreHydrator } from "@/components/layout/store-hydrator";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -47,7 +45,6 @@ export default async function RootLayout({
   children,
 }: LayoutProps<"/[locale]">) {
   const locale = await getLocale();
-  const dict = await getDictionary(locale);
 
   return (
     <html
@@ -60,9 +57,8 @@ export default async function RootLayout({
         <ThemeProvider>
           <StoreHydrator />
           <SmoothScroll />
-          <Header locale={locale} dict={dict} />
-          <main className="flex-1">{children}</main>
-          <Footer locale={locale} dict={dict} />
+          {/* Header and footer come from each route group's layout. */}
+          {children}
         </ThemeProvider>
       </body>
     </html>
