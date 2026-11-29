@@ -56,6 +56,13 @@ export type CertificateContent = Awaited<
   ReturnType<(typeof certificateContent)["en"]>
 >;
 
+const basketContent = {
+  en: () => import("@/messages/basket.en.json").then((m) => m.default),
+  fa: () => import("@/messages/basket.fa.json").then((m) => m.default),
+};
+
+export type BasketContent = Awaited<ReturnType<(typeof basketContent)["en"]>>;
+
 /** Replaces {brand} in every string of a content file. */
 async function withBrand<T>(content: T, locale: Locale): Promise<T> {
   const dict = await getDictionary(locale);
@@ -91,6 +98,11 @@ export async function getCertificateContent(
   locale: Locale,
 ): Promise<CertificateContent> {
   return withBrand(await certificateContent[locale](), locale);
+}
+
+/** Basket page copy: messages/basket.*.json. */
+export async function getBasketContent(locale: Locale): Promise<BasketContent> {
+  return withBrand(await basketContent[locale](), locale);
 }
 
 /**

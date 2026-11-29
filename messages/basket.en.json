@@ -1,0 +1,62 @@
+{
+  "metaTitle": "Basket",
+  "metaDescription": "The courses you have added, and what they cost together.",
+  "title": "Basket",
+  "loading": "Loading your basket",
+  "count": {
+    "one": "{count} course",
+    "other": "{count} courses"
+  },
+  "list": {
+    "label": "Courses in your basket",
+    "lessons": "{count} lessons",
+    "duration": "{hours} h {minutes} min",
+    "minutesOnly": "{minutes} min",
+    "minutesDigits": 2,
+    "remove": "Remove",
+    "removeLabel": "Remove {title} from basket",
+    "removed": "Course removed from your basket.",
+    "browse": "Keep browsing courses"
+  },
+  "summary": {
+    "title": "Order summary",
+    "total": "Total",
+    "discount": "Discount",
+    "discountValue": "−{amount}",
+    "payable": "Payable"
+  },
+  "coupon": {
+    "label": "Discount code",
+    "placeholder": "Enter code",
+    "apply": "Apply",
+    "applying": "Checking the code",
+    "invalid": "This code is not valid or has expired.",
+    "applied": "{percent}% off the total",
+    "remove": "Remove",
+    "removeLabel": "Remove discount code"
+  },
+  "pay": {
+    "member": "Pay",
+    "visitor": "Log in to pay",
+    "pending": "Processing payment",
+    "memberNote": "Lessons, the exam and the certificate unlock as soon as you pay.",
+    "visitorNote": "You will log in or sign up first. Your basket stays as it is.",
+    "failed": "The payment did not go through. Please try again."
+  },
+  "empty": {
+    "title": "Your basket is empty",
+    "text": "Courses you add show up here, so you can pay for several at once.",
+    "action": "Browse courses"
+  },
+  "error": {
+    "title": "Your basket did not load",
+    "text": "Your courses are still saved. Check your connection and try again.",
+    "update": "The prices could not be updated.",
+    "retry": "Try again"
+  },
+  "paid": {
+    "title": "Payment complete",
+    "text": "Your courses are unlocked. Order number: {order}",
+    "action": "Go to my courses"
+  }
+}
