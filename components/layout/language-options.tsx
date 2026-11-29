@@ -11,10 +11,21 @@ import { cn } from "@/lib/cn";
 import { localeNames, locales, type Locale } from "@/lib/i18n/config";
 import { rememberLocale, switchLocalePath } from "@/lib/i18n/switch";
 
-type Props = { locale: Locale; label: string; onSelect?: () => void };
+type Props = {
+  locale: Locale;
+  label: string;
+  onSelect?: () => void;
+  /** Query string to keep, such as "?tab=account". */
+  query?: string;
+};
 
 /** Both languages side by side, each written in its own language. */
-export function LanguageOptions({ locale, label, onSelect }: Props) {
+export function LanguageOptions({
+  locale,
+  label,
+  onSelect,
+  query = "",
+}: Props) {
   const pathname = usePathname();
 
   return (
@@ -22,7 +33,7 @@ export function LanguageOptions({ locale, label, onSelect }: Props) {
       {locales.map((option) => (
         <Link
           key={option}
-          href={switchLocalePath(pathname, option)}
+          href={`${switchLocalePath(pathname, option)}${query}`}
           hrefLang={option}
           lang={option}
           aria-current={option === locale ? "true" : undefined}

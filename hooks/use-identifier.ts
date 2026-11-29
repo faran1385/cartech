@@ -13,8 +13,8 @@ export type IdentifierProblem =
   "phoneRequired" | "phoneInvalid" | "emailRequired" | "emailInvalid";
 
 /** The "phone or email" part of the auth forms. Both drafts are kept. */
-export function useIdentifier() {
-  const [method, setMethod] = useState<AuthMethod>("phone");
+export function useIdentifier(initialMethod: AuthMethod = "phone") {
+  const [method, setMethod] = useState<AuthMethod>(initialMethod);
   const [country, setCountry] = useState<CountryCode>(defaultCountry);
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");

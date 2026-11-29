@@ -210,7 +210,7 @@ Phase 1, UI for all pages (in this order, one page at a time):
   6. Video player page
   7. Exam page
   8. Certificate page
-  9. Profile page
+  9. Profile page [UI done on feat/profile]
   (Admin panel is not designed yet, so it is out of scope for now.)
   Each page is built against mock data (section 8) from day one, so the UI always renders real-shaped data and has loading/empty/error states. No hard-coded content inside JSX.
 
