@@ -53,7 +53,8 @@
   }
 }
 
-[data-theme="dark"] {
+/* A light-only page (the certificate) never takes the dark tokens. */
+[data-theme="dark"]:not(:has([data-light-only])) {
   --background: #0b0d12;
   --foreground: #f4f6fa;
   --muted: #9299a8;
@@ -131,6 +132,11 @@
 @layer base {
   * {
     border-color: var(--border);
+  }
+
+  /* next-themes writes color-scheme on the element itself. */
+  html:has([data-light-only]) {
+    color-scheme: light !important;
   }
 
   body {
