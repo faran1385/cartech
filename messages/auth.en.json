@@ -1,0 +1,159 @@
+{
+  "aside": {
+    "title": "Car trouble? Follow the steps.",
+    "text": "One account for the {brand} app and your courses.",
+    "screen": {
+      "label": "Diagnosis",
+      "question": "What is the problem?",
+      "options": [
+        "Engine",
+        "Battery",
+        "Something else"
+      ]
+    }
+  },
+  "method": {
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "fields": {
+    "phone": "Phone number",
+    "phonePlaceholder": "912 345 6789",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordPlaceholder": "Your password",
+    "newPasswordPlaceholder": "Create a password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "countryPicker": {
+    "button": "Country code {dial}",
+    "search": "Search country",
+    "list": "Countries",
+    "empty": "No country found"
+  },
+  "countries": {
+    "ir": "Iran",
+    "de": "Germany",
+    "gb": "United Kingdom",
+    "us": "United States",
+    "ca": "Canada",
+    "tr": "Turkey",
+    "ae": "United Arab Emirates",
+    "fr": "France",
+    "nl": "Netherlands",
+    "se": "Sweden"
+  },
+  "strength": {
+    "label": "Password rules",
+    "levels": [
+      "Weak",
+      "Fair",
+      "Good",
+      "Strong"
+    ],
+    "rules": {
+      "length": "8+ characters",
+      "number": "A number",
+      "case": "Upper and lower case",
+      "symbol": "A symbol"
+    },
+    "met": "met",
+    "unmet": "not met"
+  },
+  "google": "Continue with Google",
+  "or": "or",
+  "errors": {
+    "phoneRequired": "Enter your phone number.",
+    "phoneInvalid": "This phone number does not look right.",
+    "emailRequired": "Enter your email.",
+    "emailInvalid": "This email address does not look right.",
+    "passwordRequired": "Enter your password.",
+    "passwordShort": "Use at least 8 characters.",
+    "terms": "Accept the terms to create an account.",
+    "codeIncomplete": "Enter all 6 digits.",
+    "generic": "Something went wrong. Check your connection and try again."
+  },
+  "login": {
+    "metaTitle": "Log in",
+    "title": "Log in",
+    "subtitle": "Use your phone number or email, and your password.",
+    "tabs": "Log in with",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "submit": "Log in",
+    "switchText": "New here?",
+    "switchLink": "Create an account",
+    "wrong": {
+      "phone": "The phone number or password is wrong. Check both and try again.",
+      "email": "The email or password is wrong. Check both and try again."
+    }
+  },
+  "signup": {
+    "metaTitle": "Create your account",
+    "title": "Create your account",
+    "subtitle": {
+      "phone": "We will text a code to your number to confirm it.",
+      "email": "We will email a code to confirm your address."
+    },
+    "tabs": "Sign up with",
+    "agreeBefore": "I agree to the",
+    "terms": "Terms",
+    "and": "and",
+    "privacy": "Privacy Policy",
+    "agreeAfter": ".",
+    "submit": "Create account",
+    "switchText": "Already have an account?",
+    "switchLink": "Log in",
+    "exists": {
+      "phone": "This number already has an account.",
+      "email": "This email already has an account."
+    },
+    "existsLink": "Log in instead",
+    "done": {
+      "title": "You are all set",
+      "text": {
+        "phone": "Your phone number is verified. Pick a course and start watching.",
+        "email": "Your email is verified. Pick a course and start watching."
+      },
+      "action": "Browse courses",
+      "googleText": "Your Google account is connected. Pick a course and start watching."
+    }
+  },
+  "otp": {
+    "title": "Enter the code",
+    "sentBefore": "We sent a 6-digit code to",
+    "sentAfter": ".",
+    "label": "6-digit code",
+    "wrong": "That code is not right. Check the message and try again.",
+    "resendIn": "Resend code in {time}",
+    "resend": "Resend code",
+    "resent": "A new code is on its way.",
+    "change": {
+      "phone": "Change number",
+      "email": "Change email"
+    },
+    "submit": "Verify"
+  },
+  "reset": {
+    "metaTitle": "Reset your password",
+    "title": "Reset your password",
+    "subtitle": {
+      "phone": "Enter your phone number and we will text you a code.",
+      "email": "Enter your email and we will send you a code."
+    },
+    "tabs": "Reset with",
+    "submit": "Send code",
+    "back": "Back to log in",
+    "newTitle": "Set a new password",
+    "newSubtitle": "Pick a password you have not used here before.",
+    "save": "Save password",
+    "done": {
+      "title": "Password updated",
+      "text": "Log in with your new password.",
+      "action": "Log in"
+    }
+  }
+}
