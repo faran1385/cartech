@@ -1,0 +1,29 @@
+{
+  "metaTitle": "Certificate",
+  "title": "Certificate of completion",
+  "loading": "Loading certificate",
+  "language": "Certificate language",
+  "downloadPdf": "Download PDF",
+  "downloadImage": "Download image",
+  "print": "Print",
+  "exportError": "The file could not be created. Try again, or use Print.",
+  "locked": {
+    "title": "Complete your profile to view your certificate",
+    "body": "Your name is printed on your certificate. Add your first and last name in your account to continue.",
+    "action": "Complete profile"
+  },
+  "notFound": {
+    "title": "Certificate not found",
+    "body": "Check that the link is complete and try again."
+  },
+  "sheet": {
+    "brand": "{brand}",
+    "heading": "Certificate of completion",
+    "certifies": "This certifies that",
+    "completed": "has successfully completed the course",
+    "dateLabel": "Date of issue",
+    "seal": "Seal",
+    "signature": "[Signature]",
+    "signer": "[Name], [Title]"
+  }
+}

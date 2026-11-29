@@ -45,8 +45,15 @@ const profileContent = {
   fa: () => import("@/messages/profile.fa.json").then((m) => m.default),
 };
 
-export type ProfileContent = Awaited<
-  ReturnType<(typeof profileContent)["en"]>
+export type ProfileContent = Awaited<ReturnType<(typeof profileContent)["en"]>>;
+
+const certificateContent = {
+  en: () => import("@/messages/certificate.en.json").then((m) => m.default),
+  fa: () => import("@/messages/certificate.fa.json").then((m) => m.default),
+};
+
+export type CertificateContent = Awaited<
+  ReturnType<(typeof certificateContent)["en"]>
 >;
 
 /** Replaces {brand} in every string of a content file. */
@@ -77,6 +84,13 @@ export async function getProfileContent(
   locale: Locale,
 ): Promise<ProfileContent> {
   return withBrand(await profileContent[locale](), locale);
+}
+
+/** Certificate page and certificate copy: messages/certificate.*.json. */
+export async function getCertificateContent(
+  locale: Locale,
+): Promise<CertificateContent> {
+  return withBrand(await certificateContent[locale](), locale);
 }
 
 /**

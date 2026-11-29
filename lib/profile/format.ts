@@ -46,11 +46,18 @@ export function formatPhone(locale: string, e164: string) {
   return `${dial} ${grouped}`;
 }
 
-/** "12 Nov 2026" in English, the Persian calendar in Farsi. */
-export function formatDate(locale: string, isoDate: string) {
+/**
+ * "12 Nov 2026" in English, the Persian calendar in Farsi. Farsi month names
+ * are always written out.
+ */
+export function formatDate(
+  locale: string,
+  isoDate: string,
+  month: "short" | "long" = "short",
+) {
   return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-GB", {
     day: "numeric",
-    month: locale === "fa" ? "long" : "short",
+    month: locale === "fa" ? "long" : month,
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(isoDate));
