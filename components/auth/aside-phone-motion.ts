@@ -1,13 +1,17 @@
 import { gsap } from "gsap";
+import { createScene as createChatScene } from "@/components/landing/phones/scenes/chat";
 import { createScene as createQuestionScene } from "@/components/landing/phones/scenes/question";
 import { createScene as createScanScene } from "@/components/landing/phones/scenes/scan";
 import { createScene as createStepScene } from "@/components/landing/phones/scenes/step";
+import { createScene as createSupportScene } from "@/components/landing/phones/scenes/support";
 import type { CreateScene } from "@/components/landing/phones/scenes/types";
 
 const scenes: Record<string, CreateScene> = {
   scan: createScanScene,
   question: createQuestionScene,
   step: createStepScene,
+  chat: createChatScene,
+  support: createSupportScene,
 };
 
 const ENTRANCE = 1.5;

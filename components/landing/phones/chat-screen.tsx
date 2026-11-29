@@ -14,11 +14,13 @@ import { PhoneFrame } from "./phone-frame";
 type Props = {
   text: LandingContent["screens"]["chat"];
   className?: string;
+  /** Without the phone frame around it. */
+  bare?: boolean;
 };
 
-export function ChatScreen({ text, className }: Props) {
+export function ChatScreen({ text, className, bare }: Props) {
   return (
-    <PhoneFrame className={className}>
+    <PhoneFrame className={className} bare={bare}>
       <ScreenBar>
         <span className="flex items-center gap-2">
           <StatusDot className="size-2" />

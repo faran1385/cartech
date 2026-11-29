@@ -103,7 +103,9 @@ export const createScene: CreateScene = (root) => {
   show(start, scrollAfterChoice(bottomOf(start)), "+=0.25");
 
   // Hold on the finished conversation, then clear it for the next round.
-  timeline.to(track, { autoAlpha: 0, duration: 0.4 }, "+=2");
+  timeline
+    .addLabel("outro", "+=2")
+    .to(track, { autoAlpha: 0, duration: 0.4 }, "outro");
 
   // The markup ships with the reply already chosen; start without it.
   gsap.set(choice, { attr: { "data-selected": "false" } });

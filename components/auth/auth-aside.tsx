@@ -1,7 +1,9 @@
+import { ChatScreen } from "@/components/landing/phones/chat-screen";
 import { PhoneFrame } from "@/components/landing/phones/phone-frame";
 import { QuestionScreen } from "@/components/landing/phones/question-screen";
 import { ScanScreen } from "@/components/landing/phones/scan-screen";
 import { StepScreen } from "@/components/landing/phones/step-screen";
+import { SupportScreen } from "@/components/landing/phones/support-screen";
 import { cn } from "@/lib/cn";
 import type { AuthContent, LandingContent } from "@/lib/i18n/server";
 import { AsidePhone } from "./aside-phone";
@@ -11,16 +13,21 @@ type Props = {
   screens: LandingContent["screens"];
 };
 
-/** Wide screens only: what the account is for, with the app's three steps. */
+/** Wide screens only: what the account is for, with the app's screens. */
 export function AuthAside({ text, screens }: Props) {
   // The order they play in. The first one is the still picture.
-  const steps = [
+  const slides = [
     { name: "scan", screen: <ScanScreen bare text={screens.scan} /> },
     {
       name: "question",
       screen: <QuestionScreen bare text={screens.question} />,
     },
     { name: "step", screen: <StepScreen bare text={screens.step} /> },
+    { name: "chat", screen: <ChatScreen bare text={screens.chat} /> },
+    {
+      name: "support",
+      screen: <SupportScreen bare text={screens.support} />,
+    },
   ];
 
   return (
@@ -41,16 +48,16 @@ export function AuthAside({ text, screens }: Props) {
         <PhoneFrame>
           {/* One frame, with the screens stacked inside it. */}
           <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)]">
-            {steps.map((step, index) => (
+            {slides.map((slide, index) => (
               <div
-                key={step.name}
-                data-aside-screen={step.name}
+                key={slide.name}
+                data-aside-screen={slide.name}
                 className={cn(
                   "col-start-1 row-start-1 flex min-h-0 flex-col",
                   index > 0 && "invisible",
                 )}
               >
-                {step.screen}
+                {slide.screen}
               </div>
             ))}
           </div>

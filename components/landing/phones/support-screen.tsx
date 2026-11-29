@@ -15,11 +15,13 @@ import { PhoneFrame } from "./phone-frame";
 type Props = {
   text: LandingContent["screens"]["support"];
   className?: string;
+  /** Without the phone frame around it. */
+  bare?: boolean;
 };
 
-export function SupportScreen({ text, className }: Props) {
+export function SupportScreen({ text, className, bare }: Props) {
   return (
-    <PhoneFrame className={className}>
+    <PhoneFrame className={className} bare={bare}>
       <ScreenBar>
         <ScreenTitle>{text.title}</ScreenTitle>
         <span className="flex h-7 items-center rounded-lg bg-surface px-3 text-[12px] font-bold">

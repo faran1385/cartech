@@ -120,7 +120,9 @@ export const createScene: CreateScene = (root) => {
   show(answer, bottomOf(answer), ">");
 
   // Hold on the finished conversation, then clear it for the next round.
-  timeline.to([track, composer], { autoAlpha: 0, duration: 0.4 }, "+=2");
+  timeline
+    .addLabel("outro", "+=2")
+    .to([track, composer], { autoAlpha: 0, duration: 0.4 }, "outro");
 
   return timeline;
 };
