@@ -2,121 +2,36 @@
  * The story: he walks in pulling the cart, spins round, searches it, finds
  * nothing, jumps, checks again, turns to you and shrugs, then walks off.
  */
-import { gsap } from "gsap";
+import { stance } from "@/components/character/pose";
+import { createRig } from "@/components/character/rig";
 import {
-  FRONT_X,
-  HANDLE_REACH,
-  STOP_X,
-  frontStance,
-  stance,
-  startPose,
-  type Pose,
-} from "./pose";
-import { createRig } from "./rig";
+  createStory,
+  distance,
+  type Stride,
+} from "@/components/character/timeline";
+import { FRONT_X, HANDLE_REACH, STOP_X, frontStance, startPose } from "./pose";
+import { cartRig } from "./rig";
 
-/** Length of one walking step on the floor. */
-const STRIDE = 32;
 /** Steps that bring him in, and the longer way out of sight. */
 const STEPS_IN = 11;
 const STEPS_OUT = 12;
-const distance = (steps: number) => (steps - 1) * STRIDE;
 
-type Tween = gsap.TweenVars;
-
-/** Builds one looping pass. GSAP's power1 is a true parabola: use it for falls. */
+/** Builds one looping pass. */
 export function createScene(svg: Element) {
   const pose = startPose(STOP_X - distance(STEPS_IN));
-  const draw = createRig(svg);
-  const timeline = gsap.timeline({
-    repeat: -1,
-    repeatDelay: 0.4,
-    defaults: { ease: "sine.inOut" },
-    onUpdate: () => draw(pose),
-  });
+  const { to, blink, step, walk, play } = createStory(
+    pose,
+    createRig(svg, cartRig),
+  );
 
-  const to = (
-    at: number,
-    duration: number,
-    values: Partial<Pose>,
-    ease?: Tween["ease"],
-  ) => {
-    timeline.to(pose, { ...values, duration, ...(ease ? { ease } : {}) }, at);
-  };
-
-  const blink = (at: number) => {
-    to(at, 0.06, { eyeOpen: 0 }, "power1.in");
-    to(at + 0.08, 0.09, { eyeOpen: 1 }, "power1.out");
-  };
-
-  /** One foot picks up, travels and lands: up and down under gravity. */
-  const step = (
-    at: number,
-    duration: number,
-    foot: "left" | "right",
-    target: { x: number; z: number },
-    yaw: number,
-    height: number,
-    ease: Tween["ease"] = "sine.inOut",
-  ) => {
-    to(
-      at,
-      duration,
-      {
-        [`${foot}X`]: target.x,
-        [`${foot}Z`]: target.z,
-        [`${foot}Yaw`]: yaw,
-      },
-      ease,
-    );
-    to(at, duration / 2, { [`${foot}Y`]: height }, "power1.out");
-    to(at + duration / 2, duration / 2, { [`${foot}Y`]: 0 }, "power1.in");
-  };
-
-  /**
-   * Walks right from one place to another. The first and last steps are half
-   * length, so he speeds up and slows down; a planted foot never slides.
-   */
-  const walk = (at: number, from: number, steps: number, pace: number) => {
-    let x = from;
-    for (let i = 0; i < steps; i += 1) {
-      const start = at + i * pace;
-      const first = i === 0;
-      const last = i === steps - 1;
-      const next = x + (first || last ? STRIDE / 2 : STRIDE);
-      const foot = i % 2 ? "left" : "right";
-      const side = i % 2 ? -1 : 1;
-      const ease = first ? "power1.in" : last ? "power1.out" : "none";
-
-      to(start, pace, { x: next }, ease);
-      // The cart is heavier: it lags as he sets off, and runs on as he stops.
-      if (!last) {
-        to(
-          start,
-          pace,
-          { cartX: next - HANDLE_REACH },
-          first ? "power2.in" : ease,
-        );
-      }
-      step(
-        start,
-        pace,
-        foot,
-        stance(last ? next : next + STRIDE / 2, 90, side),
-        90,
-        last ? 6 : 10,
-        "sine.inOut",
-      );
-      // Hips are lowest when both feet are down, highest passing over one.
-      to(start, pace / 2, { y: 1 }, "sine.out");
-      to(start + pace / 2, pace / 2, { y: last ? 0 : -2.5 }, "sine.in");
-      to(start, pace, { swing: last ? 0 : side });
-      x = next;
-    }
-    return at + steps * pace;
+  /** The cart is heavier: it lags as he sets off, and runs on as he stops. */
+  const pullCart = ({ at, pace, next, ease, first, last }: Stride) => {
+    if (last) return;
+    to(at, pace, { cartX: next - HANDLE_REACH }, first ? "power2.in" : ease);
   };
 
   // 1. Walking in, content.
-  const arrived = walk(0, STOP_X - distance(STEPS_IN), STEPS_IN, 0.3);
+  const arrived = walk(0, STOP_X - distance(STEPS_IN), STEPS_IN, 0.3, pullCart);
   blink(1.3);
   const last = arrived - 0.3;
   to(last, 0.4, { cartX: STOP_X - HANDLE_REACH + 9 }, "power1.out");
@@ -312,7 +227,7 @@ export function createScene(svg: Element) {
   step(t + 0.08, 0.22, "left", stance(STOP_X, 90, -1), 90, 7);
   step(t + 0.3, 0.22, "right", stance(STOP_X, 90, 1), 90, 7);
   to(t + 0.28, 0.3, { rightGrip: 1, pitch: 11, shoulders: 0 }, "power2.inOut");
-  const gone = walk(t + 0.64, STOP_X, STEPS_OUT, 0.34);
+  const gone = walk(t + 0.64, STOP_X, STEPS_OUT, 0.34, pullCart);
   // Out of sight before the loop starts over.
   to(
     gone - 0.34,
@@ -321,7 +236,6 @@ export function createScene(svg: Element) {
     "power1.out",
   );
 
-  draw(pose);
   // The first pass skips the empty moment before he steps into view.
-  return timeline.seek(0.6, false);
+  return play(0.6);
 }
