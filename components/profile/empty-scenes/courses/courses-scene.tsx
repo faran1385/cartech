@@ -5,7 +5,7 @@ import {
   ScenePlayer,
   type SceneSource,
 } from "@/components/character/scene-player";
-import { Marks, Plug, Remote, Screen, Shadows, Stool } from "./props";
+import { Cord, Marks, Plug, Remote, Screen, Shadows, Stool } from "./props";
 
 const source: SceneSource = {
   animate: async () => (await import("./scene")).createScene,
@@ -23,10 +23,10 @@ export function CoursesScene() {
           <g className="fill-surface">
             <Shadow />
           </g>
+          <Cord />
           <Screen layer="screenBack" />
-          <Stool layer="stoolBack" />
+          <Stool />
           <Figure />
-          <Stool layer="stoolFront" />
           <Remote />
           <Plug />
           <Screen layer="screenFront" />

@@ -47,9 +47,15 @@ function Leg({ name }: { name: "left" | "right" }) {
   );
 }
 
-function Arm({ name }: { name: "left" | "right" }) {
+function Arm({
+  name,
+  layer,
+}: {
+  name: "left" | "right";
+  layer: "Back" | "Front";
+}) {
   return (
-    <g data-p={`${name}ArmGroup`}>
+    <g data-p={`${name}Arm${layer}`}>
       <Limb part={`${name}Arm`} width={8} color={shirtColor} />
       {/* Bare forearm and rolled cuff, shown as a sleeve goes up. */}
       <Limb part={`${name}Skin`} width={7} color="var(--background)" />
@@ -113,6 +119,8 @@ export function Shadow() {
 export function Figure() {
   return (
     <g>
+      <Arm name="left" layer="Back" />
+      <Arm name="right" layer="Back" />
       <Leg name="left" />
       <Leg name="right" />
       <g data-p="torso">
@@ -149,26 +157,26 @@ export function Figure() {
           r="3.2"
           className="fill-background stroke-foreground"
         />
-        <path
-          data-p="crown"
-          d="M-20.5-10A23 23 0 0 1 20.5-10Q0-16-20.5-10Z"
-          className="fill-brand-action stroke-foreground"
-        />
-        <path
-          data-p="brim"
-          className="stroke-foreground"
-          strokeWidth="8"
-          fill="none"
-        />
-        <path
-          data-p="brim"
-          className="stroke-brand-action"
-          strokeWidth="4"
-          fill="none"
-        />
+        <g data-p="cap">
+          <path
+            d="M-20.5-10A23 23 0 0 1 20.5-10Q0-16-20.5-10Z"
+            className="fill-brand-action stroke-foreground"
+          />
+          {/* Filled, so side on the brim is one solid shape with no slit. */}
+          <path
+            data-p="brim"
+            className="fill-foreground stroke-foreground"
+            strokeWidth="8"
+          />
+          <path
+            data-p="brim"
+            className="fill-brand-action stroke-brand-action"
+            strokeWidth="4"
+          />
+        </g>
       </g>
-      <Arm name="left" />
-      <Arm name="right" />
+      <Arm name="left" layer="Front" />
+      <Arm name="right" layer="Front" />
     </g>
   );
 }

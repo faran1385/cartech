@@ -1,13 +1,14 @@
 /*
  * The story: he walks in with a folding stool, sits down to watch, and nothing
- * plays. The remote fails, so does a whack, and the plug leads nowhere. He drops
- * back onto the stool, chin in hands, and waits for you.
+ * plays. The remote fails, so does a whack, and then he finds the screen was
+ * never plugged in. He drops back onto the stool, chin on hand, and waits.
  */
 import { stance } from "@/components/character/pose";
 import { createRig } from "@/components/character/rig";
 import { createStory, distance } from "@/components/character/timeline";
 import {
   ARRIVE_X,
+  DROP_X,
   SEAT_Y,
   SEAT_YAW,
   STOOL_X,
@@ -42,11 +43,11 @@ export function createScene(svg: Element) {
   // 2. Flicks the stool open behind him and sits.
   let t = arrived;
   to(t, 0.3, { yaw: SEAT_YAW, pitch: 15, y: -5, headYaw: -12 });
-  to(t, 0.28, { rightCarry: 0, rightPlace: 1 }, "power2.inOut");
+  to(t, 0.28, { leftCarry: 0, leftPlace: 1 }, "power2.inOut");
   to(t + 0.08, 0.26, { stoolOpen: 1 }, "back.out(2.2)");
   to(t + 0.24, 0.14, { stoolHeld: 0 }, "power1.in");
   to(t + 0.24, 0.16, { stoolHeight: 0 }, "power1.in");
-  to(t + 0.42, 0.25, { rightPlace: 0 });
+  to(t + 0.42, 0.25, { leftPlace: 0 });
   step(t + 0.04, 0.22, "left", seatStance(-1), SEAT_YAW - 10, 6);
   step(t + 0.26, 0.22, "right", seatStance(1), SEAT_YAW + 6, 6);
   // Down under his own weight, a small bounce, settle.
@@ -199,7 +200,8 @@ export function createScene(svg: Element) {
   t = impact + 1.34;
   cut(t, { screenFront: 1 });
   to(t + 0.05, 0.62, { x: BEHIND_X }, "sine.inOut");
-  to(t, 0.4, { y: -23, pitch: 46, headPitch: 6, rightDig: 1 });
+  to(t, 0.4, { y: -27, pitch: 52, headPitch: 6 });
+  to(t + 0.35, 0.42, { rightDig: 1 });
   step(t, 0.19, "right", stance(BEHIND_X - 48, 90, 1, 6), 90, 7);
   step(t + 0.19, 0.2, "left", stance(BEHIND_X - 20, 90, -1), 90, 7);
   step(t + 0.38, 0.2, "right", stance(BEHIND_X + 12, 90, 1), 90, 6);
@@ -207,7 +209,8 @@ export function createScene(svg: Element) {
   [1.8, -2.2, 1.6, -1.2, 0].forEach((angle, i) => {
     to(t + 0.55 + i * 0.12, 0.12, { wobble: angle });
   });
-  cut(t + 0.8, { plug: 1 });
+  // His hand closes on the plug.
+  to(t + 0.82, 0.16, { plugHeld: 1 }, "power2.out");
 
   // 8. Out he backs, holding what he found.
   t += 1.2;
@@ -218,7 +221,7 @@ export function createScene(svg: Element) {
   step(t + 0.18, 0.2, "right", stance(WHACK_X + 4, 90, 1), 90, 7);
   step(t + 0.36, 0.22, "left", stance(WHACK_X - 14, 90, -1), 90, 7);
   cut(t + 0.64, { screenFront: 0 });
-  // The loose end swings to rest.
+  // The cord swings to rest.
   [15, -10, 7, -4.5, 2.5, -1, 0].forEach((swing, i) => {
     to(t + 0.2 + i * 0.28, 0.28, { cableSwing: swing });
   });
@@ -247,6 +250,7 @@ export function createScene(svg: Element) {
   to(t + 0.04, 0.18, { y: -5 });
   to(t + 0.3, 0.14, { y: -1 });
   // The plug falls.
+  cut(t, { plugX: DROP_X, plugTurn: -82 });
   const drop = t + 0.28;
   to(drop, 0.2, { rightHold: 0 });
   to(drop + 0.04, 0.32, { plugHeld: 0 }, "power2.in");
@@ -258,7 +262,7 @@ export function createScene(svg: Element) {
   to(t + 0.28, 0.08, { stoolOpen: 1.1 }, "power2.out");
   to(t + 0.36, 0.25, { stoolOpen: 1 }, "back.out(3)");
 
-  // 10. Chin in hands. A look at you. And he waits.
+  // 10. Chin on hand. A look at you. And he waits.
   t += 0.56;
   to(t, 0.5, waiting, "power2.inOut");
   to(t, 0.3, { shoulders: 3, gazeX: 0, gazeY: 0 });

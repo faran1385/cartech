@@ -111,6 +111,7 @@ export function createScene(svg: Element) {
   to(t, 0.2, { leftNail: 0, leftShake: 1, miss: 0 }, "power3.out");
   to(t + 0.04, 0.2, { rightSwing: 0 }, "power2.out");
   to(t + 0.06, 0.08, { hammerHeld: 0 }, "none");
+  cut(t + 0.2, { hammerFront: 0 });
   to(t + 0.06, 0.38, { hammerY: 4 }, "power2.in");
   to(t + 0.44, 0.1, { hammerY: 11, hammerAngle: -8 }, "power1.out");
   to(t + 0.54, 0.1, { hammerY: 4, hammerAngle: 0 }, "power1.in");

@@ -52,6 +52,8 @@ export function startPose(x: number) {
     ghost: 0,
     // Hammer: in the hand, or falling
     hammerHeld: 1,
+    /** 0 once it has left his hand and is clear of him. */
+    hammerFront: 1,
     hammerX: WORK_X + 18,
     hammerY: 5,
     hammerAngle: 4,
@@ -111,6 +113,7 @@ export function readyPose(): CertificatesPose {
     frameAngle: 0,
     ghost: 0.9,
     hammerHeld: 0,
+    hammerFront: 0,
     stage: 1,
   };
 }

@@ -78,21 +78,28 @@ export function drawFace(
       `Q${n(mx)} ${n(my + middle + open)} ${n(mx - half)} ${n(my + corner + p.mouthSlant)}Z`,
   });
 
-  // The cap: its crown rolls with the nod, its brim points where he looks.
+  // The cap is one piece: the brim is drawn on a level head, then the whole
+  // cap nods with it, so the crown and brim can never come apart.
   const [hx, hy] = screen(centre);
   const roll = (nod * 180 * forward[0]) / Math.PI;
-  const drop = Math.sin(nod) * front * 5;
-  set("crown", {
+  const drop = Math.sin(nod) * front * 12;
+  set("cap", {
     transform: `translate(${n(hx)} ${n(hy + drop)}) rotate(${n(roll)})`,
   });
+  /** A point on a level head, seen from its centre. */
+  const level = (side: number, up: number, ahead: number) => {
+    const [x, y] = screen(
+      add(centre, scale(right, side), scale(UP, up), scale(forward, ahead)),
+    );
+    return [x - hx, y - hy];
+  };
   // Worn pushed back from the front, so the brows are never covered.
-  const peak = 11.5 + front * 5;
-  const from = screen(on(-17, 11.5 + front, 12));
-  const to = screen(on(17, 11.5 + front, 12));
-  const tip = screen(on(0, peak, HEAD + 11));
+  const from = level(-17, 11.5 + front, 12);
+  const to = level(17, 11.5 + front, 12);
+  const tip = level(0, 11.5 + front * 5, HEAD + 11);
   const control = [0, 1].map((i) => n(2 * tip[i] - (from[i] + to[i]) / 2));
   set("brim", {
-    d: `M${from.map(n).join(" ")}Q${control.join(" ")} ${to.map(n).join(" ")}`,
+    d: `M${from.map(n).join(" ")}Q${control.join(" ")} ${to.map(n).join(" ")}Z`,
   });
   // Facing away, the brim is hidden behind the head.
   show("brim", forward[2] > -0.35);

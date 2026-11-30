@@ -97,6 +97,11 @@ export const certificatesRig: SceneRig<CertificatesPose> = {
     return { target: to, pole: elbow };
   },
 
+  armOnTop: (p) => {
+    if (p.leftRoll > 0.5) return "left";
+    if (p.rightRoll > 0.5) return "right";
+  },
+
   draw(p, body, { set, show }) {
     set("frame", {
       transform: `translate(${n(p.hangX)} ${n(FLOOR - p.hangY)}) rotate(${n(p.frameAngle)})`,
@@ -127,6 +132,8 @@ export const certificatesRig: SceneRig<CertificatesPose> = {
       transform: `translate(${n(x)} ${n(y)}) rotate(${n(-angle)})`,
     });
     set("handle", { d: `M-3 0H${HANDLE}` });
+    show("hammerBack", p.hammerFront <= 0.5);
+    show("hammerFront", p.hammerFront > 0.5);
 
     // A finger reaches from the hand to the corner it pushes.
     const [cx, cy] = corner(p);

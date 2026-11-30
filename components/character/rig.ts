@@ -7,6 +7,7 @@ import {
   line,
   mix,
   n,
+  rad,
   scale,
   screen,
   sub,
@@ -19,7 +20,16 @@ import { skeleton, type Body, type HandHook } from "./skeleton";
 export type SceneRig<P extends BasePose> = {
   hands?: HandHook<P>;
   draw?: (pose: P, body: Body, kit: Kit) => void;
+  /** An arm that has to lie on top of the other, while one works on the other. */
+  armOnTop?: (pose: P) => "left" | "right" | undefined;
 };
+
+/**
+ * As the body turns from facing you to side on, the far arm passes behind it
+ * between these angles. No pose rests in between.
+ */
+const PASS_FROM = Math.sin(rad(37));
+const PASS_TO = Math.sin(rad(43));
 
 /** Draws poses into the markup of <Figure />, <Effects /> and a scene's props. */
 export function createRig<P extends BasePose>(
@@ -98,23 +108,31 @@ export function createRig<P extends BasePose>(
     set("head", { transform: `rotate(${n(p.headTilt)} ${n(nx)} ${n(ny)})` });
     circle("skull", head);
 
-    const chest = upper(0, 22)[2];
-    const depth = (name: "left" | "right") =>
-      (arms[name].elbow[2] + arms[name].hand[2]) / 2;
-    const sides = (["left", "right"] as const).toSorted(
-      (a, b) => depth(a) - depth(b),
+    // What is in front follows only from which way the body faces, never from
+    // where a hand happens to be: nothing swaps places in the middle of a move.
+    const turned = Math.sin(rad(p.yaw)); // 1: his right side is towards you
+    const nearLast =
+      turned >= 0 ? (["left", "right"] as const) : (["right", "left"] as const);
+    const away = clamp(
+      (Math.abs(turned) - PASS_FROM) / (PASS_TO - PASS_FROM),
+      0,
+      1,
     );
-    const behind = sides.filter((name) => depth(name) < chest - 4);
+    // Each arm is drawn behind the body, and again in front. Fading out the
+    // front one moves the far arm behind without a jump.
+    nearLast.forEach((name, i) => {
+      const opacity = i === 0 ? n(1 - away) : 1;
+      set(`${name}ArmFront`, { opacity });
+      show(`${name}ArmFront`, opacity > 0);
+    });
+    const top = scene.armOnTop?.(p);
     stack([
-      ...behind.map((name) => `${name}ArmGroup`),
-      ...(["left", "right"] as const)
-        .toSorted((a, b) => legs[a].knee[2] - legs[b].knee[2])
-        .map((name) => `${name}LegGroup`),
+      ...nearLast.map((name) => `${name}LegGroup`),
       "torso",
       "head",
-      ...sides
-        .filter((name) => !behind.includes(name))
-        .map((name) => `${name}ArmGroup`),
+      ...nearLast
+        .toSorted((a, b) => Number(a === top) - Number(b === top))
+        .map((name) => `${name}ArmFront`),
     ]);
 
     // Shadows shrink as he leaves the floor.

@@ -23,8 +23,9 @@ export function CertificatesScene() {
         </g>
         <Nail />
         <Frame />
+        <Hammer layer="hammerBack" />
         <Figure />
-        <Hammer />
+        <Hammer layer="hammerFront" />
         <Marks />
         <Effects />
       </g>

@@ -3,8 +3,12 @@ import { basePose, stance, type BasePose } from "@/components/character/pose";
 /** Where the stool is set down, and where the screen stands. */
 export const STOOL_X = 188;
 export const SCREEN_X = 328;
+/** Where the screen's plug lies, unplugged, until he finds it. */
+export const PLUG = { x: SCREEN_X + 36, height: 5 };
 /** Where he stops to put the stool behind him. */
 export const ARRIVE_X = STOOL_X + 22;
+/** Where it lands when he lets go of it. */
+export const DROP_X = ARRIVE_X + 64;
 /** Which way he faces when seated: mostly towards the screen. */
 export const SEAT_YAW = 65;
 /** How low his hips are on the stool. */
@@ -22,9 +26,10 @@ export function startPose(x: number) {
     // Hands: how far each is drawn towards one of these places (0 to 1)
     leftRest: 0,
     rightRest: 0,
-    rightCarry: 1,
+    // The stool is carried on his far side, so it stays behind him
+    leftCarry: 1,
     /** Reaching back to set the stool down. */
-    rightPlace: 0,
+    leftPlace: 0,
     rub: 0,
     /** Which hand is ahead while rubbing them together, -1 to 1. */
     rubPhase: 0,
@@ -39,7 +44,6 @@ export function startPose(x: number) {
     rightStrike: 0,
     rightDig: 0,
     rightHold: 0,
-    leftChin: 0,
     rightChin: 0,
     // Stool: in the hand, or standing where it was put
     stoolHeld: 1,
@@ -51,11 +55,12 @@ export function startPose(x: number) {
     remoteX: STOOL_X - 4,
     remoteY: 104,
     remoteSpin: 20,
-    // Plug and its cable
-    plug: 0,
-    plugHeld: 1,
-    plugX: ARRIVE_X + 66,
-    plugY: 5,
+    // The plug on the end of the screen's cord
+    plugHeld: 0,
+    plugX: PLUG.x,
+    plugY: PLUG.height,
+    /** How it lies: which way its prongs point, in degrees from upwards. */
+    plugTurn: 82,
     cableSwing: 0,
     // Screen
     /** 1 while he is behind it. */
@@ -72,13 +77,14 @@ export function startPose(x: number) {
 
 export type CoursesPose = BasePose & ReturnType<typeof startPose>;
 
-/** Chin in both hands, looking at you. */
+/** Chin on his hand, elbow on his knee, looking at you. */
 export const waiting = {
   pitch: 34,
   headPitch: -13,
   headYaw: -SEAT_YAW,
   headTilt: 7,
-  leftChin: 1,
+  leftRest: 1,
+  rightRest: 0,
   rightChin: 1,
   eyeOpen: 0.62,
   brow: -0.15,
@@ -103,7 +109,7 @@ export function waitPose(): CoursesPose {
     rightX: right.x,
     rightZ: right.z,
     rightYaw: SEAT_YAW + 6,
-    rightCarry: 0,
+    leftCarry: 0,
     stoolHeld: 0,
     stoolOpen: 1,
     stoolHeight: 0,
@@ -112,8 +118,8 @@ export function waitPose(): CoursesPose {
     remoteX: STOOL_X - 44,
     remoteY: 3,
     remoteSpin: 96,
-    plug: 1,
-    plugHeld: 0,
+    plugX: DROP_X,
+    plugTurn: -82,
     play: 1,
     stage: 1,
   };

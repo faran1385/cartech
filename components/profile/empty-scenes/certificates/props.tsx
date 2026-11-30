@@ -65,21 +65,26 @@ export function Nail() {
   );
 }
 
-/** Origin: the grip. It points to the right. */
-export function Hammer() {
+/**
+ * In his hand it is drawn in front of him, dropped it lies behind his feet.
+ * Origin: the grip. It points to the right.
+ */
+export function Hammer({ layer }: { layer: "hammerBack" | "hammerFront" }) {
   return (
-    <g data-p="hammer">
-      <path data-p="handle" className="stroke-foreground" strokeWidth="6.5" />
-      <path data-p="handle" className="stroke-brand-action" strokeWidth="3" />
-      <rect
-        x="15"
-        y="-9"
-        width="8"
-        height="18"
-        rx="2"
-        className="fill-foreground stroke-foreground"
-        strokeWidth="1.6"
-      />
+    <g data-p={layer}>
+      <g data-p="hammer">
+        <path data-p="handle" className="stroke-foreground" strokeWidth="6.5" />
+        <path data-p="handle" className="stroke-brand-action" strokeWidth="3" />
+        <rect
+          x="15"
+          y="-9"
+          width="8"
+          height="18"
+          rx="2"
+          className="fill-foreground stroke-foreground"
+          strokeWidth="1.6"
+        />
+      </g>
     </g>
   );
 }

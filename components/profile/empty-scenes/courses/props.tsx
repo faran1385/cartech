@@ -2,29 +2,27 @@ import { FLOOR } from "@/components/character/math";
 import { SCREEN_X, STOOL_X } from "./pose";
 
 /** A folding stool. Origin: the floor under its middle. */
-export function Stool({ layer }: { layer: "stoolBack" | "stoolFront" }) {
+export function Stool() {
   return (
-    <g data-p={layer}>
-      <g data-p="stool">
-        <path
-          data-p="stoolLegs"
-          className="stroke-foreground"
-          strokeWidth="3"
-          fill="none"
-        />
-        <path
-          data-p="stoolSeat"
-          className="stroke-foreground"
-          strokeWidth="9"
-          fill="none"
-        />
-        <path
-          data-p="stoolSeat"
-          className="stroke-brand-action"
-          strokeWidth="5"
-          fill="none"
-        />
-      </g>
+    <g data-p="stool">
+      <path
+        data-p="stoolLegs"
+        className="stroke-foreground"
+        strokeWidth="3"
+        fill="none"
+      />
+      <path
+        data-p="stoolSeat"
+        className="stroke-foreground"
+        strokeWidth="9"
+        fill="none"
+      />
+      <path
+        data-p="stoolSeat"
+        className="stroke-brand-action"
+        strokeWidth="5"
+        fill="none"
+      />
     </g>
   );
 }
@@ -99,33 +97,30 @@ export function Remote() {
   );
 }
 
-/** A plug on a cable that goes nowhere. */
+/** The screen's cord. Drawn first, so it comes out from behind the screen. */
+export function Cord() {
+  return (
+    <path
+      data-p="cord"
+      className="stroke-foreground"
+      strokeWidth="3"
+      fill="none"
+    />
+  );
+}
+
 export function Plug() {
   return (
-    <g data-p="cable" display="none">
-      <path
-        data-p="cord"
-        className="stroke-foreground"
-        strokeWidth="3"
-        fill="none"
+    <g data-p="plug" className="stroke-foreground" strokeWidth="2.2">
+      <path d="M-3-6V-12M3-6V-12" />
+      <rect
+        x="-7"
+        y="-7"
+        width="14"
+        height="11"
+        rx="3"
+        className="fill-brand-action"
       />
-      <path
-        data-p="cordEnd"
-        d="M0 0L-5-3M0 0L-6 1M0 0L-3 4"
-        className="stroke-brand-action"
-        strokeWidth="2"
-      />
-      <g data-p="plug" className="stroke-foreground" strokeWidth="2.2">
-        <path d="M-3-6V-12M3-6V-12" />
-        <rect
-          x="-7"
-          y="-7"
-          width="14"
-          height="11"
-          rx="3"
-          className="fill-brand-action"
-        />
-      </g>
     </g>
   );
 }

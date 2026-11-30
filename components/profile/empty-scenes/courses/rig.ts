@@ -6,12 +6,13 @@ import {
   clamp,
   mix,
   n,
+  rad,
   scale,
   screen,
   type Vec,
 } from "@/components/character/math";
 import type { SceneRig } from "@/components/character/rig";
-import { SCREEN_X, STOOL_X, type CoursesPose } from "./pose";
+import { PLUG, SCREEN_X, STOOL_X, type CoursesPose } from "./pose";
 
 /** Between a free object and one in the hand. */
 const between = (
@@ -43,9 +44,10 @@ export const coursesRig: SceneRig<CoursesPose> = {
     reach(from(hips, 20, 8, 9), p[`${name}Rest`]);
     reach(upper(side * 3, 17 + side * p.rubPhase * 4, 21), p.rub);
 
-    if (name === "right") {
-      reach(from(shoulder, 7, -41, 8), p.rightCarry);
-      reach([STOOL_X + 2, 40, 12], p.rightPlace);
+    if (name === "left") {
+      reach(from(shoulder, -23, -34, 8), p.leftCarry);
+      reach([STOOL_X + 2, 40, -12], p.leftPlace);
+    } else {
       reach(from(hips, -2, 6, 13), p.rightPocket);
       reach(
         from(shoulder, 30 + p.press * 13, -13 + p.jolt * 10 + p.press * 2, 3),
@@ -54,21 +56,19 @@ export const coursesRig: SceneRig<CoursesPose> = {
       reach(from(shoulder, -17, 23, 10), p.rightToss);
       reach(from(shoulder, -30, 22, 14), p.rightWind);
       reach([SCREEN_X - 50, 84, 8], p.rightStrike);
-      reach(from(shoulder, 30, -30, 4), p.rightDig);
+      reach([PLUG.x - 3, PLUG.height + 8, 10], p.rightDig);
       reach(from(shoulder, 36, -7, 6), p.rightHold);
+      // The jaw in his palm, the elbow dropped towards his knee.
+      reach(add(head, [-5, -25, 16]), p.rightChin);
+      elbow = mix(elbow, [0.2, -1, 0.3], p.rightChin);
     }
-
-    // Hands cup the chin from either side, elbows splayed towards the knees.
-    // Turned to the camera, his right hand is on the left of the picture.
-    const chin = p[`${name}Chin`];
-    reach(add(head, [side * -11, -23, 16]), chin);
-    elbow = mix(elbow, [side * -0.9, -1, 0.3], chin);
 
     return { target: to, pole: elbow };
   },
 
   draw(p, body, { set, show }) {
     const [hx, hy] = screen(body.arms.right.hand);
+    const [lx, ly] = screen(body.arms.left.hand);
 
     // The stool hangs from the hand by its seat; its legs cross as it opens.
     const open = clamp(p.stoolOpen, 0, 1.1);
@@ -77,11 +77,11 @@ export const coursesRig: SceneRig<CoursesPose> = {
     const held = clamp(p.stoolHeld, 0, 1);
     const [sx, sy] = between(
       [STOOL_X, FLOOR - p.stoolHeight],
-      [hx, hy + high - 1],
+      [lx, ly + high - 1],
       held,
     );
     set("stool", {
-      transform: `translate(${n(sx)} ${n(sy)}) rotate(${n(held * p.swing * -7)})`,
+      transform: `translate(${n(sx)} ${n(sy)}) rotate(${n(held * p.swing * 7)})`,
     });
     set("stoolLegs", {
       d: `M${n(-half)} 0L${n(half)} ${n(-high)}M${n(half)} 0L${n(-half)} ${n(-high)}`,
@@ -89,8 +89,6 @@ export const coursesRig: SceneRig<CoursesPose> = {
     set("stoolSeat", {
       d: `M${n(-half - 2)} ${n(-high)}H${n(half + 2)}`,
     });
-    show("stoolBack", held <= 0.5);
-    show("stoolFront", held > 0.5);
     set("stoolShadow", { opacity: n((1 - held) * clamp(open, 0, 1)) });
 
     // The remote points at the screen in the hand, and spins in the air.
@@ -110,27 +108,30 @@ export const coursesRig: SceneRig<CoursesPose> = {
       transform: `translate(${n(rx + 15)} ${n(ry - 3)}) scale(${n((0.6 + p.signal * 0.5) * 100) / 100})`,
     });
 
-    // The cable hangs from the plug, or lies where it fell.
+    // The cord runs from under the screen, sags to the floor and ends in the
+    // plug, wherever that is: lying there, or in his hand.
     const plugHeld = clamp(p.plugHeld, 0, 1);
     const [px, py] = between(
       [p.plugX, FLOOR - p.plugY],
       [hx + 3, hy - 8],
       plugHeld,
     );
-    const [ex, ey] = between(
-      [p.plugX - 34, FLOOR + 1],
-      [px - 6 + p.cableSwing, Math.min(py + 52, FLOOR)],
-      plugHeld,
-    );
-    const sag = Math.min(FLOOR + 2, (py + ey) / 2 + 14);
-    show("cable", p.plug > 0.5);
+    const turned = p.plugTurn * (1 - plugHeld);
     set("plug", {
-      transform: `translate(${n(px)} ${n(py)}) rotate(${n((1 - plugHeld) * 78)})`,
+      transform: `translate(${n(px)} ${n(py)}) rotate(${n(turned)})`,
     });
+    // The cord leaves the plug opposite its prongs.
+    const ex = px - Math.sin(rad(turned)) * 4;
+    const ey = py + Math.cos(rad(turned)) * 4;
+    // Where it leaves the screen, which rocks about its foot.
+    const rock = rad(p.wobble);
+    const ax = SCREEN_X + 20 * Math.cos(rock) + 60 * Math.sin(rock);
+    const ay = FLOOR + 20 * Math.sin(rock) - 60 * Math.cos(rock);
+    // Pull the middle down far enough that it just rests on the floor.
+    const low = (FLOOR + 2 - (ay + ey) / 8) / 0.75;
     set("cord", {
-      d: `M${n(px)} ${n(py + 4 * plugHeld)}Q${n(px - 14 + p.cableSwing * 0.2)} ${n(sag)} ${n(ex)} ${n(ey)}`,
+      d: `M${n(ax)} ${n(ay)}C${n(ax)} ${n(low)} ${n(ex + (ax - ex) * 0.35 + p.cableSwing)} ${n(low)} ${n(ex)} ${n(ey)}`,
     });
-    set("cordEnd", { transform: `translate(${n(ex)} ${n(ey)})` });
 
     // The screen rocks on its foot.
     show("screenBack", p.screenFront <= 0.5);
