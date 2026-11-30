@@ -1,0 +1,623 @@
+{
+  "courses": {
+    "brakes-and-suspension": [
+      {
+        "id": "m1",
+        "parentId": null,
+        "createdAt": "2026-11-09T10:00:00Z",
+        "author": {
+          "id": "u_21",
+          "name": {
+            "en": "Daniel R.",
+            "fa": "دانیال ر."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The pad replacement lesson saved me a trip to the shop. Does the bedding-in procedure change for ceramic pads?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "درس تعویض لنت یک سفر به تعمیرگاه را برایم حذف کرد. آیا روش جا انداختن ترمز برای لنت‌های سرامیکی فرق می‌کند؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "parentId": "m1",
+        "createdAt": "2026-11-09T13:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Good question. The steps are the same, but follow the pad maker's own instructions first. They take priority over the lesson."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "پرسش خوبی است. مراحل یکسان است، اما اول دستورالعمل خود سازنده‌ی لنت را دنبال کنید. آن دستورالعمل بر درس اولویت دارد."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m3",
+        "parentId": "m2",
+        "createdAt": "2026-11-10T08:00:00Z",
+        "author": {
+          "id": "u_21",
+          "name": {
+            "en": "Daniel R.",
+            "fa": "دانیال ر."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Thanks. The box says to avoid hard stops for the first 300 km, is that normal?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "ممنون. روی جعبه نوشته تا ۳۰۰ کیلومتر اول ترمز شدید نگیرم، طبیعی است؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m4",
+        "parentId": "m3",
+        "createdAt": "2026-11-10T11:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Yes, that is a common instruction. Gentle stops let the pads and discs settle against each other."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "بله، توصیه‌ی رایجی است. ترمزهای ملایم باعث می‌شود لنت و دیسک با هم جا بیفتند."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m5",
+        "parentId": "m4",
+        "createdAt": "2026-11-11T09:00:00Z",
+        "author": {
+          "id": "u_21",
+          "name": {
+            "en": "Daniel R.",
+            "fa": "دانیال ر."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "And if I notice a vibration after that?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "و اگر بعد از آن لرزش حس کردم؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m6",
+        "parentId": "m5",
+        "createdAt": "2026-11-11T15:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Have the discs checked. The lesson on reading disc wear shows what to look for."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "دیسک‌ها را بررسی کنید. درس خواندن فرسودگی دیسک نشان می‌دهد دنبال چه باشید."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m7",
+        "parentId": "m2",
+        "createdAt": "2026-11-12T18:00:00Z",
+        "author": {
+          "id": "u_24",
+          "name": {
+            "en": "Sara M.",
+            "fa": "سارا م."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "I had the same question, this helped."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "من هم همین سؤال را داشتم، کمک کرد."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m8",
+        "parentId": null,
+        "createdAt": "2026-10-28T09:00:00Z",
+        "author": {
+          "id": "u_22",
+          "name": {
+            "en": "Mina K.",
+            "fa": "مینا ک."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Clear, calm explanations. The noise chart in the last lesson is the best part of the course."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "توضیحات روشن و آرام. جدول صداها در درس آخر بهترین بخش دوره است."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m9",
+        "parentId": null,
+        "createdAt": "2026-09-30T09:00:00Z",
+        "author": {
+          "id": "u_23",
+          "name": {
+            "en": "Tomas B.",
+            "fa": "توماس ب."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Would love a follow-up on rear brakes and drum brakes."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "دوست دارم دوره‌ای هم درباره‌ی ترمزهای عقب و ترمز کاسه‌ای بیاید."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m10",
+        "parentId": "m9",
+        "createdAt": "2026-10-02T09:00:00Z",
+        "author": {
+          "id": "u_25",
+          "name": {
+            "en": "Reza A.",
+            "fa": "رضا ا."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Same here, especially the drum brakes."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "من هم، مخصوصاً ترمز کاسه‌ای."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m11",
+        "parentId": null,
+        "createdAt": "2026-09-21T09:00:00Z",
+        "author": {
+          "id": "u_24",
+          "name": {
+            "en": "Sara M.",
+            "fa": "سارا م."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Is a torque wrench really needed for the wheel nuts?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "برای مهره‌های چرخ واقعاً آچار ترکمتر لازم است؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m12",
+        "parentId": "m11",
+        "createdAt": "2026-09-21T12:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "We recommend it. Tightening by feel often ends up uneven."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "توصیه می‌کنیم. سفت کردن حسی معمولاً نامساوی می‌شود."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m13",
+        "parentId": null,
+        "createdAt": "2026-09-14T09:00:00Z",
+        "author": {
+          "id": "u_25",
+          "name": {
+            "en": "Reza A.",
+            "fa": "رضا ا."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Watched it twice before doing the job. Worth it."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "قبل از انجام کار دو بار تماشا کردم. ارزشش را داشت."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m14",
+        "parentId": null,
+        "createdAt": "2026-09-02T09:00:00Z",
+        "author": {
+          "id": "u_22",
+          "name": {
+            "en": "Mina K.",
+            "fa": "مینا ک."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The close-up shots make the caliper part easy to follow."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "نماهای نزدیک بخش کالیپر را خیلی قابل‌فهم کرده."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m15",
+        "parentId": null,
+        "createdAt": "2026-08-22T09:00:00Z",
+        "author": {
+          "id": "u_21",
+          "name": {
+            "en": "Daniel R.",
+            "fa": "دانیال ر."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Good pace for a beginner."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "سرعت آموزش برای مبتدی خوب است."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m16",
+        "parentId": null,
+        "createdAt": "2026-08-11T09:00:00Z",
+        "author": {
+          "id": "u_23",
+          "name": {
+            "en": "Tomas B.",
+            "fa": "توماس ب."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Could the tool list be a downloadable file?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "می‌شود فهرست ابزار به‌صورت فایل دانلودی باشد؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m17",
+        "parentId": "m16",
+        "createdAt": "2026-08-12T09:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "It is attached to the lesson called Tools and safety."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "به درس «ابزار و ایمنی» پیوست شده است."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "m18",
+        "parentId": null,
+        "createdAt": "2026-07-30T09:00:00Z",
+        "author": {
+          "id": "u_24",
+          "name": {
+            "en": "Sara M.",
+            "fa": "سارا م."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Finally understood why my front wheel was noisy."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "بالاخره فهمیدم چرا چرخ جلوم صدا می‌داد."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

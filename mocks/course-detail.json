@@ -1,0 +1,334 @@
+{
+  "template": {
+    "description": {
+      "en": [
+        "This is placeholder text for the full course description. It will be replaced with the real description of what the course covers and who it is for.",
+        "Lessons are short videos you can follow beside the car, with files to download where they help."
+      ],
+      "fa": [
+        "این متن نمونه برای توضیح کامل دوره است و با توضیح واقعی درباره‌ی محتوای دوره و مخاطبان آن جایگزین می‌شود.",
+        "درس‌ها ویدیوهای کوتاهی هستند که می‌توانید کنار خودرو دنبال کنید و در صورت نیاز فایل‌هایی برای دانلود دارند."
+      ]
+    },
+    "learn": {
+      "en": [
+        "Understand how the system works",
+        "Find the faulty part before replacing it",
+        "Do the common repairs safely",
+        "Check your work before driving"
+      ],
+      "fa": [
+        "طرز کار سیستم را بشناسید",
+        "پیش از تعویض، قطعه‌ی خراب را پیدا کنید",
+        "تعمیرهای رایج را ایمن انجام دهید",
+        "پیش از رانندگی کار خود را بررسی کنید"
+      ]
+    },
+    "preview": null,
+    "sectionTitles": [
+      {
+        "en": "Before you start",
+        "fa": "پیش از شروع"
+      },
+      {
+        "en": "Diagnosis",
+        "fa": "عیب‌یابی"
+      },
+      {
+        "en": "Repairs and final exam",
+        "fa": "تعمیر و آزمون پایانی"
+      }
+    ],
+    "lessonTitle": {
+      "en": "Lesson {number}",
+      "fa": "درس {number}"
+    },
+    "examTitle": {
+      "en": "Final exam",
+      "fa": "آزمون پایانی"
+    }
+  },
+  "courses": {
+    "brakes-and-suspension": {
+      "description": {
+        "en": [
+          "Brakes are the one system you cannot afford to guess about. This course shows how a disc brake works, how to read the wear on pads and discs, and how to replace them with basic tools.",
+          "The second half covers suspension: how to spot a worn shock or bushing, what bad alignment feels like, and how to tell a noise that can wait from one that cannot."
+        ],
+        "fa": [
+          "ترمز سیستمی است که نمی‌توان درباره‌اش حدس زد. این دوره نشان می‌دهد ترمز دیسکی چگونه کار می‌کند، فرسودگی لنت و دیسک را چطور بخوانید و با ابزار ساده چگونه آن‌ها را تعویض کنید.",
+          "نیمه‌ی دوم دوره به تعلیق می‌پردازد: چطور کمک‌فنر یا بوش فرسوده را تشخیص دهید، تنظیم نبودن زاویه چرخ‌ها چه حسی دارد و صدایی که می‌تواند صبر کند را از صدایی که نمی‌تواند چطور تشخیص دهید."
+        ]
+      },
+      "learn": {
+        "en": [
+          "How a disc brake works and why it wears",
+          "Read pad and disc wear and decide when to replace",
+          "Replace front pads and discs, and bed them in",
+          "Spot worn shocks, springs and bushings",
+          "Recognise the signs of bad wheel alignment",
+          "Tell what each brake and suspension noise means"
+        ],
+        "fa": [
+          "ترمز دیسکی چگونه کار می‌کند و چرا فرسوده می‌شود",
+          "فرسودگی لنت و دیسک را بخوانید و زمان تعویض را تشخیص دهید",
+          "لنت و دیسک جلو را تعویض کنید و جا بیندازید",
+          "کمک‌فنر، فنر و بوش‌های فرسوده را شناسایی کنید",
+          "نشانه‌های خرابی تنظیم زاویه چرخ‌ها را بشناسید",
+          "بفهمید هر صدای ترمز و تعلیق چه معنایی دارد"
+        ]
+      },
+      "preview": {
+        "durationSeconds": 102,
+        "videoUrl": null
+      },
+      "ratingCounts": [
+        108,
+        22,
+        6,
+        2,
+        0
+      ],
+      "sections": [
+        {
+          "id": "s1",
+          "title": {
+            "en": "Before you start",
+            "fa": "پیش از شروع"
+          },
+          "items": [
+            {
+              "id": "l1",
+              "kind": "video",
+              "title": {
+                "en": "How brakes work",
+                "fa": "ترمز چگونه کار می‌کند"
+              },
+              "durationSeconds": 450,
+              "filesCount": 0,
+              "freePreview": true
+            },
+            {
+              "id": "l2",
+              "kind": "video",
+              "title": {
+                "en": "Tools and safety",
+                "fa": "ابزار و ایمنی"
+              },
+              "durationSeconds": 550,
+              "filesCount": 1,
+              "freePreview": true
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "title": {
+            "en": "Pads and discs",
+            "fa": "لنت و دیسک"
+          },
+          "items": [
+            {
+              "id": "l3",
+              "kind": "video",
+              "title": {
+                "en": "Reading pad wear",
+                "fa": "خواندن فرسودگی لنت"
+              },
+              "durationSeconds": 940,
+              "filesCount": 0
+            },
+            {
+              "id": "l4",
+              "kind": "video",
+              "title": {
+                "en": "Replacing front pads",
+                "fa": "تعویض لنت جلو"
+              },
+              "durationSeconds": 1115,
+              "filesCount": 2
+            },
+            {
+              "id": "l5",
+              "kind": "video",
+              "title": {
+                "en": "Replacing discs",
+                "fa": "تعویض دیسک"
+              },
+              "durationSeconds": 950,
+              "filesCount": 1
+            },
+            {
+              "id": "l6",
+              "kind": "video",
+              "title": {
+                "en": "Bedding in new brakes",
+                "fa": "جا انداختن ترمز جدید"
+              },
+              "durationSeconds": 495,
+              "filesCount": 0
+            },
+            {
+              "id": "q1",
+              "kind": "quiz",
+              "title": {
+                "en": "Pads and discs quiz",
+                "fa": "کوییز لنت و دیسک"
+              },
+              "questionsCount": 6
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "title": {
+            "en": "Suspension",
+            "fa": "تعلیق"
+          },
+          "items": [
+            {
+              "id": "l7",
+              "kind": "video",
+              "title": {
+                "en": "Shocks and springs",
+                "fa": "کمک‌فنر و فنر"
+              },
+              "durationSeconds": 720,
+              "filesCount": 0
+            },
+            {
+              "id": "l8",
+              "kind": "video",
+              "title": {
+                "en": "Finding worn bushings",
+                "fa": "پیدا کردن بوش‌های فرسوده"
+              },
+              "durationSeconds": 610,
+              "filesCount": 1
+            },
+            {
+              "id": "l9",
+              "kind": "video",
+              "title": {
+                "en": "Replacing a shock absorber",
+                "fa": "تعویض کمک‌فنر"
+              },
+              "durationSeconds": 1125,
+              "filesCount": 2
+            },
+            {
+              "id": "l10",
+              "kind": "video",
+              "title": {
+                "en": "Wheel alignment basics",
+                "fa": "مبانی تنظیم زاویه چرخ‌ها"
+              },
+              "durationSeconds": 540,
+              "filesCount": 0
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "title": {
+            "en": "Noises and final exam",
+            "fa": "صداها و آزمون پایانی"
+          },
+          "items": [
+            {
+              "id": "l11",
+              "kind": "video",
+              "title": {
+                "en": "What each noise means",
+                "fa": "هر صدا چه معنایی دارد"
+              },
+              "durationSeconds": 685,
+              "filesCount": 0
+            },
+            {
+              "id": "l12",
+              "kind": "video",
+              "title": {
+                "en": "Squeaks over bumps",
+                "fa": "صدای تق‌تق روی دست‌انداز"
+              },
+              "durationSeconds": 990,
+              "filesCount": 0
+            },
+            {
+              "id": "l13",
+              "kind": "video",
+              "title": {
+                "en": "Road test checklist",
+                "fa": "فهرست بررسی تست جاده"
+              },
+              "durationSeconds": 430,
+              "filesCount": 1
+            },
+            {
+              "id": "exam",
+              "kind": "exam",
+              "title": {
+                "en": "Final exam",
+                "fa": "آزمون پایانی"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "faq": {
+    "en": [
+      {
+        "question": "Can I try a lesson before I enroll?",
+        "answer": "Yes. Lessons marked Preview play without enrolling. Everything else unlocks as soon as you enroll."
+      },
+      {
+        "question": "How do I get the certificate?",
+        "answer": "It is issued when you complete the course. You can download it as a PDF."
+      },
+      {
+        "question": "What happens if I fail the exam?",
+        "answer": "You can try again after a short wait. The number of attempts is limited, and the exam page shows how many you have left."
+      },
+      {
+        "question": "Can I download the videos?",
+        "answer": "Only lessons marked as downloadable. Files attached to a lesson are shown with a paperclip and can always be downloaded once you are enrolled."
+      },
+      {
+        "question": "Are there subtitles?",
+        "answer": "Yes. Lessons have subtitles in several languages, and you can change the text size in the player."
+      }
+    ],
+    "fa": [
+      {
+        "question": "پیش از ثبت‌نام می‌توانم یک درس را امتحان کنم؟",
+        "answer": "بله. درس‌هایی که برچسب پیش‌نمایش دارند بدون ثبت‌نام پخش می‌شوند. بقیه‌ی درس‌ها بعد از ثبت‌نام باز می‌شوند."
+      },
+      {
+        "question": "گواهینامه را چگونه دریافت کنم؟",
+        "answer": "گواهینامه پس از تکمیل دوره صادر می‌شود و می‌توانید آن را به‌صورت PDF دانلود کنید."
+      },
+      {
+        "question": "اگر در آزمون مردود شوم چه می‌شود؟",
+        "answer": "بعد از کمی صبر می‌توانید دوباره امتحان بدهید. تعداد دفعات محدود است و صفحه‌ی آزمون نشان می‌دهد چند بار فرصت دارید."
+      },
+      {
+        "question": "آیا می‌توانم ویدیوها را دانلود کنم؟",
+        "answer": "فقط درس‌هایی که قابل دانلود علامت خورده‌اند. فایل‌های پیوست هر درس با نماد گیره نمایش داده می‌شوند و بعد از ثبت‌نام همیشه قابل دانلودند."
+      },
+      {
+        "question": "آیا زیرنویس وجود دارد؟",
+        "answer": "بله. درس‌ها زیرنویس چند زبانه دارند و می‌توانید اندازه‌ی متن را در پخش‌کننده تغییر دهید."
+      }
+    ]
+  },
+  "enrolled": {
+    "defaultWatched": 5,
+    "currentPercent": 40,
+    "ratings": {
+      "c2": 4
+    }
+  }
+}

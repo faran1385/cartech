@@ -1,0 +1,165 @@
+{
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "courses": "Courses"
+  },
+  "teacher": "Taught by {name}",
+  "meta": {
+    "ratings": {
+      "one": "({count} rating)",
+      "other": "({count} ratings)"
+    },
+    "ratingLabel": "Rated {rating} out of 5",
+    "lessons": {
+      "one": "{count} lesson",
+      "other": "{count} lessons"
+    },
+    "duration": "{hours} h {minutes} min",
+    "minutesOnly": "{minutes} min",
+    "minutesDigits": 2
+  },
+  "preview": {
+    "badge": "Free preview",
+    "title": "Course preview",
+    "play": "Play course preview",
+    "unavailable": "The preview video is not available yet."
+  },
+  "enroll": {
+    "label": "Enrollment",
+    "add": "Add to basket",
+    "inBasket": "Go to basket",
+    "added": "Added to your basket.",
+    "freeNote": {
+      "one": "{count} lesson is free to watch. Enroll to unlock the rest, the exam and your certificate.",
+      "other": "{count} lessons are free to watch. Enroll to unlock the rest, the exam and your certificate."
+    },
+    "note": "Enroll to unlock the lessons, the exam and your certificate.",
+    "enrolled": "You are enrolled",
+    "progress": "{watched} of {total} lessons completed",
+    "continue": "Continue watching",
+    "start": "Start watching",
+    "review": "Watch again",
+    "upNext": "Up next: {title}"
+  },
+  "includes": {
+    "title": "This course includes",
+    "video": "{duration} of video",
+    "lessons": {
+      "one": "{count} lesson and a final exam",
+      "other": "{count} lessons and a final exam"
+    },
+    "files": "Files to download with some lessons",
+    "certificate": "Certificate from {brand}"
+  },
+  "about": {
+    "title": "About this course",
+    "learn": "You will learn to"
+  },
+  "curriculum": {
+    "title": "Curriculum",
+    "sections": {
+      "one": "{count} section",
+      "other": "{count} sections"
+    },
+    "lessons": {
+      "one": "{count} lesson",
+      "other": "{count} lessons"
+    },
+    "withQuiz": "{lessons} and a quiz",
+    "withExam": "{lessons} and an exam",
+    "quiz": {
+      "one": "Quiz · {count} question",
+      "other": "Quiz · {count} questions"
+    },
+    "exam": "Timed exam",
+    "files": {
+      "one": "{count} file",
+      "other": "{count} files"
+    },
+    "preview": "Preview",
+    "locked": "Locked",
+    "completed": "Completed",
+    "notStarted": "Not started",
+    "watched": "{percent} watched"
+  },
+  "certificate": {
+    "title": "A certificate from {brand}",
+    "body": "Complete the course and we issue you a certificate. It is yours to download as a PDF and keep.",
+    "items": [
+      "Your name",
+      "The course title and the date you finished",
+      "A unique ID that lets anyone check it"
+    ]
+  },
+  "rating": {
+    "title": "Rating",
+    "summary": "Rated {rating} out of 5",
+    "count": {
+      "one": "{count} rating",
+      "other": "{count} ratings"
+    },
+    "bar": {
+      "one": "{stars} stars: {count} rating",
+      "other": "{stars} stars: {count} ratings"
+    },
+    "locked": "Only enrolled students can rate this course.",
+    "yours": "Your rating",
+    "rate": "Rate {stars} out of 5",
+    "rated": "You rated this {stars} out of 5. Select a star to change it.",
+    "prompt": "Select a star to rate this course.",
+    "error": "Your rating was not saved. Try again."
+  },
+  "faq": {
+    "title": "Questions"
+  },
+  "notFound": {
+    "title": "Course not found",
+    "body": "This course does not exist or is no longer offered.",
+    "action": "See all courses"
+  },
+  "comments": {
+    "title": "Comments",
+    "write": "Write a comment",
+    "post": "Post comment",
+    "reply": "Reply",
+    "cancel": "Cancel",
+    "replyLabel": "Write a reply",
+    "replyingTo": "Replying to {name}",
+    "goToOriginal": "Go to that comment",
+    "team": "Team",
+    "you": "You",
+    "showMore": {
+      "one": "Show {count} more reply",
+      "other": "Show {count} more replies"
+    },
+    "showLess": "Hide replies",
+    "empty": "No comments yet. Be the first to ask a question.",
+    "loading": "Loading comments",
+    "error": "Comments could not be loaded.",
+    "retry": "Try again",
+    "postError": "Your comment was not posted. Try again.",
+    "posted": "Your comment was posted.",
+    "photo": "Photo",
+    "pagination": {
+      "label": "Comment pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}"
+    },
+    "editor": {
+      "toolbar": "Text formatting",
+      "bold": "Bold",
+      "italic": "Italic",
+      "link": "Insert link",
+      "list": "Bulleted list",
+      "image": "Insert image",
+      "linkLabel": "Link address",
+      "linkAdd": "Add link",
+      "linkInvalid": "Enter a web address, such as example.com.",
+      "imageInvalid": "Choose a JPG, PNG or WebP picture up to 2 MB.",
+      "imageError": "The picture could not be added. Try again.",
+      "uploading": "Adding picture",
+      "tooLong": "This comment is too long. Shorten it or remove a picture."
+    }
+  }
+}

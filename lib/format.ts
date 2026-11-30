@@ -56,3 +56,16 @@ export function formatCount(
   const template = total === 1 ? labels.one : labels.other;
   return template.replace("{count}", formatNumber(locale, total));
 }
+
+/** A video's length: 7:30 in English, ۷:۳۰ in Farsi. */
+export function formatClock(locale: string, totalSeconds: number) {
+  const minutes = Math.floor(totalSeconds / 60);
+  return `${formatNumber(locale, minutes)}:${formatNumber(locale, totalSeconds % 60, 2)}`;
+}
+
+/** 40% in English, ۴۰٪ in Farsi. Takes 0 to 100. */
+export function formatPercent(locale: string, value: number) {
+  return new Intl.NumberFormat(locale, { style: "percent" }).format(
+    value / 100,
+  );
+}
