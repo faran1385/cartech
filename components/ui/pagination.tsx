@@ -8,7 +8,6 @@ type Props = {
   locale: string;
   page: number;
   totalPages: number;
-  hrefFor: (page: number) => string;
   labels: {
     label: string;
     previous: string;
@@ -17,7 +16,11 @@ type Props = {
     page: string;
   };
   className?: string;
-};
+} & (
+  | { hrefFor: (page: number) => string; onSelect?: undefined }
+  /** For lists that change page without changing the address. */
+  | { hrefFor?: undefined; onSelect: (page: number) => void }
+);
 
 const itemClass =
   "tabular flex size-11 items-center justify-center rounded-md border border-transparent text-[15px] font-medium text-muted";
@@ -33,26 +36,48 @@ function pageItems(page: number, total: number): (number | null)[] {
   );
 }
 
-/** Numbered pagination made of links, so it works without JavaScript. */
+/**
+ * Numbered pagination. With `hrefFor` it is made of links, so it works without
+ * JavaScript; with `onSelect` it is made of buttons.
+ */
 export function Pagination({
   locale,
   page,
   totalPages,
   hrefFor,
+  onSelect,
   labels,
   className,
 }: Props) {
   if (totalPages <= 1) return null;
 
+  const control = (
+    target: number,
+    props: {
+      "aria-label": string;
+      "aria-current"?: "page";
+      className: string;
+      children: ReactNode;
+    },
+  ) =>
+    hrefFor ? (
+      <Link href={hrefFor(target)} {...props} />
+    ) : (
+      <button
+        type="button"
+        onClick={() => onSelect(target)}
+        {...props}
+        className={cn(props.className, "cursor-pointer")}
+      />
+    );
+
   const arrow = (target: number, label: string, icon: ReactNode) =>
     target >= 1 && target <= totalPages ? (
-      <Link
-        href={hrefFor(target)}
-        aria-label={label}
-        className={cn(itemClass, linkClass)}
-      >
-        {icon}
-      </Link>
+      control(target, {
+        "aria-label": label,
+        className: cn(itemClass, linkClass),
+        children: icon,
+      })
     ) : (
       <span
         role="link"
@@ -85,22 +110,20 @@ export function Pagination({
                 …
               </span>
             ) : (
-              <Link
-                href={hrefFor(n)}
-                aria-label={labels.page.replace(
+              control(n, {
+                "aria-label": labels.page.replace(
                   "{page}",
                   formatNumber(locale, n),
-                )}
-                aria-current={n === page ? "page" : undefined}
-                className={cn(
+                ),
+                "aria-current": n === page ? "page" : undefined,
+                className: cn(
                   itemClass,
                   n === page
                     ? "bg-brand-action font-bold text-on-brand"
                     : linkClass,
-                )}
-              >
-                {formatNumber(locale, n)}
-              </Link>
+                ),
+                children: formatNumber(locale, n),
+              })
             )}
           </li>
         ))}

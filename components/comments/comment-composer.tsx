@@ -1,0 +1,90 @@
+"use client";
+
+import { LoaderCircle } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useSubmit } from "@/hooks/use-submit";
+import { MAX_BODY_LENGTH } from "@/lib/comments/limits";
+import { toPlainText } from "@/lib/comments/rich-text";
+import type { CourseContent } from "@/lib/i18n/server";
+import type { RichBlock } from "@/types/comment";
+
+// Loaded when it is first shown. The placeholder holds its exact height.
+const RichEditor = dynamic(() => import("./rich-editor"), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[230px] rounded-xl" />,
+});
+
+type Props = {
+  /** Accessible name and placeholder of the text. */
+  label: string;
+  submitLabel: string;
+  text: CourseContent["comments"];
+  /** Shows a cancel button, for a reply box. */
+  onCancel?: () => void;
+  onPost: (body: RichBlock[]) => Promise<void>;
+};
+
+/** Editor and post button: for a new comment or a reply. */
+export function CommentComposer({
+  label,
+  submitLabel,
+  text,
+  onCancel,
+  onPost,
+}: Props) {
+  const [body, setBody] = useState<RichBlock[]>([]);
+  const [tooLong, setTooLong] = useState(false);
+  // A posted comment leaves an empty editor behind.
+  const [round, setRound] = useState(0);
+  const request = useSubmit();
+  const empty = toPlainText(body, text.photo).length === 0;
+
+  function submit() {
+    if (empty) return;
+    const long = JSON.stringify(body).length > MAX_BODY_LENGTH - 1000;
+    setTooLong(long);
+    if (long) return;
+    void request.run(async () => {
+      await onPost(body);
+      setBody([]);
+      setRound((value) => value + 1);
+    });
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      <RichEditor
+        key={round}
+        label={label}
+        labels={text.editor}
+        autoFocus={!!onCancel}
+        onChange={setBody}
+        onSubmit={submit}
+      >
+        {onCancel && (
+          <Button variant="tertiary" className="text-muted" onClick={onCancel}>
+            {text.cancel}
+          </Button>
+        )}
+        <Button
+          aria-busy={request.pending}
+          disabled={empty || request.pending}
+          onClick={submit}
+          className="h-12 font-medium md:h-11 md:font-bold"
+        >
+          {request.pending && (
+            <LoaderCircle className="size-5 animate-spin" aria-hidden />
+          )}
+          {submitLabel}
+        </Button>
+      </RichEditor>
+      {(tooLong || request.failure) && (
+        <Alert>{tooLong ? text.editor.tooLong : text.postError}</Alert>
+      )}
+    </div>
+  );
+}
