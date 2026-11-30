@@ -1,10 +1,11 @@
-import { SquarePlay } from "lucide-react";
+import { SceneMessage } from "@/components/character/scene-message";
 import { catalogGridClass } from "@/components/courses/catalog-grid";
-import { EmptyState } from "@/components/ui/empty-state";
+import { Button } from "@/components/ui/button";
 import { formatCount } from "@/lib/format";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import type { ProfileContent } from "@/lib/i18n/server";
 import type { Certificate, EnrolledCourse } from "@/types/profile";
+import { CoursesScene } from "./empty-scenes/courses/courses-scene";
 import { EnrolledCourseCard } from "./enrolled-course-card";
 import { PanelHeading } from "./panel-heading";
 
@@ -19,16 +20,20 @@ type Props = {
 export function CoursesPanel({ locale, courses, certificates, text }: Props) {
   if (courses.length === 0) {
     return (
-      <EmptyState
-        icon={SquarePlay}
+      <SceneMessage
+        scene={<CoursesScene />}
         title={text.empty.title}
-        action={{
-          href: localizedHref(locale, "/courses"),
-          label: text.empty.action,
-        }}
+        action={
+          <Button
+            href={localizedHref(locale, "/courses")}
+            className="h-[52px] px-6 font-bold"
+          >
+            {text.empty.action}
+          </Button>
+        }
       >
         {text.empty.text}
-      </EmptyState>
+      </SceneMessage>
     );
   }
 
