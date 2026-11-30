@@ -306,6 +306,17 @@
     );
   }
 
+  /* The empty basket's walker fades in and out at the sides of his stage. */
+  .stage-fade {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+  }
+
   /* Phone mockups on mobile fade out where they are cut off. */
   @media (max-width: 767px) {
     .phone-crop {

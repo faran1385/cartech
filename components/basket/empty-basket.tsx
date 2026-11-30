@@ -1,7 +1,7 @@
-import { ShoppingBasket } from "lucide-react";
 import type { Ref } from "react";
 import { Button } from "@/components/ui/button";
 import type { BasketContent } from "@/lib/i18n/server";
+import { EmptyBasketScene } from "./empty-scene/empty-basket-scene";
 
 type Props = {
   href: string;
@@ -12,11 +12,9 @@ type Props = {
 
 export function EmptyBasket({ href, text, titleRef }: Props) {
   return (
-    <section className="flex max-w-[520px] flex-col items-start gap-6 pt-2">
-      <span className="flex size-24 items-center justify-center rounded-[28px] bg-surface text-brand-action">
-        <ShoppingBasket className="size-11" strokeWidth={1.5} aria-hidden />
-      </span>
-      <div className="flex flex-col gap-3">
+    <section className="mx-auto flex max-w-[560px] flex-col items-center gap-6 text-center">
+      <EmptyBasketScene />
+      <div className="flex max-w-[480px] flex-col gap-3">
         <h2
           ref={titleRef}
           tabIndex={-1}
@@ -24,7 +22,7 @@ export function EmptyBasket({ href, text, titleRef }: Props) {
         >
           {text.title}
         </h2>
-        <p className="text-[17px] leading-[1.6] text-muted rtl:leading-[1.85]">
+        <p className="text-[17px] leading-[1.6] text-balance text-muted rtl:leading-[1.85]">
           {text.text}
         </p>
       </div>
