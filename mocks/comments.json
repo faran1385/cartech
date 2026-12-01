@@ -619,5 +619,526 @@
         }
       }
     ]
+  },
+  "lessons": {
+    "brakes-and-suspension/l6": [
+      {
+        "id": "v1",
+        "parentId": null,
+        "createdAt": "2026-11-17T10:00:00Z",
+        "author": {
+          "id": "u_21",
+          "name": {
+            "en": "Daniel R.",
+            "fa": "دانیال ر."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The part at 3:18 is what I got wrong last time. I stopped with my foot on the pedal and felt a vibration afterwards."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "همان قسمت ۳:۱۸ را دفعه‌ی قبل اشتباه انجام دادم. با پا روی پدال ایستادم و بعدش لرزش حس کردم."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v2",
+        "parentId": "v1",
+        "createdAt": "2026-11-17T12:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Stopping with hot brakes can leave pad material on one spot of the disc. Keep rolling, as shown at 3:42."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "توقف با ترمز داغ می‌تواند مواد لنت را روی یک نقطه‌ی دیسک جا بگذارد. همان‌طور که در ۳:۴۲ نشان داده شده، به حرکت ادامه دهید."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v3",
+        "parentId": "v2",
+        "createdAt": "2026-11-17T14:00:00Z",
+        "author": {
+          "id": "u_21",
+          "name": {
+            "en": "Daniel R.",
+            "fa": "دانیال ر."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "That explains it. Does the procedure change for ceramic pads?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "حالا روشن شد. این روش برای لنت‌های سرامیکی فرق می‌کند؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v4",
+        "parentId": "v3",
+        "createdAt": "2026-11-18T08:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Same idea. Follow the pad maker’s own instructions first, they take priority over the lesson."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "ایده همان است. اول دستورالعمل سازنده‌ی لنت را دنبال کنید؛ بر درس اولویت دارد."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v5",
+        "parentId": "v4",
+        "createdAt": "2026-11-18T09:00:00Z",
+        "author": {
+          "id": "u_21",
+          "name": {
+            "en": "Daniel R.",
+            "fa": "دانیال ر."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Thanks, I will check the box they came in."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "ممنون، جعبه‌شان را نگاه می‌کنم."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v6",
+        "parentId": null,
+        "createdAt": "2026-11-01T10:00:00Z",
+        "author": {
+          "id": "u_34",
+          "name": {
+            "en": "Mina K.",
+            "fa": "مینا ک."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The speeds at 1:52 go by fast. Is there a written version?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "سرعت‌ها در ۱:۵۲ خیلی سریع گفته می‌شوند. نسخه‌ی نوشتاری دارد؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v7",
+        "parentId": "v6",
+        "createdAt": "2026-11-01T15:00:00Z",
+        "author": {
+          "id": "me",
+          "name": {
+            "en": "",
+            "fa": ""
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Yes, they are in the checklist under the video."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "بله، در چک‌لیست زیر ویدیو هست."
+                }
+              ]
+            }
+          ]
+        },
+        "editedAt": "2026-11-02T08:00:00Z"
+      },
+      {
+        "id": "v8",
+        "parentId": null,
+        "createdAt": "2026-10-02T10:00:00Z",
+        "author": {
+          "id": "u_57",
+          "name": {
+            "en": "Tomas B.",
+            "fa": "توماس ب."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Short and clear. The chapter markers made it easy to jump back to the procedure."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "کوتاه و روشن. بخش‌بندی ویدیو برگشتن به روش کار را راحت کرد."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v9",
+        "parentId": null,
+        "createdAt": "2026-09-21T10:00:00Z",
+        "author": {
+          "id": "u_62",
+          "name": {
+            "en": "Sara M.",
+            "fa": "سارا م."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Can I do this in the rain, or should the road be dry?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "می‌شود این کار را زیر باران انجام داد یا جاده باید خشک باشد؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v10",
+        "parentId": "v9",
+        "createdAt": "2026-09-21T16:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "A dry, empty road is best."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "جاده‌ی خشک و خلوت بهترین است."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v11",
+        "parentId": null,
+        "createdAt": "2026-09-10T10:00:00Z",
+        "author": {
+          "id": "u_70",
+          "name": {
+            "en": "Omid H.",
+            "fa": "امید ح."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Mine smelled a little after the fourth stop, then it went away."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "ترمزهای من بعد از چهارمین بار کمی بو دادند و بعد رفع شد."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "v12",
+        "parentId": null,
+        "createdAt": "2026-08-28T10:00:00Z",
+        "author": {
+          "id": "u_34",
+          "name": {
+            "en": "Mina K.",
+            "fa": "مینا ک."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Watched it twice before trying. Worth it."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "قبل از امتحان کردن دو بار دیدمش. ارزشش را داشت."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "brakes-and-suspension/l8": [
+      {
+        "id": "w1",
+        "parentId": null,
+        "createdAt": "2026-11-20T10:00:00Z",
+        "author": {
+          "id": "u_62",
+          "name": {
+            "en": "Sara M.",
+            "fa": "سارا م."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "At 2:30, is that much movement in the bushing already too much?"
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "در ۲:۳۰، همین مقدار لقی بوش هم زیاد است؟"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "w2",
+        "parentId": "w1",
+        "createdAt": "2026-11-20T14:00:00Z",
+        "author": {
+          "id": "team",
+          "name": {
+            "en": "{brand} team",
+            "fa": "تیم {brand}"
+          },
+          "isTeam": true
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Yes. Compare it with the healthy one at 4:05."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "بله. آن را با بوش سالم در ۴:۰۵ مقایسه کنید."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "w3",
+        "parentId": null,
+        "createdAt": "2026-11-05T10:00:00Z",
+        "author": {
+          "id": "u_70",
+          "name": {
+            "en": "Omid H.",
+            "fa": "امید ح."
+          }
+        },
+        "body": {
+          "en": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Found a cracked one on my own car thanks to this."
+                }
+              ]
+            }
+          ],
+          "fa": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "به لطف این درس یک بوش ترک‌خورده روی خودروی خودم پیدا کردم."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { formatNumber } from "@/lib/format";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import type { ProfileContent } from "@/lib/i18n/server";
+import { lessonHref } from "@/lib/watch-href";
 import type { EnrolledCourse } from "@/types/profile";
 import { ShowCertificatesButton } from "./show-certificates-button";
 
@@ -32,7 +33,7 @@ export function EnrolledCourseCard({
         ? "inProgress"
         : "notStarted";
   const courseHref = localizedHref(locale, `/courses/${course.slug}`);
-  const watchHref = localizedHref(locale, `/learn/${course.slug}`);
+  const watchHref = lessonHref(locale, course.slug, null, true);
   const watched = text.watched
     .replace("{watched}", formatNumber(locale, watchedCount))
     .replace("{total}", formatNumber(locale, lessonsCount));

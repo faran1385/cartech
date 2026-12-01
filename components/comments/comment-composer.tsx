@@ -10,6 +10,8 @@ import { useCommentPictures } from "@/hooks/use-comment-pictures";
 import { useSubmit } from "@/hooks/use-submit";
 import { MAX_BODY_LENGTH } from "@/lib/comments/limits";
 import { toPlainText } from "@/lib/comments/rich-text";
+import { formatNumber } from "@/lib/format";
+import type { Locale } from "@/lib/i18n/config";
 import type { CourseContent } from "@/lib/i18n/server";
 import type { RichBlock } from "@/types/comment";
 
@@ -24,6 +26,13 @@ type Props = {
   label: string;
   submitLabel: string;
   text: CourseContent["comments"];
+  locale: Locale;
+  /** For comments on a video: its own tools and "add time". */
+  video?: boolean;
+  /** The comment being changed, when editing. */
+  initial?: RichBlock[];
+  /** Said when the request fails; by default, that nothing was posted. */
+  failureText?: string;
   /** Shows a cancel button, for a reply box. */
   onCancel?: () => void;
   onPost: (body: RichBlock[]) => Promise<void>;
@@ -34,11 +43,27 @@ export function CommentComposer({
   label,
   submitLabel,
   text,
+  locale,
+  video,
+  initial,
+  failureText = text.postError,
   onCancel,
   onPost,
 }: Props) {
-  const [writing, setWriting] = useState<RichBlock[]>([]);
-  const attachments = useCommentPictures();
+  const [writing, setWriting] = useState<RichBlock[]>(
+    () => initial?.filter((block) => block.type !== "image") ?? [],
+  );
+  const attachments = useCommentPictures(() =>
+    (initial ?? [])
+      .flatMap((block) => (block.type === "image" ? [block.src] : []))
+      .map((src, index) => ({
+        name: text.editor.pictureName.replace(
+          "{number}",
+          formatNumber(locale, index + 1),
+        ),
+        src,
+      })),
+  );
   const [tooLong, setTooLong] = useState(false);
   // A posted comment leaves an empty editor behind.
   const [round, setRound] = useState(0);
@@ -73,6 +98,9 @@ export function CommentComposer({
         label={label}
         labels={text.editor}
         autoFocus={!!onCancel}
+        video={video ? { locale, addTime: text.addTime } : undefined}
+        // Only the first editor starts from the old text.
+        initial={round === 0 ? initial : undefined}
         attachments={attachments}
         onChange={setWriting}
         onSubmit={submit}
@@ -95,7 +123,7 @@ export function CommentComposer({
         </Button>
       </RichEditor>
       {(tooLong || request.failure) && (
-        <Alert>{tooLong ? text.editor.tooLong : text.postError}</Alert>
+        <Alert>{tooLong ? text.editor.tooLong : failureText}</Alert>
       )}
     </div>
   );

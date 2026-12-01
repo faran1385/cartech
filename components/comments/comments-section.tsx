@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { CourseHeading } from "@/components/course/course-heading";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
@@ -10,9 +10,15 @@ import type { ThreadRow } from "@/lib/comments/tree";
 import { formatNumber } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/config";
 import type { CourseContent } from "@/lib/i18n/server";
-import { postComment } from "@/services/comments";
+import { editComment, postComment } from "@/services/comments";
 import { useAuthStore } from "@/stores/auth";
-import type { Comment, CommentThread, RichBlock } from "@/types/comment";
+import { usePlaybackStore } from "@/stores/playback";
+import type {
+  Comment,
+  CommentEditResponse,
+  CommentThread,
+  RichBlock,
+} from "@/types/comment";
 import { CommentComposer } from "./comment-composer";
 import { commentDomId, CommentItem } from "./comment-item";
 import { CommentThreadList } from "./comment-thread";
@@ -20,8 +26,16 @@ import { CommentsSkeleton } from "./comments-skeleton";
 
 type Props = {
   locale: Locale;
-  slug: string;
+  /** API path of these comments, such as "/courses/{slug}/comments". */
+  resource: string;
   text: CourseContent["comments"];
+  /**
+   * Given for a video's comments: times in them jump there, and authors can
+   * change what they wrote.
+   */
+  videoDuration?: number;
+  /** Told the number of comments, once known. */
+  onTotal?: (total: number) => void;
 };
 
 /** A comment posted in this visit, and the thread it belongs to. */
@@ -60,9 +74,19 @@ function withPosted(
   }));
 }
 
-export function CommentsSection({ locale, slug, text }: Props) {
+export function CommentsSection({
+  locale,
+  resource,
+  text,
+  videoDuration,
+  onTotal,
+}: Props) {
+  const video = videoDuration !== undefined;
   const [page, setPage] = useState(1);
-  const { data, loading, failed, retry } = useComments(slug, locale, page);
+  const { data, loading, failed, retry } = useComments(resource, locale, page);
+  const [editing, setEditing] = useState<string | null>(null);
+  /** Changes saved in this visit; the mock server does not keep them. */
+  const [edits, setEdits] = useState<Record<string, CommentEditResponse>>({});
   const user = useAuthStore((state) => state.user);
   const [posted, setPosted] = useState<Posted[]>([]);
   const [replyTo, setReplyTo] = useState<string | null>(null);
@@ -73,8 +97,30 @@ export function CommentsSection({ locale, slug, text }: Props) {
   const [announcement, setAnnouncement] = useState("");
   const section = useRef<HTMLElement>(null);
 
-  const threads = data ? withPosted(data.threads, posted, data.page) : [];
+  const threads = (data ? withPosted(data.threads, posted, data.page) : []).map(
+    (thread) => ({
+      id: thread.id,
+      comments: thread.comments.map((comment) => ({
+        ...comment,
+        ...edits[comment.id],
+      })),
+    }),
+  );
   const total = (data?.total ?? 0) + posted.length;
+
+  const known = data ? total : null;
+  const report = useEffectEvent((value: number) => onTotal?.(value));
+  useEffect(() => {
+    if (known !== null) report(known);
+  }, [known]);
+
+  const timestamps = video
+    ? {
+        duration: videoDuration,
+        label: text.jumpTo,
+        onSelect: usePlaybackStore.getState().jumpTo,
+      }
+    : undefined;
 
   function show(id: string) {
     const element = document.getElementById(commentDomId(id));
@@ -104,7 +150,7 @@ export function CommentsSection({ locale, slug, text }: Props) {
     body: RichBlock[],
     parent: { threadId: string; id: string } | null,
   ) {
-    const comment = await postComment(slug, {
+    const comment = await postComment(resource, {
       parentId: parent?.id ?? null,
       body,
     });
@@ -121,9 +167,18 @@ export function CommentsSection({ locale, slug, text }: Props) {
     setTarget(comment.id);
   }
 
+  async function save(id: string, body: RichBlock[]) {
+    const saved = await editComment(resource, id, body);
+    setEdits((all) => ({ ...all, [id]: saved }));
+    setEditing(null);
+    setAnnouncement(text.saved);
+    setTarget(id);
+  }
+
   function changePage(next: number) {
     setPage(next);
     setReplyTo(null);
+    setEditing(null);
     if (section.current) scrollToElement(section.current, "start");
   }
 
@@ -145,13 +200,44 @@ export function CommentsSection({ locale, slug, text }: Props) {
           highlighted={highlighted === id}
           replying={replying}
           authorName={authorName}
-          onReply={() => setReplyTo(replying ? null : id)}
+          onReply={() => {
+            setEditing(null);
+            setReplyTo(replying ? null : id);
+          }}
           onShowParent={show}
+          onEdit={
+            video && row.comment.author.id === "me"
+              ? () => {
+                  setReplyTo(null);
+                  setEditing(id);
+                }
+              : undefined
+          }
+          timestamps={timestamps}
+          editor={
+            editing === id ? (
+              <div className="max-w-[640px] pt-1">
+                <CommentComposer
+                  locale={locale}
+                  video={video}
+                  label={text.editLabel}
+                  submitLabel={text.save}
+                  failureText={text.saveError}
+                  text={text}
+                  initial={row.comment.body}
+                  onCancel={() => setEditing(null)}
+                  onPost={(body) => save(id, body)}
+                />
+              </div>
+            ) : undefined
+          }
           text={text}
         >
           {replying && (
             <div className="max-w-[640px] pt-1">
               <CommentComposer
+                locale={locale}
+                video={video}
                 label={text.replyLabel}
                 submitLabel={text.reply}
                 text={text}
@@ -169,9 +255,15 @@ export function CommentsSection({ locale, slug, text }: Props) {
       ref={section}
       id="comments"
       aria-labelledby="comments-title"
-      className="flex scroll-mt-[calc(var(--header-height)+16px)] flex-col gap-6 md:gap-7"
+      className="flex scroll-mt-[calc(var(--scroll-offset,var(--header-height))+16px)] flex-col gap-6 md:gap-7"
     >
-      <div className="flex items-baseline gap-2.5 md:gap-3">
+      <div
+        className={cn(
+          "flex items-baseline gap-2.5 md:gap-3",
+          // On phones the watch page's tab already says this.
+          video && "max-md:sr-only",
+        )}
+      >
         <CourseHeading id="comments-title">{text.title}</CourseHeading>
         {data && (
           <span className="tabular text-base text-muted md:text-[18px]">
@@ -181,6 +273,8 @@ export function CommentsSection({ locale, slug, text }: Props) {
       </div>
 
       <CommentComposer
+        locale={locale}
+        video={video}
         label={text.write}
         submitLabel={text.post}
         text={text}

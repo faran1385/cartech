@@ -1,0 +1,60 @@
+{
+  "header": {
+    "back": "دوره",
+    "backLabel": "بازگشت به دوره"
+  },
+  "player": {
+    "label": "پخش‌کننده‌ی ویدیو",
+    "play": "پخش",
+    "pause": "توقف",
+    "replay": "پخش دوباره",
+    "mute": "قطع صدا",
+    "unmute": "وصل صدا",
+    "volume": "بلندی صدا",
+    "subtitles": "زیرنویس",
+    "off": "خاموش",
+    "speed": "سرعت پخش",
+    "speedChange": "سرعت پخش {speed}، تغییر",
+    "settings": "تنظیمات",
+    "settingsTitle": "تنظیمات پخش",
+    "close": "بستن",
+    "back": "بازگشت",
+    "quality": "کیفیت",
+    "textSize": "اندازه‌ی زیرنویس",
+    "smaller": "متن کوچک‌تر",
+    "larger": "متن بزرگ‌تر",
+    "sizes": ["کوچک", "متوسط", "بزرگ"],
+    "download": "دانلود ویدیو",
+    "pip": "تصویر در تصویر",
+    "fullscreen": "تمام‌صفحه",
+    "exitFullscreen": "خروج از تمام‌صفحه",
+    "seek": "جابه‌جایی در ویدیو",
+    "timeText": "{time} از {total}، {chapter}",
+    "resumed": "ادامه از {time}",
+    "loading": "در حال بارگذاری ویدیو",
+    "error": "ویدیو پخش نشد.",
+    "retry": "تلاش دوباره"
+  },
+  "lesson": {
+    "position": "{section} · درس {number} از {total}",
+    "navigation": "درس قبلی و بعدی",
+    "previous": "درس قبلی",
+    "previousShort": "قبلی",
+    "next": "درس بعدی",
+    "nextShort": "درس بعدی",
+    "files": "فایل‌های این درس",
+    "fileMeta": "PDF · {size}",
+    "download": "دانلود {name}",
+    "lockedTitle": "این درس قفل است",
+    "lockedBody": "برای تماشا، دوره را بخرید.",
+    "lockedAction": "دیدن دوره"
+  },
+  "panel": {
+    "label": "دسترسی سریع",
+    "title": "محتوای دوره",
+    "watched": "{watched} از {total} ویدیو دیده شده",
+    "sectionMeta": "{watched} از {total} دیده شده",
+    "sections": "بخش‌های درس",
+    "lessonsTab": "درس‌ها"
+  }
+}

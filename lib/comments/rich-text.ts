@@ -38,7 +38,9 @@ function isBlock(value: unknown): value is RichBlock {
     children?: unknown;
     items?: unknown;
     src?: unknown;
+    align?: unknown;
   } | null;
+  if (block?.align !== undefined && block.align !== "center") return false;
   if (block?.type === "paragraph") return isRuns(block.children);
   if (block?.type === "list") {
     return Array.isArray(block.items) && block.items.every(isRuns);

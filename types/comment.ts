@@ -11,8 +11,8 @@ export type RichText = {
  * markup when it is shown.
  */
 export type RichBlock =
-  | { type: "paragraph"; children: RichText[] }
-  | { type: "list"; items: RichText[][] }
+  | { type: "paragraph"; children: RichText[]; align?: "center" }
+  | { type: "list"; items: RichText[][]; align?: "center" }
   | { type: "image"; src: string };
 
 export type CommentAuthor = {
@@ -29,6 +29,8 @@ export type Comment = {
   author: CommentAuthor;
   /** ISO date and time. */
   createdAt: string;
+  /** Set once its author has changed it. */
+  editedAt?: string;
   body: RichBlock[];
 };
 
@@ -47,6 +49,10 @@ export type CommentsResponse = {
 };
 
 export type NewComment = Pick<Comment, "parentId" | "body">;
+
+/** An author's change to their own comment. */
+export type CommentEdit = Pick<Comment, "body">;
+export type CommentEditResponse = Pick<Comment, "id" | "body" | "editedAt">;
 
 export type CommentImageResponse = { src: string };
 

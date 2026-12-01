@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  AlignCenter,
+  AlignLeft,
   Bold,
   Image as ImageIcon,
   Italic,
@@ -19,11 +21,13 @@ import {
 } from "react";
 import type { useCommentPictures } from "@/hooks/use-comment-pictures";
 import { cn } from "@/lib/cn";
-import { readEditor } from "@/lib/comments/editor-content";
+import { readEditor, writeEditor } from "@/lib/comments/editor-content";
+import type { Locale } from "@/lib/i18n/config";
 import { IMAGE_TYPES } from "@/lib/comments/limits";
 import { toHref } from "@/lib/comments/rich-text";
 import type { CourseContent } from "@/lib/i18n/server";
 import type { RichBlock } from "@/types/comment";
+import { AddTimeButton } from "./add-time-button";
 import { PictureTray } from "./picture-tray";
 
 export type RichEditorProps = {
@@ -31,6 +35,10 @@ export type RichEditorProps = {
   label: string;
   labels: CourseContent["comments"]["editor"];
   autoFocus?: boolean;
+  /** For comments on a video: alignment and "add time" instead of lists. */
+  video?: { locale: Locale; addTime: string };
+  /** The text being changed, when editing. Read once. */
+  initial?: RichBlock[];
   /** Pictures are held beside the text, not inside it. */
   attachments: ReturnType<typeof useCommentPictures>;
   /** The formatted text; pictures are not part of it. */
@@ -41,7 +49,7 @@ export type RichEditorProps = {
   children: ReactNode;
 };
 
-type Command = "bold" | "italic" | "insertUnorderedList";
+type Command = "bold" | "italic" | "insertUnorderedList" | "justifyCenter";
 
 const toolClass =
   "flex size-11 cursor-pointer items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-background hover:text-foreground aria-pressed:bg-background aria-pressed:text-brand-action";
@@ -50,11 +58,20 @@ type ToolProps = {
   label: string;
   icon: LucideIcon;
   pressed?: boolean;
+  /** For icons that point to where text starts. */
+  mirrored?: boolean;
   ref?: Ref<HTMLButtonElement>;
   onClick: () => void;
 };
 
-function Tool({ label, icon: Icon, pressed, ref, onClick }: ToolProps) {
+function Tool({
+  label,
+  icon: Icon,
+  pressed,
+  mirrored,
+  ref,
+  onClick,
+}: ToolProps) {
   return (
     <button
       ref={ref}
@@ -67,7 +84,11 @@ function Tool({ label, icon: Icon, pressed, ref, onClick }: ToolProps) {
       onClick={onClick}
       className={toolClass}
     >
-      <Icon className="size-[19px]" strokeWidth={1.75} aria-hidden />
+      <Icon
+        className={cn("size-[19px]", mirrored && "rtl:-scale-x-100")}
+        strokeWidth={1.75}
+        aria-hidden
+      />
     </button>
   );
 }
@@ -82,6 +103,8 @@ export default function RichEditor({
   label,
   labels,
   autoFocus,
+  video,
+  initial,
   attachments,
   onChange,
   onSubmit,
@@ -93,14 +116,25 @@ export default function RichEditor({
   const imageButton = useRef<HTMLButtonElement>(null);
   /** Where the caret was before the link field or file picker took over. */
   const caret = useRef<Range | null>(null);
-  const [empty, setEmpty] = useState(true);
+  /** The text to start from; later renders must not put it back. */
+  const [first] = useState(initial);
+  const [empty, setEmpty] = useState(
+    () => !first?.some((block) => block.type !== "image"),
+  );
   const [active, setActive] = useState<Partial<Record<Command, boolean>>>({});
   const [link, setLink] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
   useEffect(() => {
-    if (autoFocus) editor.current?.focus({ preventScroll: true });
-  }, [autoFocus]);
+    const node = editor.current;
+    if (!node) return;
+    if (first) writeEditor(node, first);
+    if (!autoFocus) return;
+    node.focus({ preventScroll: true });
+    // Typing continues after what is already there.
+    const end = node.lastElementChild ?? node;
+    document.getSelection()?.collapse(end, end.childNodes.length);
+  }, [autoFocus, first]);
 
   // Keeps the caret and the pressed state of the buttons.
   useEffect(() => {
@@ -114,6 +148,7 @@ export default function RichEditor({
         bold: document.queryCommandState("bold"),
         italic: document.queryCommandState("italic"),
         insertUnorderedList: document.queryCommandState("insertUnorderedList"),
+        justifyCenter: document.queryCommandState("justifyCenter"),
       });
     };
     document.addEventListener("selectionchange", onSelect);
@@ -166,6 +201,28 @@ export default function RichEditor({
     sync();
   }
 
+  /** Back from centred to the side the text starts on. */
+  function alignStart() {
+    restore();
+    const node = editor.current;
+    const rtl = !!node && getComputedStyle(node).direction === "rtl";
+    document.execCommand(rtl ? "justifyRight" : "justifyLeft");
+    sync();
+  }
+
+  /** Writes at the caret, apart from the word before it. */
+  function insertText(text: string) {
+    const range = restore();
+    if (!range) return;
+    const before = range.startContainer.textContent?.slice(
+      0,
+      range.startOffset,
+    );
+    const gap = before && !/\s$/.test(before) ? " " : "";
+    document.execCommand("insertText", false, `${gap}${text} `);
+    sync();
+  }
+
   function addLink() {
     const href = toHref(link ?? "");
     if (!href) {
@@ -213,18 +270,37 @@ export default function RichEditor({
         aria-controls={id}
         className="flex flex-wrap items-center border-b border-border bg-surface p-1 md:gap-0.5 md:px-2"
       >
+        {video && (
+          <>
+            <Tool
+              label={labels.alignStart}
+              icon={AlignLeft}
+              mirrored
+              pressed={!active.justifyCenter}
+              onClick={alignStart}
+            />
+            <Tool
+              label={labels.alignCenter}
+              icon={AlignCenter}
+              pressed={!!active.justifyCenter}
+              onClick={() => format("justifyCenter")}
+            />
+          </>
+        )}
         <Tool
           label={labels.bold}
           icon={Bold}
           pressed={!!active.bold}
           onClick={() => format("bold")}
         />
-        <Tool
-          label={labels.italic}
-          icon={Italic}
-          pressed={!!active.italic}
-          onClick={() => format("italic")}
-        />
+        {!video && (
+          <Tool
+            label={labels.italic}
+            icon={Italic}
+            pressed={!!active.italic}
+            onClick={() => format("italic")}
+          />
+        )}
         <Tool
           label={labels.link}
           icon={LinkIcon}
@@ -234,12 +310,14 @@ export default function RichEditor({
             setLink((value) => (value === null ? "" : null));
           }}
         />
-        <Tool
-          label={labels.list}
-          icon={List}
-          pressed={!!active.insertUnorderedList}
-          onClick={() => format("insertUnorderedList")}
-        />
+        {!video && (
+          <Tool
+            label={labels.list}
+            icon={List}
+            pressed={!!active.insertUnorderedList}
+            onClick={() => format("insertUnorderedList")}
+          />
+        )}
         <Tool
           ref={imageButton}
           label={labels.image}
@@ -262,6 +340,15 @@ export default function RichEditor({
             void attachments.add(file);
           }}
         />
+        {video && (
+          <div className="ms-auto hidden md:block">
+            <AddTimeButton
+              locale={video.locale}
+              label={video.addTime}
+              onAdd={insertText}
+            />
+          </div>
+        )}
       </div>
 
       {link !== null && (
@@ -349,6 +436,16 @@ export default function RichEditor({
         </p>
       )}
       <div className="flex flex-wrap items-center justify-end gap-2 px-3 pt-1 pb-3">
+        {/* On phones "add time" sits beside the post button. */}
+        {video && (
+          <div className="me-auto md:hidden">
+            <AddTimeButton
+              locale={video.locale}
+              label={video.addTime}
+              onAdd={insertText}
+            />
+          </div>
+        )}
         {children}
       </div>
     </div>

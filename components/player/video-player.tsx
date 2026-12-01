@@ -1,0 +1,549 @@
+"use client";
+
+import { History, LoaderCircle, Play, RotateCcw, X } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+import { iconButtonClass } from "@/components/ui/icon-button";
+import { Sheet } from "@/components/ui/sheet";
+import { cn } from "@/lib/cn";
+import { formatClock } from "@/lib/format";
+import type { Locale } from "@/lib/i18n/config";
+import type { WatchContent } from "@/lib/i18n/server";
+import { usePlaybackStore } from "@/stores/playback";
+import { usePlayerStore } from "@/stores/player";
+import type { LessonVideo } from "@/types/watch";
+import { PlayerControls } from "./player-controls";
+import { playerFrameClass } from "./player-frame";
+import { RATES, SettingsPanel } from "./settings-panel";
+import { SettingsPopover } from "./settings-popover";
+import { chapterAt, STEP, Timeline } from "./timeline";
+import { useAutoHide } from "./use-auto-hide";
+import { useCaptions } from "./use-captions";
+import { useProgress } from "./use-progress";
+import { useScreen } from "./use-screen";
+import { useWidth } from "./use-width";
+
+export type VideoPlayerProps = {
+  lessonKey: string;
+  locale: Locale;
+  video: LessonVideo;
+  /** How much the account says was watched, 0 to 100. */
+  watchedPercent: number;
+  text: WatchContent["player"];
+};
+
+const captionSizes = {
+  compact: ["text-xs", "text-sm", "text-[17px]"],
+  wide: ["text-base", "text-xl", "text-[26px]"],
+};
+
+/**
+ * The video with its controls. Loaded in the browser only, once the saved
+ * preferences are in place (see player-slot.tsx).
+ */
+export default function VideoPlayer({
+  lessonKey,
+  locale,
+  video,
+  watchedPercent,
+  text,
+}: VideoPlayerProps) {
+  const { durationSeconds: duration, chapters } = video;
+  const frame = useRef<HTMLElement>(null);
+  const element = useRef<HTMLVideoElement>(null);
+  const settingsButton = useRef<HTMLButtonElement>(null);
+
+  /** Where this visit starts: where it was left, unless it was finished. */
+  const [start] = useState(() => {
+    const saved =
+      usePlayerStore.getState().lessons[lessonKey]?.position ??
+      (watchedPercent / 100) * duration;
+    return saved >= duration - 2 ? 0 : Math.floor(saved);
+  });
+  /** What to do once the video has loaded; null once it has. */
+  const pending = useRef<{ time: number; play: boolean } | null>({
+    time: start,
+    play: false,
+  });
+
+  const [time, setTime] = useState(start);
+  const [loaded, setLoaded] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [settings, setSettings] = useState(false);
+
+  const volume = usePlayerStore((state) => state.volume);
+  const muted = usePlayerStore((state) => state.muted);
+  const rate = usePlayerStore((state) => state.rate);
+  const captionsOn = usePlayerStore((state) => state.captionsOn);
+  const chosenLang = usePlayerStore((state) => state.captionLang);
+  const captionSize = usePlayerStore((state) => state.captionSize);
+  const chosenQuality = usePlayerStore((state) => state.quality);
+  const set = usePlayerStore((state) => state.set);
+
+  const quality =
+    video.qualities.find((item) => item.height === chosenQuality) ??
+    video.qualities[0];
+  const [probe] = useState(() => document.createElement("video"));
+  const source =
+    quality.sources.find((item) => probe.canPlayType(item.type)) ??
+    quality.sources[0];
+
+  const langs = video.subtitles.map((track) => track.lang);
+  const preferred = chosenLang ?? locale;
+  const captionLang =
+    captionsOn && langs.length
+      ? langs.includes(preferred)
+        ? preferred
+        : langs[0]
+      : null;
+  const cue = useCaptions(element, captionLang);
+
+  const progress = useProgress(lessonKey);
+  const screen = useScreen(frame, element);
+  const width = useWidth(frame);
+  const size = width < 560 ? "compact" : width < 760 ? "medium" : "wide";
+  const compact = size === "compact";
+  const { visible, wake, sleep } = useAutoHide(!playing || settings || failed);
+  const closeSettings = useCallback(() => setSettings(false), []);
+
+  function play() {
+    const node = element.current;
+    if (!node) return;
+    if (!pending.current && node.currentTime >= duration - 0.25) seek(0);
+    // Refused without a press, or interrupted by a pause: nothing to report.
+    void node.play().catch(() => {});
+  }
+
+  function toggle() {
+    if (element.current?.paused) play();
+    else element.current?.pause();
+  }
+
+  function seek(seconds: number) {
+    const node = element.current;
+    const target = Math.min(duration, Math.max(0, seconds));
+    setTime(target);
+    setEnded(false);
+    usePlaybackStore.getState().setTime(Math.floor(target));
+    wake();
+    if (pending.current) pending.current.time = target;
+    else if (node) node.currentTime = target;
+  }
+
+  /** The file's length and tracks are known: go where playback should be. */
+  function ready(node: HTMLVideoElement) {
+    const next = pending.current;
+    pending.current = null;
+    node.playbackRate = rate;
+    if (!next) return;
+    node.currentTime = next.time;
+    if (next.play) play();
+  }
+
+  function changeQuality(height: number) {
+    const node = element.current;
+    if (!node || height === quality.height) return;
+    // The new file starts where this one was.
+    pending.current ??= { time: node.currentTime, play: !node.paused };
+    set({ quality: height });
+  }
+
+  function retry() {
+    pending.current = { time, play: true };
+    setFailed(false);
+    element.current?.load();
+  }
+
+  const toggleMute = () =>
+    set(
+      muted || volume === 0
+        ? { muted: false, volume: volume || 0.5 }
+        : { muted: true },
+    );
+  const changeVolume = (value: number) =>
+    set({ volume: value, muted: value === 0 });
+  const toggleCaptions = () => set({ captionsOn: !captionsOn });
+
+  useEffect(() => {
+    const node = element.current;
+    if (!node) return;
+    node.volume = volume;
+    node.muted = muted;
+    node.defaultPlaybackRate = rate;
+    node.playbackRate = rate;
+  }, [volume, muted, rate, source.src]);
+
+  // A file can load, or fail, before React starts passing on its events.
+  const catchUp = useEffectEvent(() => {
+    const node = element.current;
+    if (!node) return;
+    if (node.error) setFailed(true);
+    else if (node.readyState >= node.HAVE_METADATA) ready(node);
+  });
+  useEffect(() => catchUp(), []);
+
+  // A timestamp in a comment was pressed.
+  const jump = useEffectEvent((seconds: number) => {
+    seek(seconds);
+    play();
+    const box = frame.current?.getBoundingClientRect();
+    if (box && box.top < 0) {
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      frame.current?.scrollIntoView({
+        block: "center",
+        behavior: still ? "auto" : "smooth",
+      });
+    }
+  });
+  useEffect(() => {
+    const playback = usePlaybackStore.getState();
+    playback.reset();
+    playback.setTime(start);
+    const node = element.current;
+    const unsubscribe = usePlaybackStore.subscribe((state, previous) => {
+      if (state.jump && state.jump !== previous.jump) jump(state.jump.seconds);
+    });
+    return () => {
+      unsubscribe();
+      // Next.js can keep a page alive out of sight; it must not keep playing.
+      node?.pause();
+    };
+  }, [start]);
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement;
+    const pressable = target.closest("button, a");
+    const slider = target.tagName === "INPUT";
+    // Letters by their place on the keyboard, so any layout works.
+    const actions: Record<string, (() => void) | undefined> = {
+      Space: pressable ? undefined : toggle,
+      KeyK: toggle,
+      KeyM: toggleMute,
+      KeyF: screen.toggleFullscreen,
+      KeyC: toggleCaptions,
+      ArrowLeft: slider ? undefined : () => seek(time - STEP),
+      ArrowRight: slider ? undefined : () => seek(time + STEP),
+      ArrowUp: slider
+        ? undefined
+        : () => changeVolume(Math.min(1, volume + 0.1)),
+      ArrowDown: slider
+        ? undefined
+        : () => changeVolume(Math.max(0, volume - 0.1)),
+    };
+    const action = actions[event.code];
+    wake();
+    if (!action) return;
+    event.preventDefault();
+    action();
+  }
+
+  function onSurface(event: MouseEvent) {
+    if (settings) return setSettings(false);
+    const touch = (event.nativeEvent as PointerEvent).pointerType === "touch";
+    // A tap while playing shows or hides the controls; it does not pause.
+    if (touch && playing) return visible ? sleep() : wake();
+    toggle();
+  }
+
+  const panel = (
+    <SettingsPanel
+      locale={locale}
+      text={text}
+      qualities={video.qualities.map((item) => item.height)}
+      quality={quality.height}
+      onQuality={changeQuality}
+      captionLangs={langs}
+      captionLang={captionLang}
+      onCaptions={(lang) =>
+        set(
+          lang
+            ? { captionsOn: true, captionLang: lang }
+            : { captionsOn: false },
+        )
+      }
+      captionSize={captionSize}
+      onCaptionSize={(next) => set({ captionSize: next })}
+      extras={
+        compact
+          ? {
+              rate,
+              onRate: (next) => set({ rate: next }),
+              onPip: screen.pipSupported ? screen.togglePip : undefined,
+              downloadUrl: video.downloadUrl,
+            }
+          : undefined
+      }
+    />
+  );
+
+  return (
+    <section
+      ref={frame}
+      aria-label={text.label}
+      onKeyDown={onKeyDown}
+      onPointerMove={(event) => {
+        if (event.pointerType === "mouse") wake();
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse" && playing) sleep();
+      }}
+      className={cn(
+        playerFrameClass,
+        "select-none [&:fullscreen]:rounded-none [&:fullscreen]:border-0",
+        !visible && "cursor-none",
+      )}
+    >
+      <video
+        ref={element}
+        src={source.src}
+        poster={video.poster}
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 size-full object-contain"
+        onLoadedMetadata={(event) => ready(event.currentTarget)}
+        onPlay={() => {
+          setPlaying(true);
+          setStarted(true);
+          setEnded(false);
+          wake();
+        }}
+        onPause={(event) => {
+          setPlaying(false);
+          setWaiting(false);
+          if (pending.current) return;
+          const node = event.currentTarget;
+          progress.current?.played(
+            Math.min(node.currentTime, duration),
+            node.playbackRate,
+          );
+          progress.current?.save();
+        }}
+        onTimeUpdate={(event) => {
+          const node = event.currentTarget;
+          if (pending.current) return;
+          const now = Math.min(node.currentTime, duration);
+          setTime(now);
+          usePlaybackStore.getState().setTime(Math.floor(now));
+          if (node.seeking || node.paused) return;
+          progress.current?.played(now, node.playbackRate);
+          // The lesson's length decides where it ends.
+          if (now >= duration) {
+            setEnded(true);
+            node.pause();
+          }
+        }}
+        onSeeking={(event) => {
+          if (pending.current) return;
+          progress.current?.jumped(
+            Math.min(event.currentTarget.currentTime, duration),
+          );
+        }}
+        onSeeked={(event) => {
+          if (event.currentTarget.paused) progress.current?.save();
+        }}
+        onProgress={(event) => {
+          const { buffered, currentTime } = event.currentTarget;
+          for (let index = 0; index < buffered.length; index++) {
+            if (buffered.start(index) > currentTime + 0.5) continue;
+            if (buffered.end(index) >= currentTime) {
+              setLoaded(buffered.end(index));
+            }
+          }
+        }}
+        onEnded={() => setEnded(true)}
+        onWaiting={() => setWaiting(true)}
+        onPlaying={() => setWaiting(false)}
+        onCanPlay={() => setWaiting(false)}
+        onError={() => {
+          setFailed(true);
+          setWaiting(false);
+        }}
+      >
+        {video.subtitles.map((track) => (
+          <track
+            key={track.lang}
+            kind="subtitles"
+            src={track.src}
+            srcLang={track.lang}
+          />
+        ))}
+      </video>
+
+      {/* Pressing the picture. Keyboards use the play button in the bar. */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden
+        onClick={onSurface}
+        className={cn(
+          "absolute inset-0 size-full outline-none",
+          visible && "cursor-pointer",
+        )}
+      />
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 bottom-[76px] flex items-center justify-center md:bottom-24">
+        {waiting && !failed ? (
+          <span role="status">
+            <LoaderCircle
+              className="size-10 animate-spin text-screen-accent"
+              aria-hidden
+            />
+            <span className="sr-only">{text.loading}</span>
+          </span>
+        ) : (
+          !playing &&
+          !failed && (
+            <span
+              aria-hidden
+              className="flex size-[52px] items-center justify-center rounded-full bg-screen-accent text-screen md:size-20"
+            >
+              {ended ? (
+                <RotateCcw className="size-6 md:size-8" strokeWidth={2.25} />
+              ) : (
+                <Play
+                  className="size-6 fill-current md:size-8"
+                  strokeWidth={0}
+                />
+              )}
+            </span>
+          )
+        )}
+      </div>
+
+      {!started && start > 0 && time === start && !failed && (
+        <span className="tabular pointer-events-none absolute start-3 top-2.5 flex h-[26px] items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-bold text-brand-action md:start-5 md:top-5 md:h-7">
+          <History className="size-3.5" strokeWidth={2} aria-hidden />
+          {text.resumed.replace("{time}", formatClock(locale, start))}
+        </span>
+      )}
+
+      {cue && (
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-x-0 flex justify-center px-5 transition-[bottom] md:px-16",
+            visible ? "bottom-[82px] md:bottom-24" : "bottom-3 md:bottom-6",
+          )}
+        >
+          <span
+            dir="auto"
+            lang={captionLang ?? undefined}
+            className={cn(
+              "max-w-full rounded-sm bg-screen/75 px-2 py-0.5 text-center leading-[1.4] whitespace-pre-line text-on-screen md:px-3 md:py-1",
+              captionSizes[compact ? "compact" : "wide"][captionSize],
+            )}
+          >
+            {cue}
+          </span>
+        </div>
+      )}
+
+      {failed && (
+        <div
+          role="alert"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-screen px-6 pb-16 text-center"
+        >
+          <p>{text.error}</p>
+          <button
+            type="button"
+            onClick={retry}
+            className="h-11 cursor-pointer rounded-lg border border-on-screen/30 px-5 font-medium hover:bg-on-screen/10 focus-visible:outline-screen-accent"
+          >
+            {text.retry}
+          </button>
+        </div>
+      )}
+
+      <div
+        dir="ltr"
+        onFocus={wake}
+        className={cn(
+          "absolute inset-x-0 bottom-0 bg-linear-to-t from-screen/90 via-screen/60 to-transparent px-3 pt-2 pb-0.5 transition-opacity duration-300 md:px-5 md:pt-6 md:pb-3",
+          !visible &&
+            "pointer-events-none opacity-0 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:opacity-100",
+        )}
+      >
+        <Timeline
+          locale={locale}
+          time={time}
+          duration={duration}
+          loaded={loaded}
+          chapters={chapters}
+          labels={text}
+          onSeek={seek}
+        />
+        <PlayerControls
+          locale={locale}
+          text={text}
+          size={size}
+          playing={playing}
+          time={time}
+          duration={duration}
+          chapter={chapterAt(chapters, time)?.title ?? ""}
+          volume={volume}
+          muted={muted}
+          rate={rate}
+          captionsOn={captionLang !== null}
+          settingsOpen={settings}
+          fullscreen={screen.fullscreen}
+          downloadUrl={video.downloadUrl}
+          settingsRef={settingsButton}
+          onToggle={toggle}
+          onMute={toggleMute}
+          onVolume={changeVolume}
+          onCaptions={toggleCaptions}
+          onRate={() =>
+            set({ rate: RATES[(RATES.indexOf(rate) + 1) % RATES.length] })
+          }
+          onSettings={() => setSettings((open) => !open)}
+          onPip={screen.pipSupported ? screen.togglePip : undefined}
+          onFullscreen={screen.toggleFullscreen}
+        />
+      </div>
+
+      {compact ? (
+        <Sheet
+          open={settings}
+          onClose={closeSettings}
+          label={text.settingsTitle}
+        >
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold">{text.settingsTitle}</h2>
+            <button
+              type="button"
+              aria-label={text.close}
+              onClick={closeSettings}
+              className={cn(iconButtonClass, "-me-3 cursor-pointer")}
+            >
+              <X className="size-[22px]" strokeWidth={1.75} aria-hidden />
+            </button>
+          </div>
+          {/* Starts at the first page again each time it opens. */}
+          {settings && panel}
+        </Sheet>
+      ) : (
+        settings && (
+          <SettingsPopover
+            locale={locale}
+            label={text.settingsTitle}
+            trigger={settingsButton}
+            onClose={closeSettings}
+          >
+            {panel}
+          </SettingsPopover>
+        )
+      )}
+    </section>
+  );
+}

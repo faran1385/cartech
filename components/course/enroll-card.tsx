@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { formatCount, formatNumber, formatPrice } from "@/lib/format";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import type { CourseContent } from "@/lib/i18n/server";
+import { lessonHref } from "@/lib/watch-href";
 import type { CourseDetail, Enrollment } from "@/types/course-detail";
 import { BasketButton } from "./basket-button";
 import { CourseIncludes } from "./course-includes";
@@ -58,7 +59,6 @@ function Progress({
       : watchedCount === 0
         ? text.enroll.start
         : text.enroll.continue;
-  const watch = localizedHref(locale, `/learn/${course.slug}`);
 
   return (
     <div className="flex flex-col gap-3.5 md:gap-4">
@@ -90,9 +90,7 @@ function Progress({
         </div>
       </div>
       <Button
-        href={next ? `${watch}?lesson=${next.id}` : watch}
-        // The player page is not built yet.
-        prefetch={false}
+        href={lessonHref(locale, course.slug, next ?? null, true)}
         className="h-[52px] w-full md:h-14 md:text-[17px] md:font-bold"
       >
         {label}

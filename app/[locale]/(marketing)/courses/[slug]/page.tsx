@@ -200,7 +200,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
             // Another course or language starts from fresh state.
             key={`${course.slug}-${locale}`}
             locale={locale}
-            slug={course.slug}
+            resource={`/courses/${course.slug}/comments`}
             text={text.comments}
           />
         </div>

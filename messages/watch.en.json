@@ -1,0 +1,60 @@
+{
+  "header": {
+    "back": "Course",
+    "backLabel": "Back to the course"
+  },
+  "player": {
+    "label": "Video player",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Play again",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "volume": "Volume",
+    "subtitles": "Subtitles",
+    "off": "Off",
+    "speed": "Playback speed",
+    "speedChange": "Playback speed {speed}, change",
+    "settings": "Settings",
+    "settingsTitle": "Player settings",
+    "close": "Close",
+    "back": "Back",
+    "quality": "Quality",
+    "textSize": "Subtitle size",
+    "smaller": "Smaller text",
+    "larger": "Larger text",
+    "sizes": ["Small", "Medium", "Large"],
+    "download": "Download video",
+    "pip": "Picture in picture",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Leave full screen",
+    "seek": "Seek",
+    "timeText": "{time} of {total}, {chapter}",
+    "resumed": "Resumed from {time}",
+    "loading": "Loading video",
+    "error": "The video could not be played.",
+    "retry": "Try again"
+  },
+  "lesson": {
+    "position": "{section} · Lesson {number} of {total}",
+    "navigation": "Lessons before and after this one",
+    "previous": "Previous lesson",
+    "previousShort": "Previous",
+    "next": "Next lesson",
+    "nextShort": "Next lesson",
+    "files": "Files for this lesson",
+    "fileMeta": "PDF · {size}",
+    "download": "Download {name}",
+    "lockedTitle": "This lesson is locked",
+    "lockedBody": "Buy the course to watch it.",
+    "lockedAction": "See the course"
+  },
+  "panel": {
+    "label": "Quick access",
+    "title": "Course content",
+    "watched": "{watched} of {total} videos watched",
+    "sectionMeta": "{watched} of {total} watched",
+    "sections": "Lesson sections",
+    "lessonsTab": "Lessons"
+  }
+}

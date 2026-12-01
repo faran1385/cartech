@@ -1,0 +1,112 @@
+{
+  "poster": "/media/sample/poster.webp",
+  "qualities": [
+    {
+      "height": 720,
+      "sources": [
+        {
+          "src": "/media/sample/lesson-720.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\""
+        },
+        {
+          "src": "/media/sample/lesson-720.webm",
+          "type": "video/webm; codecs=\"vp9, opus\""
+        }
+      ]
+    },
+    {
+      "height": 360,
+      "sources": [
+        {
+          "src": "/media/sample/lesson-360.mp4",
+          "type": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\""
+        },
+        {
+          "src": "/media/sample/lesson-360.webm",
+          "type": "video/webm; codecs=\"vp9, opus\""
+        }
+      ]
+    }
+  ],
+  "subtitles": [
+    {
+      "lang": "en",
+      "src": "/media/sample/subtitles.en.vtt"
+    },
+    {
+      "lang": "fa",
+      "src": "/media/sample/subtitles.fa.vtt"
+    }
+  ],
+  "file": {
+    "url": "/media/sample/lesson-file.pdf",
+    "sizeBytes": 13999,
+    "name": {
+      "en": "Lesson file {number}.pdf",
+      "fa": "فایل درس {number}.pdf"
+    }
+  },
+  "template": {
+    "chapters": [
+      {
+        "at": 0,
+        "title": {
+          "en": "Introduction",
+          "fa": "مقدمه"
+        }
+      },
+      {
+        "at": 0.2,
+        "title": {
+          "en": "The job",
+          "fa": "انجام کار"
+        }
+      },
+      {
+        "at": 0.8,
+        "title": {
+          "en": "Check your work",
+          "fa": "بررسی کار"
+        }
+      }
+    ]
+  },
+  "downloadable": [
+    "brakes-and-suspension/l1",
+    "brakes-and-suspension/l6",
+    "brakes-and-suspension/l8"
+  ],
+  "lessons": {
+    "brakes-and-suspension/l6": {
+      "chapters": [
+        {
+          "at": 0,
+          "title": {
+            "en": "Why bedding in matters",
+            "fa": "اهمیت جا انداختن"
+          }
+        },
+        {
+          "at": 0.202,
+          "title": {
+            "en": "The procedure",
+            "fa": "روش کار"
+          }
+        },
+        {
+          "at": 0.788,
+          "title": {
+            "en": "Signs it worked",
+            "fa": "نشانه‌های موفقیت"
+          }
+        }
+      ],
+      "files": [
+        {
+          "en": "Bedding-in checklist.pdf",
+          "fa": "چک‌لیست جا انداختن ترمز.pdf"
+        }
+      ]
+    }
+  }
+}

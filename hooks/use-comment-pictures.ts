@@ -21,9 +21,23 @@ function release(held: Held) {
   URL.revokeObjectURL(held.preview);
 }
 
-/** The pictures attached to a comment that is being written. */
-export function useCommentPictures() {
-  const [pictures, setPictures] = useState<CommentPicture[]>([]);
+/**
+ * The pictures attached to a comment that is being written. `initial` gives the
+ * ones a comment already has, when it is being edited.
+ */
+export function useCommentPictures(
+  initial?: () => { name: string; src: string }[],
+) {
+  const [pictures, setPictures] = useState<CommentPicture[]>(
+    // Their ids count down, so new uploads never share one.
+    () =>
+      initial?.().map(({ name, src }, index) => ({
+        id: -index - 1,
+        name,
+        preview: src,
+        src,
+      })) ?? [],
+  );
   const [problem, setProblem] = useState<"imageInvalid" | "imageError" | null>(
     null,
   );

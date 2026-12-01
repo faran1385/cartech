@@ -21,8 +21,15 @@ const courses = mock.courses as unknown as Record<
   MockComment[] | undefined
 >;
 
+const lessons = mock.lessons as unknown as Record<
+  string,
+  MockComment[] | undefined
+>;
+
 type CommentsQuery = {
   slug: string;
+  /** Given for the comments under one video. */
+  lessonId?: string;
   locale?: string;
   page?: number;
   /** Fills {brand} in the team's name. */
@@ -32,12 +39,14 @@ type CommentsQuery = {
 /** Newest threads first; replies inside a thread run oldest first. */
 export function queryComments({
   slug,
+  lessonId,
   locale: requested = defaultLocale,
   page = 1,
   brand,
 }: CommentsQuery): CommentsResponse {
   const locale = isLocale(requested) ? requested : defaultLocale;
-  const comments = (courses[slug] ?? []).map(
+  const source = lessonId ? lessons[`${slug}/${lessonId}`] : courses[slug];
+  const comments = (source ?? []).map(
     ({ author, body, ...comment }): Comment => ({
       ...comment,
       author: {

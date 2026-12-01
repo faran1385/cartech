@@ -1,13 +1,44 @@
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import { isSafeHref, isSafeImage } from "@/lib/comments/rich-text";
+import { splitTimestamps } from "@/lib/comments/timestamps";
 import type { RichBlock, RichText } from "@/types/comment";
 
-function Runs({ runs }: { runs: RichText[] }) {
+/** For comments on a video: times in the text become buttons. */
+export type Timestamps = {
+  duration: number;
+  /** "Jump to {time}" */
+  label: string;
+  onSelect: (seconds: number) => void;
+};
+
+function Text({ text, times }: { text: string; times?: Timestamps }) {
+  if (!times) return text;
+  return splitTimestamps(text, times.duration).map((part, index) => {
+    const { seconds } = part;
+    if (seconds === undefined) return part.text;
+    return (
+      <button
+        key={index}
+        type="button"
+        title={times.label.replace("{time}", part.text)}
+        onClick={() => times.onSelect(seconds)}
+        className="tabular mx-0.5 inline-flex h-[26px] cursor-pointer items-center rounded-sm bg-brand/5 px-2 align-baseline text-[14px] font-bold text-brand-action transition-colors hover:bg-brand/15 md:h-6 dark:bg-brand/10"
+      >
+        <bdi dir="ltr">{part.text}</bdi>
+      </button>
+    );
+  });
+}
+
+function Runs({ runs, times }: { runs: RichText[]; times?: Timestamps }) {
   return runs.map((run, index) => {
-    let node = <>{run.text}</>;
+    const linked = run.href && isSafeHref(run.href);
+    // A time inside a link stays part of the link.
+    let node = <Text text={run.text} times={linked ? undefined : times} />;
     if (run.italic) node = <em>{node}</em>;
     if (run.bold) node = <strong className="font-bold">{node}</strong>;
-    if (run.href && isSafeHref(run.href)) {
+    if (linked) {
       node = (
         <a
           href={run.href}
@@ -27,26 +58,39 @@ function Runs({ runs }: { runs: RichText[] }) {
 export function CommentBody({
   body,
   photoLabel,
+  timestamps,
 }: {
   body: RichBlock[];
   photoLabel: string;
+  timestamps?: Timestamps;
 }) {
   return (
     <div className="flex max-w-[640px] flex-col gap-2 leading-[1.6] break-words rtl:leading-[1.85] md:text-base">
       {body.map((block, index) => {
         if (block.type === "paragraph") {
           return (
-            <p key={index} dir="auto">
-              <Runs runs={block.children} />
+            <p
+              key={index}
+              dir="auto"
+              className={cn(block.align && "text-center")}
+            >
+              <Runs runs={block.children} times={timestamps} />
             </p>
           );
         }
         if (block.type === "list") {
           return (
-            <ul key={index} dir="auto" className="list-disc ps-5">
+            <ul
+              key={index}
+              dir="auto"
+              className={cn(
+                "list-disc ps-5",
+                block.align && "list-inside text-center",
+              )}
+            >
               {block.items.map((runs, item) => (
                 <li key={item}>
-                  <Runs runs={runs} />
+                  <Runs runs={runs} times={timestamps} />
                 </li>
               ))}
             </ul>

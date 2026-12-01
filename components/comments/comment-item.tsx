@@ -6,7 +6,7 @@ import type { ThreadRow } from "@/lib/comments/tree";
 import type { Locale } from "@/lib/i18n/config";
 import type { CourseContent } from "@/lib/i18n/server";
 import type { Comment } from "@/types/comment";
-import { CommentBody } from "./comment-body";
+import { CommentBody, type Timestamps } from "./comment-body";
 import { ReplyQuote } from "./reply-quote";
 
 /** Replies stop moving sideways after this many levels. */
@@ -20,10 +20,18 @@ type Props = {
   authorName: (comment: Comment) => string;
   onReply: () => void;
   onShowParent: (id: string) => void;
+  /** Given for a comment its author may change. */
+  onEdit?: () => void;
+  /** The editor in place of the text, while it is being changed. */
+  editor?: ReactNode;
+  timestamps?: Timestamps;
   text: CourseContent["comments"];
   /** The reply box, while it is open. */
   children: ReactNode;
 };
+
+const actionClass =
+  "h-11 cursor-pointer rounded-[10px] px-3 text-[15px] font-medium text-muted transition-colors hover:bg-surface hover:text-foreground";
 
 export const commentDomId = (id: string) => `comment-${id}`;
 
@@ -45,6 +53,9 @@ export function CommentItem({
   authorName,
   onReply,
   onShowParent,
+  onEdit,
+  editor,
+  timestamps,
   text,
   children,
 }: Props) {
@@ -64,7 +75,7 @@ export function CommentItem({
             : name
         }
         className={cn(
-          "-m-2 flex scroll-mt-[calc(var(--header-height)+16px)] items-start gap-3 rounded-xl p-2 outline-none transition-colors duration-500 md:gap-4",
+          "-m-2 flex scroll-mt-[calc(var(--scroll-offset,var(--header-height))+16px)] items-start gap-3 rounded-xl p-2 outline-none transition-colors duration-500 md:gap-4",
           highlighted && "bg-brand-tint",
         )}
       >
@@ -91,6 +102,11 @@ export function CommentItem({
             >
               {formatAgo(locale, comment.createdAt)}
             </time>
+            {comment.editedAt && (
+              <span className="text-[13px] text-muted md:text-[14px]">
+                {text.edited}
+              </span>
+            )}
           </div>
           {parent && (
             <ReplyQuote
@@ -100,17 +116,34 @@ export function CommentItem({
               onSelect={() => onShowParent(parent.id)}
             />
           )}
-          <CommentBody body={comment.body} photoLabel={text.photo} />
-          <div>
-            <button
-              type="button"
-              aria-expanded={replying}
-              onClick={onReply}
-              className="-ms-3 h-11 cursor-pointer rounded-[10px] px-3 text-[15px] font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
-            >
-              {text.reply}
-            </button>
-          </div>
+          {editor ?? (
+            <>
+              <CommentBody
+                body={comment.body}
+                photoLabel={text.photo}
+                timestamps={timestamps}
+              />
+              <div className="-ms-3 flex flex-wrap gap-x-1">
+                <button
+                  type="button"
+                  aria-expanded={replying}
+                  onClick={onReply}
+                  className={actionClass}
+                >
+                  {text.reply}
+                </button>
+                {onEdit && (
+                  <button
+                    type="button"
+                    onClick={onEdit}
+                    className={actionClass}
+                  >
+                    {text.edit}
+                  </button>
+                )}
+              </div>
+            </>
+          )}
           {children}
         </div>
       </article>

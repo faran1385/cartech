@@ -1,5 +1,5 @@
 import { formatCount, formatDuration } from "@/lib/format";
-import { localizedHref, type Locale } from "@/lib/i18n/config";
+import type { Locale } from "@/lib/i18n/config";
 import type { CourseContent } from "@/lib/i18n/server";
 import type {
   CourseDetail,
@@ -7,6 +7,7 @@ import type {
   CurriculumSection,
   Enrollment,
 } from "@/types/course-detail";
+import { lessonHref } from "@/lib/watch-href";
 import { CourseHeading } from "./course-heading";
 import { CurriculumSectionPanel } from "./curriculum-section";
 import { LessonRow, type LessonState } from "./lesson-row";
@@ -69,7 +70,6 @@ export function Curriculum({ locale, course, enrollment, text }: Props) {
     course.sections.flatMap((section) => section.items),
     enrollment,
   );
-  const watch = localizedHref(locale, `/learn/${course.slug}`);
   const summary = [
     formatCount(locale, text.curriculum.sections, course.sections.length),
     formatCount(locale, text.curriculum.lessons, course.sessionsCount),
@@ -99,11 +99,7 @@ export function Curriculum({ locale, course, enrollment, text }: Props) {
                     locale={locale}
                     item={item}
                     state={states.get(item.id) ?? { kind: "locked" }}
-                    href={
-                      item.kind === "video"
-                        ? `${watch}?lesson=${item.id}`
-                        : `${watch}/exam/${item.id}`
-                    }
+                    href={lessonHref(locale, course.slug, item, !!enrollment)}
                     text={text.curriculum}
                   />
                 </li>

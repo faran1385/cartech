@@ -8,6 +8,7 @@ import {
   SquarePlay,
 } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/cn";
 import { formatClock, formatCount, formatPercent } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/config";
 import type { CourseContent } from "@/lib/i18n/server";
@@ -26,6 +27,8 @@ type Props = {
   state: LessonState;
   /** Where the row leads; not used while it is locked. */
   href: string;
+  /** The lesson on screen, on the watch page. */
+  current?: boolean;
   text: CourseContent["curriculum"];
 };
 
@@ -93,14 +96,23 @@ function Status({
 }
 
 /** A video, quiz or exam in the curriculum. A link once it can be opened. */
-export function LessonRow({ locale, item, state, href, text }: Props) {
+export function LessonRow({ locale, item, state, href, current, text }: Props) {
   const Icon = item.kind === "video" ? SquarePlay : ClipboardCheck;
-  const rowClass =
-    "group flex min-h-[68px] items-center gap-3 border-t border-border bg-background px-4 py-3 md:gap-4 md:px-5";
+  const rowClass = cn(
+    "group flex min-h-[68px] items-center gap-3 border-t border-border bg-background px-4 py-3 md:gap-4 md:px-5",
+    current && "bg-brand-tint",
+  );
 
   const content = (
     <>
-      <span className="flex size-10 flex-none items-center justify-center rounded-md bg-surface text-brand-action group-[a]:group-hover:bg-background">
+      <span
+        className={cn(
+          "flex size-10 flex-none items-center justify-center rounded-md",
+          current
+            ? "bg-brand-action text-on-brand"
+            : "bg-surface text-brand-action group-[a]:group-hover:bg-background",
+        )}
+      >
         <Icon className="size-5" strokeWidth={1.75} aria-hidden />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5 md:gap-[3px]">
@@ -138,13 +150,20 @@ export function LessonRow({ locale, item, state, href, text }: Props) {
   );
 
   return state.kind === "locked" ? (
-    <div className={rowClass}>{content}</div>
+    <div aria-current={current ? "true" : undefined} className={rowClass}>
+      {content}
+    </div>
   ) : (
     <Link
       href={href}
-      // The player and exam pages are not built yet.
-      prefetch={false}
-      className={`${rowClass} transition-colors hover:bg-surface focus-visible:-outline-offset-2`}
+      // The exam page is not built yet.
+      prefetch={item.kind === "video" ? undefined : false}
+      aria-current={current ? "true" : undefined}
+      className={cn(
+        rowClass,
+        "transition-colors focus-visible:-outline-offset-2",
+        !current && "hover:bg-surface",
+      )}
     >
       {content}
     </Link>

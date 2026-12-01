@@ -216,6 +216,87 @@
     }
   }
 
+  /* Bottom sheet: slides up from the bottom edge, in and out. */
+  .sheet,
+  .sheet::backdrop {
+    transition-property: translate, opacity, display, overlay;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  .sheet {
+    translate: 0 100%;
+  }
+
+  .sheet[open] {
+    translate: 0 0;
+  }
+
+  .sheet::backdrop {
+    background: var(--scrim);
+    opacity: 0;
+  }
+
+  .sheet[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet[open] {
+      translate: 0 100%;
+    }
+
+    .sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* The player's volume slider. --level is the filled share. */
+  .volume-range {
+    appearance: none;
+    background: transparent;
+
+    &::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        var(--on-screen) var(--level),
+        color-mix(in srgb, var(--on-screen) 30%, transparent) var(--level)
+      );
+    }
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: var(--on-screen);
+    }
+
+    &::-moz-range-track {
+      height: 4px;
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--on-screen) 30%, transparent);
+    }
+
+    &::-moz-range-progress {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--on-screen);
+    }
+
+    &::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--on-screen);
+    }
+  }
+
   /* Segmented control highlight: --segment is the index of the chosen option. */
   .segment-indicator {
     translate: calc(var(--segment) * (100% + 0.25rem)) 0;

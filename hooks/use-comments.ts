@@ -6,7 +6,7 @@ import type { CommentsResponse } from "@/types/comment";
  * One page of comments. While another page is loading, the previous one stays,
  * so the page below does not jump.
  */
-export function useComments(slug: string, locale: string, page: number) {
+export function useComments(resource: string, locale: string, page: number) {
   const [attempt, setAttempt] = useState(0);
   const key = `${page}:${attempt}`;
   const [result, setResult] = useState<{
@@ -17,14 +17,14 @@ export function useComments(slug: string, locale: string, page: number) {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchComments(slug, { locale, page }, controller.signal)
+    fetchComments(resource, { locale, page }, controller.signal)
       .then((data) => setResult({ key, data, failed: false }))
       .catch(() => {
         if (controller.signal.aborted) return;
         setResult((last) => ({ key, data: last.data, failed: true }));
       });
     return () => controller.abort();
-  }, [slug, locale, page, key]);
+  }, [resource, locale, page, key]);
 
   const loading = result.key !== key;
 
