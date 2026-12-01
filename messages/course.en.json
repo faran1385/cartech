@@ -158,6 +158,9 @@
       "linkInvalid": "Enter a web address, such as example.com.",
       "imageInvalid": "Choose a JPG, PNG or WebP picture up to 2 MB.",
       "imageError": "The picture could not be added. Try again.",
+      "imageRemove": "Remove ⁨{name}⁩",
+      "imageCancel": "Cancel upload of ⁨{name}⁩",
+      "pictures": "Attached pictures",
       "uploading": "Adding picture",
       "tooLong": "This comment is too long. Shorten it or remove a picture."
     }

@@ -27,12 +27,13 @@ export async function postComment(slug: string, comment: NewComment) {
   return data;
 }
 
-export async function uploadCommentImage(file: File) {
+export async function uploadCommentImage(file: File, signal?: AbortSignal) {
   const form = new FormData();
   form.append("image", file);
   const { data } = await api.post<CommentImageResponse>(
     "/comments/images",
     form,
+    { signal },
   );
   return data;
 }

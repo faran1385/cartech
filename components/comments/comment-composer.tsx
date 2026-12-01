@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useCommentPictures } from "@/hooks/use-comment-pictures";
 import { useSubmit } from "@/hooks/use-submit";
 import { MAX_BODY_LENGTH } from "@/lib/comments/limits";
 import { toPlainText } from "@/lib/comments/rich-text";
@@ -36,21 +37,31 @@ export function CommentComposer({
   onCancel,
   onPost,
 }: Props) {
-  const [body, setBody] = useState<RichBlock[]>([]);
+  const [writing, setWriting] = useState<RichBlock[]>([]);
+  const attachments = useCommentPictures();
   const [tooLong, setTooLong] = useState(false);
   // A posted comment leaves an empty editor behind.
   const [round, setRound] = useState(0);
   const request = useSubmit();
+  const body: RichBlock[] = [
+    ...writing,
+    ...attachments.pictures.flatMap(({ src }) =>
+      src ? [{ type: "image" as const, src }] : [],
+    ),
+  ];
   const empty = toPlainText(body, text.photo).length === 0;
+  // A picture that has not arrived yet would be left out.
+  const blocked = empty || attachments.uploading || request.pending;
 
   function submit() {
-    if (empty) return;
+    if (blocked) return;
     const long = JSON.stringify(body).length > MAX_BODY_LENGTH - 1000;
     setTooLong(long);
     if (long) return;
     void request.run(async () => {
       await onPost(body);
-      setBody([]);
+      setWriting([]);
+      attachments.clear();
       setRound((value) => value + 1);
     });
   }
@@ -62,7 +73,8 @@ export function CommentComposer({
         label={label}
         labels={text.editor}
         autoFocus={!!onCancel}
-        onChange={setBody}
+        attachments={attachments}
+        onChange={setWriting}
         onSubmit={submit}
       >
         {onCancel && (
@@ -72,7 +84,7 @@ export function CommentComposer({
         )}
         <Button
           aria-busy={request.pending}
-          disabled={empty || request.pending}
+          disabled={blocked}
           onClick={submit}
           className="h-12 font-medium md:h-11 md:font-bold"
         >

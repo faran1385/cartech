@@ -6,7 +6,6 @@ import {
   Italic,
   Link as LinkIcon,
   List,
-  LoaderCircle,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -16,20 +15,25 @@ import {
   useState,
   type KeyboardEvent,
   type ReactNode,
+  type Ref,
 } from "react";
+import type { useCommentPictures } from "@/hooks/use-comment-pictures";
 import { cn } from "@/lib/cn";
 import { readEditor } from "@/lib/comments/editor-content";
-import { IMAGE_TYPES, isCommentImage } from "@/lib/comments/limits";
+import { IMAGE_TYPES } from "@/lib/comments/limits";
 import { toHref } from "@/lib/comments/rich-text";
 import type { CourseContent } from "@/lib/i18n/server";
-import { uploadCommentImage } from "@/services/comments";
 import type { RichBlock } from "@/types/comment";
+import { PictureTray } from "./picture-tray";
 
 export type RichEditorProps = {
   /** Accessible name and placeholder. */
   label: string;
   labels: CourseContent["comments"]["editor"];
   autoFocus?: boolean;
+  /** Pictures are held beside the text, not inside it. */
+  attachments: ReturnType<typeof useCommentPictures>;
+  /** The formatted text; pictures are not part of it. */
   onChange: (body: RichBlock[]) => void;
   /** Ctrl or Command with Enter. */
   onSubmit: () => void;
@@ -46,12 +50,14 @@ type ToolProps = {
   label: string;
   icon: LucideIcon;
   pressed?: boolean;
+  ref?: Ref<HTMLButtonElement>;
   onClick: () => void;
 };
 
-function Tool({ label, icon: Icon, pressed, onClick }: ToolProps) {
+function Tool({ label, icon: Icon, pressed, ref, onClick }: ToolProps) {
   return (
     <button
+      ref={ref}
       type="button"
       aria-label={label}
       title={label}
@@ -67,14 +73,16 @@ function Tool({ label, icon: Icon, pressed, onClick }: ToolProps) {
 }
 
 /**
- * A small rich text editor: bold, italic, links, lists and pictures. It uses
- * the browser's own editing, and only that formatting is read back out (see
- * lib/comments/editor-content.ts), so nothing typed or pasted becomes markup.
+ * A small rich text editor: bold, italic, links and lists, with pictures
+ * attached under the text. It uses the browser's own editing, and only that
+ * formatting is read back out (see lib/comments/editor-content.ts), so nothing
+ * typed or pasted becomes markup.
  */
 export default function RichEditor({
   label,
   labels,
   autoFocus,
+  attachments,
   onChange,
   onSubmit,
   children,
@@ -82,12 +90,12 @@ export default function RichEditor({
   const id = useId();
   const editor = useRef<HTMLDivElement>(null);
   const picker = useRef<HTMLInputElement>(null);
+  const imageButton = useRef<HTMLButtonElement>(null);
   /** Where the caret was before the link field or file picker took over. */
   const caret = useRef<Range | null>(null);
   const [empty, setEmpty] = useState(true);
   const [active, setActive] = useState<Partial<Record<Command, boolean>>>({});
   const [link, setLink] = useState<string | null>(null);
-  const [uploading, setUploading] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
   useEffect(() => {
@@ -115,7 +123,7 @@ export default function RichEditor({
   function sync() {
     const node = editor.current;
     if (!node) return;
-    setEmpty(!node.textContent && !node.querySelector("img, li"));
+    setEmpty(!node.textContent && !node.querySelector("li"));
     onChange(readEditor(node));
   }
 
@@ -178,27 +186,14 @@ export default function RichEditor({
     insert(anchor);
   }
 
-  async function addImage(file: File) {
-    setProblem(null);
-    if (!isCommentImage(file)) {
-      setProblem(labels.imageInvalid);
-      return;
-    }
-    setUploading(true);
-    try {
-      const { src } = await uploadCommentImage(file);
-      // The editor may have been closed while the picture was on its way.
-      if (!editor.current) return;
-      const image = document.createElement("img");
-      image.src = src;
-      image.alt = "";
-      insert(image);
-    } catch {
-      setProblem(labels.imageError);
-    } finally {
-      setUploading(false);
-    }
+  function removePicture(id: number) {
+    // Its button disappears, so the focus needs somewhere to be.
+    imageButton.current?.focus({ preventScroll: true });
+    attachments.remove(id);
   }
+
+  const message =
+    problem ?? (attachments.problem && labels[attachments.problem]);
 
   function onKeyDown(event: KeyboardEvent) {
     if (!event.ctrlKey && !event.metaKey) return;
@@ -246,9 +241,13 @@ export default function RichEditor({
           onClick={() => format("insertUnorderedList")}
         />
         <Tool
+          ref={imageButton}
           label={labels.image}
           icon={ImageIcon}
-          onClick={() => picker.current?.click()}
+          onClick={() => {
+            setProblem(null);
+            picker.current?.click();
+          }}
         />
         <input
           ref={picker}
@@ -258,15 +257,11 @@ export default function RichEditor({
           onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = "";
-            if (file) void addImage(file);
+            if (!file) return;
+            setProblem(null);
+            void attachments.add(file);
           }}
         />
-        {uploading && (
-          <span role="status" className="ms-2 text-muted">
-            <LoaderCircle className="size-5 animate-spin" aria-hidden />
-            <span className="sr-only">{labels.uploading}</span>
-          </span>
-        )}
       </div>
 
       {link !== null && (
@@ -337,14 +332,20 @@ export default function RichEditor({
           onDrop={(event) => event.preventDefault()}
           className={cn(
             "max-h-80 min-h-28 overflow-y-auto p-4 text-base leading-normal break-words outline-none focus-visible:outline-none",
-            "[&_a]:text-brand-action [&_a]:underline [&_img]:my-2 [&_img]:max-h-40 [&_img]:max-w-full [&_img]:rounded-md [&_ul]:list-disc [&_ul]:ps-5",
+            "[&_a]:text-brand-action [&_a]:underline [&_ul]:list-disc [&_ul]:ps-5",
           )}
         />
       </div>
 
-      {problem && (
+      <PictureTray
+        pictures={attachments.pictures}
+        labels={labels}
+        onRemove={removePicture}
+      />
+
+      {message && (
         <p role="alert" className="px-4 pb-1 text-[14px] text-error">
-          {problem}
+          {message}
         </p>
       )}
       <div className="flex flex-wrap items-center justify-end gap-2 px-3 pt-1 pb-3">

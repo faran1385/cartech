@@ -1,5 +1,5 @@
 import type { RichBlock, RichText } from "@/types/comment";
-import { isSafeHref, isSafeImage } from "./rich-text";
+import { isSafeHref } from "./rich-text";
 
 type Marks = Omit<RichText, "text">;
 
@@ -41,19 +41,6 @@ export function readEditor(root: HTMLElement): RichBlock[] {
     const tag = node.tagName;
 
     if (tag === "BR") return endLine();
-    if (tag === "IMG") {
-      endLine();
-      const src = node.getAttribute("src") ?? "";
-      if (!isSafeImage(src)) return;
-      // A picture inside a list splits it, so everything keeps its order.
-      if (list?.length) {
-        blocks.push({ type: "list", items: list });
-        list = [];
-      }
-      blocks.push({ type: "image", src });
-      return;
-    }
-
     const next: Marks = { ...marks };
     if (tag === "B" || tag === "STRONG") next.bold = true;
     if (tag === "I" || tag === "EM") next.italic = true;
