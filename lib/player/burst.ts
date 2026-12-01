@@ -4,18 +4,16 @@ type Particle = {
   vx: number;
   vy: number;
   size: number;
-  angle: number;
-  spin: number;
   alpha: number;
   age: number;
 };
 
 const COUNT = 16;
 /** Pixels per second squared, at full size. */
-const GRAVITY = 1500;
+const GRAVITY = 900;
 /** Air slows the sideways drift and the climb a little. */
-const DRAG = 0.9;
-const MAX_AGE = 1.8;
+const DRAG = 0.7;
+const MAX_AGE = 3;
 
 const random = (low: number, high: number) =>
   low + Math.random() * (high - low);
@@ -55,7 +53,6 @@ export function createBurst(element: HTMLCanvasElement) {
       particle.vy *= drag;
       particle.x += particle.vx * seconds;
       particle.y += particle.vy * seconds;
-      particle.angle += particle.spin * seconds;
       // Coming down, it fades out over the last bit before the line.
       const fade =
         particle.vy > 0
@@ -63,22 +60,10 @@ export function createBurst(element: HTMLCanvasElement) {
           : 1;
       if (fade <= 0 || particle.age > MAX_AGE) return false;
 
-      context.save();
       context.globalAlpha = particle.alpha * fade;
-      context.translate(particle.x, particle.y);
-      context.rotate(particle.angle);
-      // Tumbling: the flat side turns toward and away from the viewer.
-      context.scale(1, Math.cos(particle.age * 11 + particle.spin));
       context.beginPath();
-      context.roundRect(
-        -particle.size / 2,
-        -particle.size / 2,
-        particle.size,
-        particle.size * 0.6,
-        1,
-      );
+      context.arc(particle.x, particle.y, particle.size / 2, 0, Math.PI * 2);
       context.fill();
-      context.restore();
       return true;
     });
   }
@@ -96,15 +81,13 @@ export function createBurst(element: HTMLCanvasElement) {
       for (let index = 0; index < COUNT; index++) {
         // Mostly upward, fanned out to either side.
         const angle = -Math.PI / 2 + random(-0.6, 0.6);
-        const speed = random(300, 540) * scale;
+        const speed = random(260, 470) * scale;
         particles.push({
           x,
           y: floor,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          size: random(3, 5.5) * Math.max(scale, 0.8),
-          angle: random(0, Math.PI),
-          spin: random(-9, 9),
+          size: random(2, 7) * Math.max(scale, 0.8),
           alpha: random(0.7, 1),
           age: 0,
         });
