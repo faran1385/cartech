@@ -1,4 +1,7 @@
+"use client";
+
 import { Alert } from "@/components/ui/alert";
+import { useBottomBar } from "@/hooks/use-bottom-bar";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/config";
@@ -16,8 +19,13 @@ type Props = {
 
 /** Phones only: the price and the pay button stay within thumb's reach. */
 export function PayBar({ locale, quote, pay, payFailed, text }: Props) {
+  const bar = useBottomBar<HTMLDivElement>();
+
   return (
-    <div className="sticky bottom-0 z-20 flex flex-col gap-3 border-t border-border bg-background px-6 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden">
+    <div
+      ref={bar}
+      className="sticky bottom-0 z-20 flex flex-col gap-3 border-t border-border bg-background px-6 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden"
+    >
       {payFailed && <Alert>{text.pay.failed}</Alert>}
       <div className="flex items-center gap-4">
         <div className="flex min-w-0 flex-col gap-0.5">

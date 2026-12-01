@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { cn } from "@/lib/cn";
 import { getDir, type Locale } from "@/lib/i18n/config";
 
 type Props = {
@@ -7,6 +8,8 @@ type Props = {
   /** The settings button, which closes the popover itself. */
   trigger: RefObject<HTMLButtonElement | null>;
   onClose: () => void;
+  /** Overrides its place, for players too small to hold it above the bar. */
+  className?: string;
   children: ReactNode;
 };
 
@@ -16,6 +19,7 @@ export function SettingsPopover({
   label,
   trigger,
   onClose,
+  className,
   children,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -50,7 +54,10 @@ export function SettingsPopover({
         onClose();
         trigger.current?.focus();
       }}
-      className="absolute right-5 bottom-[88px] z-10 max-h-[calc(100%-104px)] w-[296px] overflow-y-auto overscroll-contain rounded-xl border border-border bg-elevated p-2 text-foreground shadow-menu"
+      className={cn(
+        "absolute right-5 bottom-[88px] z-10 max-h-[calc(100%-104px)] w-[296px] overflow-y-auto overscroll-contain rounded-xl border border-border bg-elevated p-2 text-foreground shadow-menu",
+        className,
+      )}
     >
       {children}
     </div>

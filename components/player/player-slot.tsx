@@ -1,33 +1,39 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import { usePlayerStore } from "@/stores/player";
+import { useLayoutEffect, useRef } from "react";
+import { placePlayer, returnPlayer } from "@/lib/player/stage";
+import { useMiniPlayerStore, type PlayerSession } from "@/stores/mini-player";
 import { PlayerPlaceholder } from "./player-placeholder";
-import type { VideoPlayerProps } from "./video-player";
 
-// The player is the heaviest thing on the page and only works in the browser.
-const VideoPlayer = dynamic(() => import("./video-player"), { ssr: false });
+/**
+ * The player's place on the lesson page. The player itself belongs to the
+ * layout (player-host.tsx) and is only visiting: when this page is left, it
+ * goes to the miniplayer.
+ */
+export function PlayerSlot({ session }: { session: PlayerSession }) {
+  const place = useRef<HTMLDivElement>(null);
+  const { lessonKey, video } = session.player;
 
-/** Loads the saved preferences and place, then the player. */
-export function PlayerSlot(props: VideoPlayerProps) {
-  const [ready, setReady] = useState(false);
+  // Layout effects, so the player is moved out before this place is hidden or
+  // removed. Next.js hides pages it keeps, which also runs the clean-up.
+  useLayoutEffect(() => {
+    if (!place.current) return;
+    placePlayer(place.current);
+    return () => {
+      returnPlayer();
+      useMiniPlayerStore.getState().leave();
+    };
+  }, [lessonKey]);
 
-  useEffect(() => {
-    void Promise.resolve(usePlayerStore.persist.rehydrate()).then(() =>
-      setReady(true),
-    );
-  }, []);
+  useLayoutEffect(() => {
+    useMiniPlayerStore.getState().dock(session);
+  }, [session]);
 
   return (
     <div className="relative">
       {/* Stays underneath, so the picture is there until the player is. */}
-      <PlayerPlaceholder poster={props.video.poster} />
-      {ready && (
-        <div className="absolute inset-0">
-          <VideoPlayer {...props} />
-        </div>
-      )}
+      <PlayerPlaceholder poster={video.poster} />
+      <div ref={place} className="absolute inset-0" />
     </div>
   );
 }

@@ -103,11 +103,19 @@ async function Lesson({ locale, course, searchParams }: LessonProps) {
         {lesson.video ? (
           <PlayerSlot
             key={`${key}-${locale}`}
-            lessonKey={key}
-            locale={locale}
-            video={lesson.video}
-            watchedPercent={watchedPercent(course, enrollment, item.id)}
-            text={text.player}
+            session={{
+              player: {
+                lessonKey: key,
+                locale,
+                video: lesson.video,
+                watchedPercent: watchedPercent(course, enrollment, item.id),
+                text: text.player,
+              },
+              title: item.title,
+              course: course.title,
+              href: lessonHref(locale, course.slug, item, owner),
+              courseHref,
+            }}
           />
         ) : (
           <LockedLesson courseHref={courseHref} text={text.lesson} />

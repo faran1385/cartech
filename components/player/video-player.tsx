@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { formatClock } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/config";
 import type { WatchContent } from "@/lib/i18n/server";
+import { useMiniPlayerStore } from "@/stores/mini-player";
 import { usePlaybackStore } from "@/stores/playback";
 import { usePlayerStore } from "@/stores/player";
 import type { LessonVideo } from "@/types/watch";
@@ -44,9 +45,16 @@ const captionSizes = {
   wide: ["text-base", "text-xl", "text-[26px]"],
 };
 
+type Props = VideoPlayerProps & {
+  /** Showing in the miniplayer rather than on the lesson's page. */
+  mini: boolean;
+  /** Goes to the miniplayer, or from it back to the lesson. */
+  onMiniplayer: () => void;
+};
+
 /**
  * The video with its controls. Loaded in the browser only, once the saved
- * preferences are in place (see player-slot.tsx).
+ * preferences are in place (see player-host.tsx).
  */
 export default function VideoPlayer({
   lessonKey,
@@ -54,7 +62,9 @@ export default function VideoPlayer({
   video,
   watchedPercent,
   text,
-}: VideoPlayerProps) {
+  mini,
+  onMiniplayer,
+}: Props) {
   const { durationSeconds: duration, chapters } = video;
   const frame = useRef<HTMLElement>(null);
   const element = useRef<HTMLVideoElement>(null);
@@ -80,7 +90,6 @@ export default function VideoPlayer({
   const [ended, setEnded] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [settings, setSettings] = useState(false);
 
   const volume = usePlayerStore((state) => state.volume);
   const muted = usePlayerStore((state) => state.muted);
@@ -112,10 +121,29 @@ export default function VideoPlayer({
   const progress = useProgress(lessonKey);
   const screen = useScreen(frame, element);
   const width = useWidth(frame);
-  const size = width < 560 ? "compact" : width < 760 ? "medium" : "wide";
-  const compact = size === "compact";
+  // In full screen it is the full player again, wherever it came from.
+  const small = mini && !screen.fullscreen;
+  const size = small
+    ? "mini"
+    : width < 560
+      ? "compact"
+      : width < 760
+        ? "medium"
+        : "wide";
+  const compact = size === "mini" || size === "compact";
+  /** Settings stay open only in the shape of player they were opened in. */
+  const [settingsIn, setSettingsIn] = useState<boolean | null>(null);
+  const settings = settingsIn === small;
+  /** The miniplayer on a large screen shows its settings over the picture. */
+  const overPicture = small && window.matchMedia("(min-width: 768px)").matches;
   const { visible, wake, sleep } = useAutoHide(!playing || settings || failed);
-  const closeSettings = useCallback(() => setSettings(false), []);
+  const closeSettings = useCallback(() => setSettingsIn(null), []);
+
+  function finish() {
+    setEnded(true);
+    // Nothing left to carry to another page.
+    useMiniPlayerStore.getState().setActive(false);
+  }
 
   function play() {
     const node = element.current;
@@ -216,7 +244,7 @@ export default function VideoPlayer({
     });
     return () => {
       unsubscribe();
-      // Next.js can keep a page alive out of sight; it must not keep playing.
+      // A video that has been closed or replaced must not keep playing.
       node?.pause();
     };
   }, [start]);
@@ -233,6 +261,7 @@ export default function VideoPlayer({
       KeyM: toggleMute,
       KeyF: screen.toggleFullscreen,
       KeyC: toggleCaptions,
+      KeyI: onMiniplayer,
       ArrowLeft: slider ? undefined : () => seek(time - STEP),
       ArrowRight: slider ? undefined : () => seek(time + STEP),
       ArrowUp: slider
@@ -250,7 +279,7 @@ export default function VideoPlayer({
   }
 
   function onSurface(event: MouseEvent) {
-    if (settings) return setSettings(false);
+    if (settings) return closeSettings();
     const touch = (event.nativeEvent as PointerEvent).pointerType === "touch";
     // A tap while playing shows or hides the controls; it does not pause.
     if (touch && playing) return visible ? sleep() : wake();
@@ -280,7 +309,12 @@ export default function VideoPlayer({
           ? {
               rate,
               onRate: (next) => set({ rate: next }),
-              onPip: screen.pipSupported ? screen.togglePip : undefined,
+              onMiniplayer: small
+                ? undefined
+                : () => {
+                    closeSettings();
+                    onMiniplayer();
+                  },
               downloadUrl: video.downloadUrl,
             }
           : undefined
@@ -302,6 +336,7 @@ export default function VideoPlayer({
       className={cn(
         playerFrameClass,
         "select-none [&:fullscreen]:rounded-none [&:fullscreen]:border-0",
+        small && "size-full md:rounded-none md:border-0",
         !visible && "cursor-none",
       )}
     >
@@ -317,6 +352,7 @@ export default function VideoPlayer({
           setPlaying(true);
           setStarted(true);
           setEnded(false);
+          useMiniPlayerStore.getState().setActive(true);
           wake();
         }}
         onPause={(event) => {
@@ -340,7 +376,7 @@ export default function VideoPlayer({
           progress.current?.played(now, node.playbackRate);
           // The lesson's length decides where it ends.
           if (now >= duration) {
-            setEnded(true);
+            finish();
             node.pause();
           }
         }}
@@ -362,7 +398,7 @@ export default function VideoPlayer({
             }
           }
         }}
-        onEnded={() => setEnded(true)}
+        onEnded={finish}
         onWaiting={() => setWaiting(true)}
         onPlaying={() => setWaiting(false)}
         onCanPlay={() => setWaiting(false)}
@@ -393,7 +429,12 @@ export default function VideoPlayer({
         )}
       />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 bottom-[76px] flex items-center justify-center md:bottom-24">
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 bottom-[76px] flex items-center justify-center",
+          !small && "md:bottom-24",
+        )}
+      >
         {waiting && !failed ? (
           <span role="status">
             <LoaderCircle
@@ -407,13 +448,19 @@ export default function VideoPlayer({
           !failed && (
             <span
               aria-hidden
-              className="flex size-[52px] items-center justify-center rounded-full bg-screen-accent text-screen md:size-20"
+              className={cn(
+                "flex size-[52px] items-center justify-center rounded-full bg-screen-accent text-screen",
+                !small && "md:size-20",
+              )}
             >
               {ended ? (
-                <RotateCcw className="size-6 md:size-8" strokeWidth={2.25} />
+                <RotateCcw
+                  className={cn("size-6", !small && "md:size-8")}
+                  strokeWidth={2.25}
+                />
               ) : (
                 <Play
-                  className="size-6 fill-current md:size-8"
+                  className={cn("size-6 fill-current", !small && "md:size-8")}
                   strokeWidth={0}
                 />
               )}
@@ -422,7 +469,7 @@ export default function VideoPlayer({
         )}
       </div>
 
-      {!started && start > 0 && time === start && !failed && (
+      {!small && !started && start > 0 && time === start && !failed && (
         <span className="tabular pointer-events-none absolute start-3 top-2.5 flex h-[26px] items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-bold text-brand-action md:start-5 md:top-5 md:h-7">
           <History className="size-3.5" strokeWidth={2} aria-hidden />
           {text.resumed.replace("{time}", formatClock(locale, start))}
@@ -432,15 +479,18 @@ export default function VideoPlayer({
       {cue && (
         <div
           className={cn(
-            "pointer-events-none absolute inset-x-0 flex justify-center px-5 transition-[bottom] md:px-16",
-            visible ? "bottom-[82px] md:bottom-24" : "bottom-3 md:bottom-6",
+            "pointer-events-none absolute inset-x-0 flex justify-center px-5 transition-[bottom]",
+            visible ? "bottom-[82px]" : "bottom-3",
+            !small && "md:px-16",
+            !small && (visible ? "md:bottom-24" : "md:bottom-6"),
           )}
         >
           <span
             dir="auto"
             lang={captionLang ?? undefined}
             className={cn(
-              "max-w-full rounded-sm bg-screen/75 px-2 py-0.5 text-center leading-[1.4] whitespace-pre-line text-on-screen md:px-3 md:py-1",
+              "max-w-full rounded-sm bg-screen/75 px-2 py-0.5 text-center leading-[1.4] whitespace-pre-line text-on-screen",
+              !small && "md:px-3 md:py-1",
               captionSizes[compact ? "compact" : "wide"][captionSize],
             )}
           >
@@ -469,7 +519,8 @@ export default function VideoPlayer({
         dir="ltr"
         onFocus={wake}
         className={cn(
-          "absolute inset-x-0 bottom-0 bg-linear-to-t from-screen/90 via-screen/60 to-transparent px-3 pt-2 pb-0.5 transition-opacity duration-300 md:px-5 md:pt-6 md:pb-3",
+          "absolute inset-x-0 bottom-0 bg-linear-to-t from-screen/90 via-screen/60 to-transparent px-3 pt-2 pb-0.5 transition-opacity duration-300",
+          !small && "md:px-5 md:pt-6 md:pb-3",
           !visible &&
             "pointer-events-none opacity-0 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:opacity-100",
         )}
@@ -506,13 +557,13 @@ export default function VideoPlayer({
           onRate={() =>
             set({ rate: RATES[(RATES.indexOf(rate) + 1) % RATES.length] })
           }
-          onSettings={() => setSettings((open) => !open)}
-          onPip={screen.pipSupported ? screen.togglePip : undefined}
+          onSettings={() => setSettingsIn(settings ? null : small)}
+          onMiniplayer={onMiniplayer}
           onFullscreen={screen.toggleFullscreen}
         />
       </div>
 
-      {compact ? (
+      {compact && !overPicture ? (
         <Sheet
           open={settings}
           onClose={closeSettings}
@@ -539,7 +590,25 @@ export default function VideoPlayer({
             label={text.settingsTitle}
             trigger={settingsButton}
             onClose={closeSettings}
+            className={
+              overPicture
+                ? "inset-0 max-h-none w-auto rounded-none border-0"
+                : undefined
+            }
           >
+            {overPicture && (
+              <div className="flex items-center justify-between ps-3">
+                <h2 className="font-bold">{text.settingsTitle}</h2>
+                <button
+                  type="button"
+                  aria-label={text.close}
+                  onClick={closeSettings}
+                  className={cn(iconButtonClass, "cursor-pointer")}
+                >
+                  <X className="size-5" strokeWidth={1.75} aria-hidden />
+                </button>
+              </div>
+            )}
             {panel}
           </SettingsPopover>
         )

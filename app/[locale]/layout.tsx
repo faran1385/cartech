@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { StoreHydrator } from "@/components/layout/store-hydrator";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { PlayerHost } from "@/components/player/player-host";
+import { Suspense } from "react";
 import { getDir, locales } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 import "../globals.css";
@@ -59,6 +61,10 @@ export default async function RootLayout({
           <SmoothScroll />
           {/* Header and footer come from each route group's layout. */}
           {children}
+          {/* Reads the address, which not every prerendered page knows yet. */}
+          <Suspense>
+            <PlayerHost locale={locale} />
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>

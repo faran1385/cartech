@@ -35,7 +35,8 @@ type Props = {
   extras?: {
     rate: number;
     onRate: (rate: number) => void;
-    onPip?: () => void;
+    /** Missing when the player already is the miniplayer. */
+    onMiniplayer?: () => void;
     downloadUrl: string | null;
   };
 };
@@ -238,10 +239,10 @@ export function SettingsPanel({
           <Plus className="size-[18px]" strokeWidth={1.75} aria-hidden />
         </button>
       </div>
-      {extras?.onPip && (
+      {extras?.onMiniplayer && (
         <button
           type="button"
-          onClick={extras.onPip}
+          onClick={extras.onMiniplayer}
           className={cn(rowClass, "border-t border-border")}
         >
           <PictureInPicture2
@@ -249,7 +250,7 @@ export function SettingsPanel({
             strokeWidth={1.75}
             aria-hidden
           />
-          {text.pip}
+          {text.miniplayer}
         </button>
       )}
       {extras?.downloadUrl && (

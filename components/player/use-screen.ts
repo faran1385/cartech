@@ -2,7 +2,7 @@ import { useEffect, useState, type RefObject } from "react";
 
 type IPhoneVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
-/** Full screen and picture in picture, where the browser offers them. */
+/** Full screen, in whichever way the browser offers it. */
 export function useScreen(
   frame: RefObject<HTMLElement | null>,
   video: RefObject<HTMLVideoElement | null>,
@@ -28,20 +28,5 @@ export function useScreen(
     }
   }
 
-  function togglePip() {
-    if (document.pictureInPictureElement) {
-      void document.exitPictureInPicture();
-    } else {
-      // Refused before the video is ready; there is nothing to say then.
-      void video.current?.requestPictureInPicture().catch(() => {});
-    }
-  }
-
-  return {
-    fullscreen,
-    toggleFullscreen,
-    /** The player only renders in the browser, so this is safe to read. */
-    pipSupported: !!document.pictureInPictureEnabled,
-    togglePip,
-  };
+  return { fullscreen, toggleFullscreen };
 }

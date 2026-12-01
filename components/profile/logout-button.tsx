@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import { logout } from "@/services/auth";
 import { useAuthStore } from "@/stores/auth";
+import { useMiniPlayerStore } from "@/stores/mini-player";
 
 type Props = {
   locale: Locale;
@@ -32,6 +33,8 @@ export function LogoutButton({ locale, label, failed, className }: Props) {
           void request.run(async () => {
             await logout();
             clearUser();
+            // Bought lessons stop with the session.
+            useMiniPlayerStore.getState().close();
             router.push(localizedHref(locale));
           })
         }

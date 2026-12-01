@@ -21,8 +21,8 @@ import { formatRate } from "./settings-panel";
 type Props = {
   locale: Locale;
   text: WatchContent["player"];
-  /** Which buttons fit: phones, a narrow column, or a wide player. */
-  size: "compact" | "medium" | "wide";
+  /** Which buttons fit: miniplayer, phones, a narrow column or a wide one. */
+  size: "mini" | "compact" | "medium" | "wide";
   playing: boolean;
   time: number;
   duration: number;
@@ -41,8 +41,7 @@ type Props = {
   onCaptions: () => void;
   onRate: () => void;
   onSettings: () => void;
-  /** Missing where the browser has no picture in picture. */
-  onPip?: () => void;
+  onMiniplayer: () => void;
   onFullscreen: () => void;
 };
 
@@ -75,10 +74,11 @@ export function PlayerControls({
   onCaptions,
   onRate,
   onSettings,
-  onPip,
+  onMiniplayer,
   onFullscreen,
 }: Props) {
-  const compact = size === "compact";
+  const mini = size === "mini";
+  const compact = mini || size === "compact";
   const silent = muted || volume === 0;
   const level = silent ? 0 : volume;
   const rateLabel = formatRate(locale, rate);
@@ -105,12 +105,13 @@ export function PlayerControls({
           />
         )}
       </button>
-      {!compact && (
+      {(mini || !compact) && (
         <button
           type="button"
           aria-label={silent ? text.unmute : text.mute}
           onClick={onMute}
-          className={controlClass}
+          // Phones have their own volume buttons, and no room in the corner.
+          className={cn(controlClass, mini && "max-md:hidden")}
         >
           {silent ? <VolumeX {...iconProps} /> : <Volume2 {...iconProps} />}
         </button>
@@ -202,12 +203,12 @@ export function PlayerControls({
             <Download {...iconProps} />
           </a>
         )}
-        {!compact && onPip && (
+        {!compact && (
           <button
             type="button"
-            aria-label={text.pip}
-            title={text.pip}
-            onClick={onPip}
+            aria-label={text.miniplayer}
+            title={text.miniplayer}
+            onClick={onMiniplayer}
             className={controlClass}
           >
             <PictureInPicture2 {...iconProps} />
