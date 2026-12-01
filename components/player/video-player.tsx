@@ -15,6 +15,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { cn } from "@/lib/cn";
 import { formatClock } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/config";
+import { readBuffered, type Range } from "@/lib/player/ranges";
 import type { WatchContent } from "@/lib/i18n/server";
 import { useMiniPlayerStore } from "@/stores/mini-player";
 import { usePlaybackStore } from "@/stores/playback";
@@ -24,7 +25,7 @@ import { PlayerControls } from "./player-controls";
 import { playerFrameClass } from "./player-frame";
 import { RATES, SettingsPanel } from "./settings-panel";
 import { SettingsPopover } from "./settings-popover";
-import { chapterAt, STEP, Timeline } from "./timeline";
+import { chapterAt, STEP, Timeline, type TimelineHandle } from "./timeline";
 import { useAutoHide } from "./use-auto-hide";
 import { useCaptions } from "./use-captions";
 import { useProgress } from "./use-progress";
@@ -69,6 +70,9 @@ export default function VideoPlayer({
   const frame = useRef<HTMLElement>(null);
   const element = useRef<HTMLVideoElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
+  const timeline = useRef<TimelineHandle>(null);
+  /** Time of the last report while playing; null after a jump or a pause. */
+  const lastTick = useRef<number | null>(null);
 
   /** Where this visit starts: where it was left, unless it was finished. */
   const [start] = useState(() => {
@@ -84,7 +88,7 @@ export default function VideoPlayer({
   });
 
   const [time, setTime] = useState(start);
-  const [loaded, setLoaded] = useState(0);
+  const [buffered, setBuffered] = useState<Range[]>([]);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [ended, setEnded] = useState(false);
@@ -161,6 +165,7 @@ export default function VideoPlayer({
   function seek(seconds: number) {
     const node = element.current;
     const target = Math.min(duration, Math.max(0, seconds));
+    lastTick.current = null;
     setTime(target);
     setEnded(false);
     usePlaybackStore.getState().setTime(Math.floor(target));
@@ -170,9 +175,29 @@ export default function VideoPlayer({
   }
 
   /** The file's length and tracks are known: go where playback should be. */
+  /** Notes how much of the file the browser has downloaded. */
+  function measure(node: HTMLVideoElement) {
+    setBuffered(readBuffered(node.buffered));
+  }
+
+  /** Playback went from `before` to `now`: did a chapter end on the way? */
+  function chapterEnded(before: number, now: number, rate: number) {
+    // A bigger step than playback makes between reports is a jump.
+    if (now <= before || now - before > 1.5 * rate + 0.5) return;
+    chapters.forEach((_, index) => {
+      const end = chapters[index + 1]?.startSeconds ?? duration;
+      if (before < end && now >= end) {
+        timeline.current?.celebrate(index);
+        // The bar is where it happens.
+        wake();
+      }
+    });
+  }
+
   function ready(node: HTMLVideoElement) {
     const next = pending.current;
     pending.current = null;
+    measure(node);
     node.playbackRate = rate;
     if (!next) return;
     node.currentTime = next.time;
@@ -348,6 +373,8 @@ export default function VideoPlayer({
         preload="metadata"
         className="absolute inset-0 size-full object-contain"
         onLoadedMetadata={(event) => ready(event.currentTarget)}
+        onLoadedData={(event) => measure(event.currentTarget)}
+        onEmptied={() => setBuffered([])}
         onPlay={() => {
           setPlaying(true);
           setStarted(true);
@@ -358,6 +385,7 @@ export default function VideoPlayer({
         onPause={(event) => {
           setPlaying(false);
           setWaiting(false);
+          lastTick.current = null;
           if (pending.current) return;
           const node = event.currentTarget;
           progress.current?.played(
@@ -372,7 +400,14 @@ export default function VideoPlayer({
           const now = Math.min(node.currentTime, duration);
           setTime(now);
           usePlaybackStore.getState().setTime(Math.floor(now));
-          if (node.seeking || node.paused) return;
+          if (node.seeking || node.paused) {
+            lastTick.current = null;
+            return;
+          }
+          if (lastTick.current !== null) {
+            chapterEnded(lastTick.current, now, node.playbackRate);
+          }
+          lastTick.current = now;
           progress.current?.played(now, node.playbackRate);
           // The lesson's length decides where it ends.
           if (now >= duration) {
@@ -387,21 +422,17 @@ export default function VideoPlayer({
           );
         }}
         onSeeked={(event) => {
+          measure(event.currentTarget);
           if (event.currentTarget.paused) progress.current?.save();
         }}
-        onProgress={(event) => {
-          const { buffered, currentTime } = event.currentTarget;
-          for (let index = 0; index < buffered.length; index++) {
-            if (buffered.start(index) > currentTime + 0.5) continue;
-            if (buffered.end(index) >= currentTime) {
-              setLoaded(buffered.end(index));
-            }
-          }
+        onProgress={(event) => measure(event.currentTarget)}
+        onCanPlay={(event) => {
+          setWaiting(false);
+          measure(event.currentTarget);
         }}
         onEnded={finish}
         onWaiting={() => setWaiting(true)}
         onPlaying={() => setWaiting(false)}
-        onCanPlay={() => setWaiting(false)}
         onError={() => {
           setFailed(true);
           setWaiting(false);
@@ -526,10 +557,11 @@ export default function VideoPlayer({
         )}
       >
         <Timeline
+          ref={timeline}
           locale={locale}
           time={time}
           duration={duration}
-          loaded={loaded}
+          buffered={buffered}
           chapters={chapters}
           labels={text}
           onSeek={seek}

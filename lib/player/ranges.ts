@@ -36,3 +36,12 @@ export function watchedShare(ranges: Range[], duration: number) {
 export function rangesFromPercent(percent: number, duration: number): Range[] {
   return percent > 0 ? [[0, (percent / 100) * duration]] : [];
 }
+
+/** The stretches of the video the browser has downloaded, in seconds. */
+export function readBuffered(buffered: TimeRanges): Range[] {
+  const ranges: Range[] = [];
+  for (let index = 0; index < buffered.length; index++) {
+    ranges.push([buffered.start(index), buffered.end(index)]);
+  }
+  return ranges;
+}
