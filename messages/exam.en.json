@@ -1,0 +1,142 @@
+{
+  "intro": {
+    "lead": "Answer {count} questions to check what you learned in {course}.",
+    "leadCertificate": "Answer {count} questions to check what you learned in {course}. Pass, and you get your certificate from {brand}.",
+    "facts": {
+      "questions": "Questions",
+      "time": "Time limit",
+      "timeValue": "{minutes} min",
+      "pass": "Pass mark",
+      "attempts": "Attempts"
+    },
+    "rulesTitle": "Before you start",
+    "rules": {
+      "kinds": "Some questions have one answer, others have several. The label above each question says which.",
+      "change": "You can change answers and skip around until you submit.",
+      "timeUp": "When the {minutes} minutes are up, the exam submits itself. Questions you left empty stay unanswered.",
+      "attempts": "You have {attempts} attempts. Try again as soon as you like. If you use them all without passing, you wait {wait}, then get {attempts} new attempts."
+    },
+    "waitHours": { "one": "{count} hour", "other": "{count} hours" },
+    "waitMinutes": { "one": "{count} minute", "other": "{count} minutes" }
+  },
+  "attempts": {
+    "aria": "Your attempts",
+    "title": "Your attempts",
+    "usedOf": "{used} of {max}",
+    "used": "used",
+    "start": "Start exam",
+    "startHint": "The {minutes} minute timer starts when you press Start.",
+    "lastAttempt": "This is your last attempt. If you do not pass, you wait {wait} before you get new attempts.",
+    "row": "Attempt {number}",
+    "rowFailed": "{percent} · below the {pass} pass mark",
+    "rowPassed": "{percent} · pass mark reached",
+    "tagFailed": "Not passed",
+    "tagPassed": "Passed",
+    "lockedLabel": "New attempts in",
+    "lockedNote": "You used all {max} attempts. When the wait is over, you get {max} new ones.",
+    "unlockedTitle": "Your attempts are back",
+    "unlockedNote": "You have {max} new attempts.",
+    "rewatch": "Rewatch lessons",
+    "passedTitle": "You passed",
+    "passedText": "You scored {percent}. There is nothing left to take.",
+    "certificate": "View certificate",
+    "backToCourse": "Back to course"
+  },
+  "wait": {
+    "hoursMinutes": "{hours} h {minutes} min",
+    "minutesSeconds": "{minutes} min {seconds} s",
+    "seconds": "{seconds} s"
+  },
+  "take": {
+    "preparing": "Preparing your exam",
+    "timerLeft": "left",
+    "timerLabel": "Time left: {time}",
+    "question": "Question {number} of {total}",
+    "typeOne": "Choose one answer",
+    "typeMany": "Choose all that apply",
+    "clear": "Clear answer",
+    "previous": "Previous",
+    "next": "Next",
+    "submit": "Submit exam",
+    "submitShort": "Submit",
+    "submitting": "Submitting",
+    "timeUp": "Time is up. Submitting your answers.",
+    "navLabel": "Questions",
+    "asideTitle": "Questions",
+    "answeredOf": "{answered} of {total}",
+    "answered": "answered",
+    "legend": {
+      "answered": "Answered",
+      "unanswered": "Not answered",
+      "current": "Current"
+    },
+    "questionLabel": "Question {number}, {state}",
+    "state": {
+      "answered": "answered",
+      "unanswered": "not answered",
+      "current": "current"
+    },
+    "dialog": {
+      "title": "Submit your exam?",
+      "answered": "You answered {summary} questions.",
+      "blank": {
+        "one": "{count} question is left unanswered and will not score.",
+        "other": "{count} questions are left unanswered and will not score."
+      },
+      "final": "You cannot change your answers after you submit.",
+      "keep": "Keep working",
+      "confirm": "Submit exam"
+    },
+    "startFailed": "We could not start the exam. Check your connection and try again.",
+    "submitFailed": "We could not submit your answers. Check your connection and try again.",
+    "retry": "Try again",
+    "backToExam": "Back to the exam page"
+  },
+  "result": {
+    "eyebrow": "{exam} · Attempt {number} of {max}",
+    "passedTitle": "You passed",
+    "failedTitle": "Not passed this time",
+    "passedLead": "Well done.",
+    "passedLeadCertificate": "Well done. Your certificate from {brand} is ready.",
+    "failedLeadRetry": "You needed {pass} to pass. You can try again right away.",
+    "failedLeadWait": "You needed {pass} to pass. You used all your attempts, so there is a wait before the next round.",
+    "scoreOf": "{correct} of {total} correct",
+    "passMark": "Pass mark {percent}",
+    "barLabel": "Score {percent}, pass mark {pass}",
+    "stats": {
+      "correct": "Correct",
+      "wrong": "Wrong",
+      "unanswered": "Unanswered"
+    },
+    "nextStep": "Next step",
+    "certificate": {
+      "title": "Your certificate is ready",
+      "text": "A {brand} certificate for {course}, issued in your name.",
+      "view": "View certificate",
+      "back": "Back to course"
+    },
+    "complete": {
+      "title": "Exam complete",
+      "text": "You passed the exam of {course}.",
+      "back": "Back to course"
+    },
+    "retry": {
+      "title": "You can try again now",
+      "text": "You need {pass} to pass. Rewatch the lessons you found hard, then try again.",
+      "attempts": "Attempts",
+      "left": { "one": "{count} attempt left", "other": "{count} attempts left" },
+      "again": "Try again",
+      "rewatch": "Rewatch lessons"
+    },
+    "wait": {
+      "title": "No attempts left for now",
+      "text": "You need {pass} to pass. Rewatch the lessons you found hard. When the wait is over, you get {max} new attempts.",
+      "label": "New attempts in",
+      "button": "Retry available in {wait}",
+      "rewatch": "Rewatch lessons",
+      "doneTitle": "Your attempts are back",
+      "doneText": "You have {max} new attempts.",
+      "start": "Start exam"
+    }
+  }
+}

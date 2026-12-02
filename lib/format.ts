@@ -69,3 +69,36 @@ export function formatPercent(locale: string, value: number) {
     value / 100,
   );
 }
+
+type WaitLabels = {
+  /** "{hours} h {minutes} min" */
+  hoursMinutes: string;
+  /** "{minutes} min {seconds} s" */
+  minutesSeconds: string;
+  /** "{seconds} s" */
+  seconds: string;
+};
+
+/**
+ * How long is left to wait: 3 h 42 min, then 5 min 09 s, then 12 s. Minutes are
+ * rounded up while it is hours, so it never says less than there is.
+ */
+export function formatWait(
+  locale: string,
+  totalSeconds: number,
+  labels: WaitLabels,
+) {
+  const left = Math.max(0, Math.ceil(totalSeconds));
+  if (left >= 3600) {
+    const minutes = Math.ceil(left / 60);
+    return labels.hoursMinutes
+      .replace("{hours}", formatNumber(locale, Math.floor(minutes / 60)))
+      .replace("{minutes}", formatNumber(locale, minutes % 60, 2));
+  }
+  if (left >= 60) {
+    return labels.minutesSeconds
+      .replace("{minutes}", formatNumber(locale, Math.floor(left / 60)))
+      .replace("{seconds}", formatNumber(locale, left % 60, 2));
+  }
+  return labels.seconds.replace("{seconds}", formatNumber(locale, left));
+}

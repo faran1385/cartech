@@ -451,3 +451,10 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* The score bar of an exam result fills from the start edge. */
+@keyframes exam-fill {
+  from {
+    width: 0;
+  }
+}

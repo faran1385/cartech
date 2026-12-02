@@ -77,6 +77,13 @@ const watchContent = {
 
 export type WatchContent = Awaited<ReturnType<(typeof watchContent)["en"]>>;
 
+const examContent = {
+  en: () => import("@/messages/exam.en.json").then((m) => m.default),
+  fa: () => import("@/messages/exam.fa.json").then((m) => m.default),
+};
+
+export type ExamContent = Awaited<ReturnType<(typeof examContent)["en"]>>;
+
 /** Replaces {brand} in every string of a content file. */
 async function withBrand<T>(content: T, locale: Locale): Promise<T> {
   const dict = await getDictionary(locale);
@@ -103,6 +110,11 @@ export async function getCourseContent(locale: Locale): Promise<CourseContent> {
 /** Video player page: messages/watch.*.json. */
 export async function getWatchContent(locale: Locale): Promise<WatchContent> {
   return withBrand(await watchContent[locale](), locale);
+}
+
+/** Exam intro, questions and result: messages/exam.*.json. */
+export async function getExamContent(locale: Locale): Promise<ExamContent> {
+  return withBrand(await examContent[locale](), locale);
 }
 
 /** Log in, sign up and password reset copy: messages/auth.*.json. */

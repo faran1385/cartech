@@ -156,8 +156,6 @@ export function LessonRow({ locale, item, state, href, current, text }: Props) {
   ) : (
     <Link
       href={href}
-      // The exam page is not built yet.
-      prefetch={item.kind === "video" ? undefined : false}
       aria-current={current ? "true" : undefined}
       className={cn(
         rowClass,

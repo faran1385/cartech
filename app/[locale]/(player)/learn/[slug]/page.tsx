@@ -130,7 +130,7 @@ async function Lesson({ locale, course, searchParams }: LessonProps) {
           total={videos.length}
           previousHref={around(items[index - 1])}
           nextHref={around(items[index + 1])}
-          prefetchNext={items[index + 1]?.kind === "video"}
+          prefetchNext={!!around(items[index + 1])}
           text={text.lesson}
         />
         <LessonFiles locale={locale} files={lesson.files} text={text.lesson} />

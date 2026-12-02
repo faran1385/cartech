@@ -14,7 +14,7 @@ type Props = {
   /** null at either end of the course, or where it is locked. */
   previousHref: string | null;
   nextHref: string | null;
-  /** The exam page is not built yet, so it is not fetched ahead. */
+  /** Fetch the next lesson ahead. */
   prefetchNext: boolean;
   text: WatchContent["lesson"];
 };

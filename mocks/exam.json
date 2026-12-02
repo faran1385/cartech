@@ -1,0 +1,515 @@
+{
+  "rules": {
+    "timeLimitMinutes": 20,
+    "passPercent": 70,
+    "maxAttempts": 3,
+    "cooldownHours": 6
+  },
+  "withoutCertificate": [
+    "tires-and-wheels"
+  ],
+  "certificateId": "cert-7f3a21",
+  "lockedWaitSeconds": 13320,
+  "questions": [
+    {
+      "id": "q1",
+      "text": {
+        "en": "What does a spongy brake pedal most often point to?",
+        "fa": "پدال ترمز اسفنجی بیشتر به چه چیزی اشاره دارد؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A weak battery",
+            "fa": "باتری ضعیف"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Air or moisture in the brake fluid",
+            "fa": "هوا یا رطوبت در روغن ترمز"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Low engine oil",
+            "fa": "کم بودن روغن موتور"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Worn tyres",
+            "fa": "لاستیک‌های فرسوده"
+          }
+        }
+      ],
+      "correct": [
+        "b"
+      ]
+    },
+    {
+      "id": "q2",
+      "text": {
+        "en": "Why does brake fluid need replacing over time?",
+        "fa": "چرا روغن ترمز باید در طول زمان تعویض شود؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It slowly turns into oil",
+            "fa": "به‌تدریج به روغن موتور تبدیل می‌شود"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It only thickens in cold weather",
+            "fa": "فقط در هوای سرد غلیظ می‌شود"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It absorbs moisture, which lowers its boiling point",
+            "fa": "رطوبت جذب می‌کند و نقطه جوش آن پایین می‌آید"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It evaporates through the reservoir cap",
+            "fa": "از درپوش مخزن تبخیر می‌شود"
+          }
+        }
+      ],
+      "correct": [
+        "c"
+      ]
+    },
+    {
+      "id": "q3",
+      "text": {
+        "en": "Which of these are signs of worn brake pads?",
+        "fa": "کدام یک از این‌ها نشانه‌های فرسودگی لنت ترمز است؟"
+      },
+      "multiple": true,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The exhaust sounds louder",
+            "fa": "صدای اگزوز بلندتر می‌شود"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The brake warning light comes on",
+            "fa": "چراغ هشدار ترمز روشن می‌شود"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A high-pitched squeal when braking",
+            "fa": "صدای جیغ تیز هنگام ترمز"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Pad material is below the minimum thickness",
+            "fa": "ضخامت لنت کمتر از حداقل مجاز است"
+          }
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "q4",
+      "text": {
+        "en": "The steering wheel shakes only when you brake. What is the likely cause?",
+        "fa": "فرمان فقط هنگام ترمزگیری می‌لرزد. محتمل‌ترین علت چیست؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Worn wiper blades",
+            "fa": "تیغه‌های برف‌پاک‌کن فرسوده"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Low coolant",
+            "fa": "کم بودن مایع خنک‌کننده"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A flat battery",
+            "fa": "خالی بودن باتری"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Warped or unevenly worn discs",
+            "fa": "دیسک‌های کج یا ساییده‌شده به‌صورت ناهموار"
+          }
+        }
+      ],
+      "correct": [
+        "d"
+      ]
+    },
+    {
+      "id": "q5",
+      "text": {
+        "en": "Why do you bed in new pads and discs?",
+        "fa": "چرا لنت و دیسک جدید باید جا بیفتند؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "To clean the brake fluid",
+            "fa": "تا روغن ترمز تمیز شود"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "To lay an even layer of pad material on the disc",
+            "fa": "تا لایه‌ای یکنواخت از جنس لنت روی دیسک بنشیند"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "To reduce tyre wear",
+            "fa": "تا سایش لاستیک کم شود"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To raise the ride height",
+            "fa": "تا ارتفاع خودرو از زمین بالا برود"
+          }
+        }
+      ],
+      "correct": [
+        "b"
+      ]
+    },
+    {
+      "id": "q6",
+      "text": {
+        "en": "Which of these are part of a typical suspension system?",
+        "fa": "کدام یک از این‌ها جزو سیستم تعلیق معمول است؟"
+      },
+      "multiple": true,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Brake calipers",
+            "fa": "کالیپر ترمز"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Shock absorbers",
+            "fa": "کمک‌فنر"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Bushings",
+            "fa": "بوش‌ها"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Coil springs",
+            "fa": "فنر مارپیچ"
+          }
+        }
+      ],
+      "correct": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "q7",
+      "text": {
+        "en": "Which symptoms can point to a worn shock absorber?",
+        "fa": "کدام علائم می‌تواند نشانه کمک‌فنر فرسوده باشد؟"
+      },
+      "multiple": true,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Oil marks on the shock body",
+            "fa": "اثر روغن روی بدنه کمک‌فنر"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The car keeps bouncing after a bump",
+            "fa": "خودرو پس از دست‌انداز مدام بالا و پایین می‌پرد"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The nose dives hard under braking",
+            "fa": "جلوی خودرو هنگام ترمز شدیداً پایین می‌رود"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The headlights flicker",
+            "fa": "چراغ‌های جلو چشمک می‌زنند"
+          }
+        }
+      ],
+      "correct": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "q8",
+      "text": {
+        "en": "You hear a clunk from one corner over bumps. What is the most likely cause?",
+        "fa": "روی دست‌انداز از یکی از چرخ‌ها صدای تق می‌آید. محتمل‌ترین علت چیست؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A worn bushing or loose joint",
+            "fa": "بوش فرسوده یا مفصل شل"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A dirty air filter",
+            "fa": "کثیف بودن فیلتر هوا"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A weak horn",
+            "fa": "ضعیف بودن بوق"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Low washer fluid",
+            "fa": "کم بودن مایع شیشه‌شوی"
+          }
+        }
+      ],
+      "correct": [
+        "a"
+      ]
+    },
+    {
+      "id": "q9",
+      "text": {
+        "en": "Tyres wearing unevenly on the edges can be caused by what?",
+        "fa": "سایش ناهموار لاستیک‌ها در لبه‌ها می‌تواند ناشی از چه چیزی باشد؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Tinted windows",
+            "fa": "شیشه‌های دودی"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A new cabin filter",
+            "fa": "فیلتر کابین جدید"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Poor wheel alignment",
+            "fa": "تنظیم نبودن زاویه چرخ‌ها"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "An overfilled washer reservoir",
+            "fa": "پر بودن بیش از حد مخزن شیشه‌شوی"
+          }
+        }
+      ],
+      "correct": [
+        "c"
+      ]
+    },
+    {
+      "id": "q10",
+      "text": {
+        "en": "A metallic grinding noise when braking usually means what?",
+        "fa": "صدای ساییدگی فلزی هنگام ترمز معمولاً به چه معناست؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "There is too much brake fluid",
+            "fa": "روغن ترمز بیش از حد است"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is only a cold-weather noise",
+            "fa": "فقط صدای هوای سرد است"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The number plate is loose",
+            "fa": "پلاک خودرو شل شده است"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The pads are worn down to the metal backing",
+            "fa": "لنت‌ها تا صفحه فلزی پشت خود ساییده شده‌اند"
+          }
+        }
+      ],
+      "correct": [
+        "d"
+      ]
+    },
+    {
+      "id": "q11",
+      "text": {
+        "en": "Which checks belong before a road test?",
+        "fa": "کدام بررسی‌ها پیش از تست جاده باید انجام شود؟"
+      },
+      "multiple": true,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Check the brake fluid level",
+            "fa": "بررسی سطح روغن ترمز"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Reset the clock",
+            "fa": "تنظیم مجدد ساعت"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Look for leaks around the wheels",
+            "fa": "جست‌وجوی نشتی اطراف چرخ‌ها"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Confirm tyre pressures",
+            "fa": "اطمینان از فشار باد لاستیک‌ها"
+          }
+        }
+      ],
+      "correct": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "q12",
+      "text": {
+        "en": "After replacing pads, what should you do before driving normally?",
+        "fa": "پس از تعویض لنت‌ها، پیش از رانندگی عادی چه باید کرد؟"
+      },
+      "multiple": false,
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Leave the fluid cap off",
+            "fa": "درپوش روغن را باز بگذارید"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Drive at full speed straight away",
+            "fa": "بلافاصله با سرعت کامل برانید"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Pump the pedal until it feels firm",
+            "fa": "چند بار پدال را فشار دهید تا سفت شود"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Disconnect the battery",
+            "fa": "باتری را جدا کنید"
+          }
+        }
+      ],
+      "correct": [
+        "c"
+      ]
+    }
+  ]
+}
