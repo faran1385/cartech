@@ -152,7 +152,7 @@ export function ExamTaking({
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[1440px] px-4 pt-5 pb-6 sm:px-6 lg:px-8 lg:pt-10 lg:pb-24">
+      <main className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-6 sm:px-6 lg:px-8 lg:pt-10 lg:pb-24">
         <div className="grid items-start lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-[72px]">
           <section
             aria-label={text.navLabel}

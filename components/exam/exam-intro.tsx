@@ -49,7 +49,7 @@ export function ExamIntro({ locale, course, info, text, hrefs }: Props) {
   ];
 
   return (
-    <main className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-16">
         <section className="flex min-w-0 flex-col gap-8">
           <div className="flex flex-col gap-3">
@@ -90,6 +90,6 @@ export function ExamIntro({ locale, course, info, text, hrefs }: Props) {
           hrefs={hrefs}
         />
       </div>
-    </main>
+    </div>
   );
 }

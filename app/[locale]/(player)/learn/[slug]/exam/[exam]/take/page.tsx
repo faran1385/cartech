@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ExamRunner } from "@/components/exam/exam-runner";
-import { Skeleton } from "@/components/ui/skeleton";
+import { TakeSkeleton } from "@/components/exam/exam-skeletons";
 import {
   getCourseDetail,
   getCourseSlugs,
@@ -63,16 +63,9 @@ async function Body({
 /** The exam itself. Everything depends on the request and the browser. */
 export default async function ExamTakePage({ params, searchParams }: Props) {
   const locale = await getLocale();
+  const text = await getExamContent(locale);
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto flex max-w-[760px] flex-col gap-4 px-6 py-16">
-          <Skeleton className="h-8 w-40" />
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-16 w-full" />
-        </div>
-      }
-    >
+    <Suspense fallback={<TakeSkeleton label={text.take.preparing} />}>
       <Body locale={locale} params={params} searchParams={searchParams} />
     </Suspense>
   );

@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense, type ComponentProps } from "react";
 import { ExamIntro } from "@/components/exam/exam-intro";
 import { PlayerHeader } from "@/components/player/player-header";
-import { Skeleton } from "@/components/ui/skeleton";
+import { IntroSkeleton } from "@/components/exam/exam-skeletons";
 import {
   getCourseDetail,
   getCourseSlugs,
@@ -106,23 +106,14 @@ async function OwnerHeader({
   return <PlayerHeader {...props} courseHref={courseHref + query} />;
 }
 
-function IntroSkeleton() {
-  return (
-    <div className="mx-auto flex max-w-[1100px] flex-col gap-4 px-6 py-16">
-      <Skeleton className="h-5 w-40" />
-      <Skeleton className="h-12 w-full max-w-md" />
-      <Skeleton className="h-24 w-full max-w-xl" />
-    </div>
-  );
-}
-
 /** Exam intro. The header is prerendered; the rest follows the request. */
 export default async function ExamIntroPage({ params, searchParams }: Props) {
   const { slug, exam, locale, course } = await load(params);
   if (!course) notFound();
-  const [dict, text] = await Promise.all([
+  const [dict, text, examText] = await Promise.all([
     getDictionary(locale),
     getWatchContent(locale),
+    getExamContent(locale),
   ]);
 
   const header = {
@@ -139,7 +130,7 @@ export default async function ExamIntroPage({ params, searchParams }: Props) {
         <OwnerHeader {...header} searchParams={searchParams} />
       </Suspense>
       <main className="flex-1 leading-[normal]">
-        <Suspense fallback={<IntroSkeleton />}>
+        <Suspense fallback={<IntroSkeleton label={examText.take.preparing} />}>
           <Body
             locale={locale}
             slug={slug}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ExamResultView } from "@/components/exam/exam-result-view";
-import { Skeleton } from "@/components/ui/skeleton";
+import { ResultSkeleton } from "@/components/exam/exam-skeletons";
 import {
   getCourseDetail,
   getCourseSlugs,
@@ -58,6 +58,7 @@ async function Body({
       carry={{ demo, scenario: parseScenario(one(query.exam)) }}
       text={text.result}
       wait={text.wait}
+      loading={text.take.preparing}
     />
   );
 }
@@ -65,15 +66,9 @@ async function Body({
 /** What came of an attempt. */
 export default async function ExamResultPage({ params, searchParams }: Props) {
   const locale = await getLocale();
+  const text = await getExamContent(locale);
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto flex max-w-[1100px] flex-col gap-4 px-6 py-16">
-          <Skeleton className="h-12 w-72" />
-          <Skeleton className="h-40 w-full max-w-xl" />
-        </div>
-      }
-    >
+    <Suspense fallback={<ResultSkeleton label={text.take.preparing} />}>
       <Body locale={locale} params={params} searchParams={searchParams} />
     </Suspense>
   );

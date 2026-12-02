@@ -70,15 +70,18 @@ export function ConfirmDialog({
           {blank > 0 && <p>{formatCount(locale, text.dialog.blank, blank)}</p>}
           <p>{text.dialog.final}</p>
         </div>
-        <div className="flex flex-wrap justify-end gap-2.5">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-end">
           <Button
             variant="secondary"
             onClick={onKeep}
-            className="h-[52px] px-5"
+            className="h-[52px] w-full px-5 sm:w-auto"
           >
             {text.dialog.keep}
           </Button>
-          <Button onClick={onConfirm} className="h-[52px] px-6 font-bold">
+          <Button
+            onClick={onConfirm}
+            className="h-[52px] w-full px-6 font-bold sm:w-auto"
+          >
             {text.dialog.confirm}
           </Button>
         </div>

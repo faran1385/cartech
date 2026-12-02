@@ -4,7 +4,7 @@ import { Award, CircleCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { ResultSkeleton } from "./exam-skeletons";
 import { useCountdown } from "@/hooks/use-countdown";
 import { cn } from "@/lib/cn";
 import { examHref, type ExamCarry } from "@/lib/exam/href";
@@ -29,6 +29,8 @@ type Props = {
   carry: ExamCarry;
   text: ExamContent["result"];
   wait: ExamContent["wait"];
+  /** Said to screen readers while the result is being found. */
+  loading: string;
 };
 
 const cardClass =
@@ -118,6 +120,7 @@ export function ExamResultView({
   carry,
   text,
   wait,
+  loading,
 }: Props) {
   const router = useRouter();
   const result = useSavedResult(slug, exam);
@@ -129,18 +132,7 @@ export function ExamResultView({
     if (missing) router.replace(introHref);
   }, [missing, router, introHref]);
 
-  if (!result) {
-    return (
-      <main
-        aria-busy="true"
-        className="mx-auto flex max-w-[1100px] flex-col gap-4 px-6 py-16"
-      >
-        <Skeleton className="h-6 w-48" />
-        <Skeleton className="h-12 w-72" />
-        <Skeleton className="h-40 w-full max-w-xl" />
-      </main>
-    );
-  }
+  if (!result) return <ResultSkeleton label={loading} />;
 
   const num = (value: number) => formatNumber(locale, value);
   const pass = formatPercent(locale, result.passPercent);
@@ -169,7 +161,7 @@ export function ExamResultView({
   ] as const;
 
   return (
-    <main className="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+    <main className="mx-auto w-full max-w-[1100px] px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-16">
         <section className="flex min-w-0 flex-col gap-8">
           <div className="flex flex-col gap-3">

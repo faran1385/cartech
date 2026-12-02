@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api";
 import {
   examHref,
@@ -22,6 +21,7 @@ import type { Locale } from "@/lib/i18n/config";
 import type { ExamContent } from "@/lib/i18n/server";
 import { startAttempt, submitAttempt } from "@/services/exam";
 import type { ExamAnswers } from "@/types/exam";
+import { TakeSkeleton } from "./exam-skeletons";
 import { ExamTaking } from "./exam-taking";
 import { useSecondsLeft } from "./use-seconds-left";
 
@@ -154,7 +154,7 @@ export function ExamRunner({
 
   if (startFailed) {
     return (
-      <main className="mx-auto flex max-w-[560px] flex-col gap-5 px-6 py-16">
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-5 px-6 py-16">
         <Alert>{text.startFailed}</Alert>
         <div className="flex flex-wrap gap-2.5">
           <Button
@@ -178,23 +178,7 @@ export function ExamRunner({
     );
   }
 
-  if (!session) {
-    return (
-      <main
-        aria-busy="true"
-        className="mx-auto flex max-w-[760px] flex-col gap-4 px-6 py-16"
-      >
-        <p role="status" className="sr-only">
-          {text.preparing}
-        </p>
-        <Skeleton className="h-8 w-40" />
-        <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-16 w-full" />
-        <Skeleton className="h-16 w-full" />
-      </main>
-    );
-  }
+  if (!session) return <TakeSkeleton label={text.preparing} />;
 
   return (
     <ExamTaking
