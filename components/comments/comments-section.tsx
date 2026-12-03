@@ -2,6 +2,8 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { CourseHeading } from "@/components/course/course-heading";
+import { SceneMessage } from "@/components/character/scene-message";
+import { CommentEmptyScene } from "./empty-scene/comment-empty-scene";
 import { Button } from "@/components/ui/button";
 import { Pagination } from "@/components/ui/pagination";
 import { useComments } from "@/hooks/use-comments";
@@ -95,6 +97,7 @@ export function CommentsSection({
   /** A comment to bring into view once it is on the page. */
   const [target, setTarget] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [composerOpen, setComposerOpen] = useState(false);
   const section = useRef<HTMLElement>(null);
 
   const threads = (data ? withPosted(data.threads, posted, data.page) : []).map(
@@ -272,14 +275,32 @@ export function CommentsSection({
         )}
       </div>
 
-      <CommentComposer
-        locale={locale}
-        video={video}
-        label={text.write}
-        submitLabel={text.post}
-        text={text}
-        onPost={(body) => post(body, null)}
-      />
+      {data && threads.length === 0 && !composerOpen ? (
+        <SceneMessage
+          scene={<CommentEmptyScene />}
+          title={text.emptyTitle}
+          action={
+            <Button
+              className="h-[52px] px-6 font-bold"
+              onClick={() => setComposerOpen(true)}
+            >
+              {text.emptyAction}
+            </Button>
+          }
+        >
+          {text.emptyText}
+        </SceneMessage>
+      ) : (
+        <CommentComposer
+          locale={locale}
+          video={video}
+          label={text.write}
+          submitLabel={text.post}
+          text={text}
+          autoFocus={composerOpen && data !== null && threads.length === 0}
+          onPost={(body) => post(body, null)}
+        />
+      )}
 
       {failed && (
         <div role="alert" className="flex flex-col items-start gap-3">
@@ -290,11 +311,7 @@ export function CommentsSection({
         </div>
       )}
       {!data && !failed && <CommentsSkeleton label={text.loading} />}
-      {data && threads.length === 0 && (
-        <p className="rounded-xl bg-surface px-5 py-8 text-center text-muted">
-          {text.empty}
-        </p>
-      )}
+
       {threads.length > 0 && (
         <div
           aria-busy={loading}
