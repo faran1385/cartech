@@ -23,6 +23,7 @@ import { CommentComposer } from "./comment-composer";
 import { commentDomId, CommentItem } from "./comment-item";
 import { CommentThreadList } from "./comment-thread";
 import { CommentsSkeleton } from "./comments-skeleton";
+import { SuggestionScene } from "./empty-scene/suggestion-scene";
 
 type Props = {
   locale: Locale;
@@ -291,9 +292,12 @@ export function CommentsSection({
       )}
       {!data && !failed && <CommentsSkeleton label={text.loading} />}
       {data && threads.length === 0 && (
-        <p className="rounded-xl bg-surface px-5 py-8 text-center text-muted">
-          {text.empty}
-        </p>
+        <div className="mx-auto flex w-full max-w-[480px] flex-col items-center gap-3 py-2 text-center">
+          <SuggestionScene />
+          <p className="text-[17px] leading-[1.6] text-balance text-muted rtl:leading-[1.85]">
+            {text.empty}
+          </p>
+        </div>
       )}
       {threads.length > 0 && (
         <div
