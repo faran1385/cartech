@@ -35,6 +35,8 @@ type Props = {
   failureText?: string;
   /** Shows a cancel button, for a reply box. */
   onCancel?: () => void;
+  /** Focuses the editor when an empty state reveals it. */
+  autoFocus?: boolean;
   onPost: (body: RichBlock[]) => Promise<void>;
 };
 
@@ -48,6 +50,7 @@ export function CommentComposer({
   initial,
   failureText = text.postError,
   onCancel,
+  autoFocus = false,
   onPost,
 }: Props) {
   const [writing, setWriting] = useState<RichBlock[]>(
@@ -97,7 +100,7 @@ export function CommentComposer({
         key={round}
         label={label}
         labels={text.editor}
-        autoFocus={!!onCancel}
+        autoFocus={!!onCancel || autoFocus}
         video={video ? { locale, addTime: text.addTime } : undefined}
         // Only the first editor starts from the old text.
         initial={round === 0 ? initial : undefined}
