@@ -601,17 +601,7 @@ export default function VideoPlayer({
           onClose={closeSettings}
           label={text.settingsTitle}
         >
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">{text.settingsTitle}</h2>
-            <button
-              type="button"
-              aria-label={text.close}
-              onClick={closeSettings}
-              className={cn(iconButtonClass, "-me-3 cursor-pointer")}
-            >
-              <X className="size-[22px]" strokeWidth={1.75} aria-hidden />
-            </button>
-          </div>
+          <h2 className="text-lg font-bold">{text.settingsTitle}</h2>
           {/* Starts at the first page again each time it opens. */}
           {settings && panel}
         </Sheet>

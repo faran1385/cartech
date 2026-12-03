@@ -172,54 +172,12 @@
 }
 
 @layer components {
-  /* Drawer: slides from the inline end, in and out. */
-  .drawer,
-  .drawer::backdrop {
-    transition-property: translate, opacity, display, overlay;
-    transition-duration: 280ms;
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-    transition-behavior: allow-discrete;
-  }
-
-  .drawer {
-    translate: 100% 0;
-  }
-
-  [dir="rtl"] .drawer {
-    translate: -100% 0;
-  }
-
-  .drawer[open] {
-    translate: 0 0;
-  }
-
-  .drawer::backdrop {
-    background: var(--scrim);
-    opacity: 0;
-  }
-
-  .drawer[open]::backdrop {
-    opacity: 1;
-  }
-
-  @starting-style {
-    .drawer[open] {
-      translate: 100% 0;
-    }
-
-    [dir="rtl"] .drawer[open] {
-      translate: -100% 0;
-    }
-
-    .drawer[open]::backdrop {
-      opacity: 0;
-    }
-  }
-
-  /* Bottom sheet: slides up from the bottom edge, in and out. */
+  /* Bottom sheet: slides up from the bottom edge, in and out. It is 40% of
+     the screen tall; hooks/use-sheet-dialog.ts grows it to full height and
+     takes it down again while it is dragged. */
   .sheet,
   .sheet::backdrop {
-    transition-property: translate, opacity, display, overlay;
+    transition-property: translate, height, opacity, display, overlay;
     transition-duration: 280ms;
     transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
     transition-behavior: allow-discrete;
@@ -249,6 +207,62 @@
 
     .sheet[open]::backdrop {
       opacity: 0;
+    }
+  }
+
+  /* The scrolling part of a sheet. Only the full-height sheet scrolls it; at
+     40% a drag on it moves the sheet instead. */
+  [data-sheet-scroll] {
+    overflow-y: auto;
+  }
+
+  .sheet[data-snap="half"] [data-sheet-scroll] {
+    overflow-y: hidden;
+  }
+
+  @media (min-width: 768px) {
+    /* Drawer: from here up it slides from the inline end, in and out. */
+    .drawer {
+      translate: 100% 0;
+    }
+
+    [dir="rtl"] .drawer {
+      translate: -100% 0;
+    }
+
+    .drawer[open] {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .drawer[open] {
+        translate: 100% 0;
+      }
+
+      [dir="rtl"] .drawer[open] {
+        translate: -100% 0;
+      }
+    }
+
+    /* Dialog: from here up it stays in the middle and fades and scales in and out. */
+    .sheet.dialog-center {
+      translate: 0 0;
+      scale: 0.97;
+      opacity: 0;
+      transition-property: opacity, scale, display, overlay;
+      transition-duration: 200ms;
+    }
+
+    .sheet.dialog-center[open] {
+      scale: 1;
+      opacity: 1;
+    }
+
+    @starting-style {
+      .sheet.dialog-center[open] {
+        scale: 0.97;
+        opacity: 0;
+      }
     }
   }
 
@@ -427,7 +441,7 @@
   }
 
   /* The page does not scroll behind an open drawer or search. */
-  html:has(.drawer[open]),
+  html:has(.sheet[open]),
   html:has([data-scroll-lock]) {
     overflow: hidden;
   }
@@ -447,7 +461,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer::backdrop {
+  .sheet::backdrop {
     transition-duration: 0.01ms;
   }
 }
