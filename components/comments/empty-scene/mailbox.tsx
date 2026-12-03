@@ -1,155 +1,117 @@
 import { FLOOR } from "@/components/character/math";
 
 /**
- * A classic rural post-box: rounded red front, deeper side shell, raised
- * collection flag, metal latch and a timber post. The front hatch is the
- * moving part; the dark inset behind it is the empty interior.
+ * A traditional post-mounted mailbox: arched front, deep side wall,
+ * raised collection flag and a simple post. All surfaces use the site theme.
  */
 export function Mailbox() {
-  const top = FLOOR - 124;
-  const bottom = FLOOR - 64;
+  const top = FLOOR - 146;
+  const bottom = FLOOR - 68;
+  const hingeY = bottom;
 
   return (
-    <g stroke="#171717" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      {/* Timber post, set behind the box. */}
+    <g stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      {/* Post sits behind the body. */}
       <path
-        d={`M296 ${bottom}H316V${FLOOR}H296Z`}
-        fill="#b77b4e"
+        d={`M294 ${bottom - 2}H314V${FLOOR}H294Z`}
+        className="fill-surface stroke-foreground"
       />
       <path
-        d={`M316 ${bottom}L326 ${bottom - 4}V${FLOOR - 3}L316 ${FLOOR}Z`}
-        fill="#80502f"
+        d={`M314 ${bottom - 2}L324 ${bottom - 7}V${FLOOR - 3}L314 ${FLOOR}Z`}
+        className="fill-background stroke-muted"
       />
-      <path d={`M310 ${bottom}V${FLOOR}`} stroke="#8f5b38" strokeWidth="1.5" fill="none" />
+      <path d={`M308 ${bottom}V${FLOOR}`} className="stroke-muted" strokeWidth="1.4" fill="none" />
 
-      {/* The right-hand depth and curved roof of the metal housing. */}
+      {/* The side wall gives the box its unmistakable depth. */}
       <path
-        d={`M331 ${top + 9}L357 ${top + 1}V${bottom - 8}L338 ${bottom}H326Z`}
-        fill="#c92d38"
+        d={`M340 ${top + 31}C340 ${top + 12} 352 ${top + 5} 366 ${top + 1}V${bottom - 9}L340 ${bottom}Z`}
+        className="fill-background stroke-foreground"
       />
       <path
-        d={`M307 ${top + 2}L331 ${top + 9}L357 ${top + 1}L332 ${top - 8}Z`}
-        fill="#ff6467"
+        d={`M305 ${top + 2}C327 ${top - 2} 348 ${top - 1} 366 ${top + 1}L340 ${top + 31}C330 ${top + 14} 318 ${top + 5} 305 ${top + 2}Z`}
+        className="fill-surface stroke-foreground"
       />
       <path
-        d={`M341 ${top + 14}L350 ${top + 10}V${bottom - 13}`}
+        d={`M348 ${top + 22}L357 ${top + 17}V${bottom - 15}`}
+        className="stroke-muted"
+        strokeWidth="1.5"
         fill="none"
-        stroke="#a51f2b"
-        strokeWidth="1.6"
       />
 
-      {/* The dark opening only becomes visible as the front hatch swings away. */}
+      {/* Empty interior, revealed when the front door swings down. */}
       <path
         data-p="mailInside"
-        d={`M278 ${bottom - 2}V${FLOOR - 101}C278 ${FLOOR - 119} 291 ${top + 5} 307 ${top + 5}C324 ${top + 5} 337 ${FLOOR - 119} 337 ${FLOOR - 101}V${bottom - 2}Z`}
-        fill="#641c25"
-        stroke="#171717"
+        d={`M276 ${bottom - 3}V${top + 37}C276 ${top + 14} 288 ${top + 1} 305 ${top + 1}C322 ${top + 1} 334 ${top + 14} 334 ${top + 37}V${bottom - 3}Z`}
+        className="fill-background stroke-foreground"
         opacity="0"
       />
-      <path
-        d={`M284 ${bottom - 5}V${FLOOR - 101}C284 ${FLOOR - 122} 330 ${FLOOR - 122} 331 ${FLOOR - 101}`}
-        fill="none"
-        stroke="#ff7778"
-        strokeWidth="2"
-        opacity="0.8"
-      />
 
-      {/* Front door: a single arched panel hinged along its lower edge. */}
+      {/* Arched front hatch. Its lower edge is the hinge. */}
       <g data-p="mailDoor">
         <path
-          d={`M274 ${bottom}V${FLOOR - 101}C274 ${FLOOR - 119} 289 ${top} 307 ${top}C326 ${top} 341 ${FLOOR - 119} 341 ${FLOOR - 101}V${bottom}Z`}
-          fill="#ef4148"
-          stroke="#171717"
+          d={`M270 ${bottom}V${top + 39}C270 ${top + 15} 285 ${top} 305 ${top}C325 ${top} 340 ${top + 15} 340 ${top + 39}V${bottom}Z`}
+          className="fill-surface stroke-foreground"
           strokeWidth="2.8"
         />
         <path
-          d={`M281 ${bottom - 6}V${FLOOR - 101}C281 ${FLOOR - 115} 293 ${top + 7} 307 ${top + 7}C322 ${top + 7} 334 ${FLOOR - 115} 334 ${FLOOR - 101}V${bottom - 6}`}
+          d={`M277 ${bottom - 6}V${top + 40}C277 ${top + 20} 289 ${top + 7} 305 ${top + 7}C321 ${top + 7} 333 ${top + 20} 333 ${top + 40}V${bottom - 6}`}
+          className="stroke-muted"
           fill="none"
-          stroke="#b92330"
-          strokeWidth="2"
-        />
-        <path
-          d={`M281 ${FLOOR - 105}C285 ${FLOOR - 119} 296 ${top + 8} 309 ${top + 8}`}
-          fill="none"
-          stroke="#ff7778"
-          strokeWidth="2.3"
+          strokeWidth="1.6"
         />
 
-        {/* Pale name plate on the lower half of the door. */}
+        {/* Name plate and small latch detail. */}
         <rect
-          x="287"
-          y={FLOOR - 96}
-          width="42"
-          height="14"
+          x="290"
+          y={bottom - 23}
+          width="31"
+          height="10"
           rx="1.5"
-          fill="#e9e9e5"
-          stroke="#171717"
-          strokeWidth="2"
+          className="fill-background stroke-muted"
+          strokeWidth="1.6"
         />
         <path
-          d={`M292 ${FLOOR - 91}H324`}
-          fill="none"
-          stroke="#9a9a96"
+          d={`M294 ${bottom - 18}H317`}
+          className="stroke-muted"
           strokeWidth="1"
+          fill="none"
         />
-
-        {/* A small metal clasp at the top-left, where the character grabs. */}
         <g data-p="mailLatch">
           <path
-            d={`M288 ${top + 5}Q288 ${top + 1} 292 ${top + 1}H296Q300 ${top + 1} 300 ${top + 5}V${FLOOR - 105}H288Z`}
-            fill="#c5c9ca"
-            stroke="#171717"
-            strokeWidth="2"
+            d={`M281 ${top + 43}V${top + 32}Q281 ${top + 27} 286 ${top + 27}H290Q295 ${top + 27} 295 ${top + 32}V${top + 43}Z`}
+            className="fill-background stroke-foreground"
+            strokeWidth="1.8"
           />
-          <path
-            d={`M292 ${top + 5}V${FLOOR - 106}`}
-            fill="none"
-            stroke="#f6f7f5"
-            strokeWidth="1.5"
-          />
-          <circle cx="294" cy={FLOOR - 107} r="2" fill="#777d80" stroke="#171717" strokeWidth="1.2" />
+          <circle cx="288" cy={top + 34} r="1.8" className="fill-brand-action stroke-foreground" strokeWidth="1" />
         </g>
 
-        {/* Lower hinge barrels. */}
-        <circle cx="282" cy={bottom - 2} r="2.5" fill="#bfc3c4" />
-        <circle cx="334" cy={bottom - 2} r="2.5" fill="#bfc3c4" />
+        {/* Two understated hinge caps along the lower edge. */}
+        <circle cx="279" cy={hingeY - 2} r="2.2" className="fill-background stroke-muted" strokeWidth="1.2" />
+        <circle cx="331" cy={hingeY - 2} r="2.2" className="fill-background stroke-muted" strokeWidth="1.2" />
       </g>
 
-      {/* Raised red collection flag and its metal pivot on the right side. */}
+      {/* Raised side flag, pivoting from the right wall. */}
       <g data-p="mailFlag">
         <path
-          d={`M350 ${FLOOR - 91}L350 ${FLOOR - 147}`}
+          d={`M352 ${FLOOR - 91}V${FLOOR - 151}`}
+          className="stroke-foreground"
+          strokeWidth="4.5"
           fill="none"
-          stroke="#171717"
-          strokeWidth="5"
         />
         <path
-          d={`M350 ${FLOOR - 91}L350 ${FLOOR - 147}`}
-          fill="none"
-          stroke="#c3c6c6"
-          strokeWidth="1.8"
+          d={`M352 ${FLOOR - 151}L372 ${FLOOR - 153}V${FLOOR - 136}L352 ${FLOOR - 133}Z`}
+          className="fill-brand-action stroke-foreground"
+          strokeWidth="2"
         />
-        <path
-          d={`M350 ${FLOOR - 147}L369 ${FLOOR - 149}V${FLOOR - 132}L350 ${FLOOR - 129}Z`}
-          fill="#f0444a"
-          stroke="#171717"
-          strokeWidth="2.2"
-        />
-        <path
-          d={`M353 ${FLOOR - 144}L366 ${FLOOR - 145}`}
-          fill="none"
-          stroke="#ff8586"
-          strokeWidth="1.5"
-        />
-        <circle cx="350" cy={FLOOR - 91} r="5" fill="#c5c9ca" />
-        <circle cx="350" cy={FLOOR - 91} r="1.8" fill="#52585b" stroke="none" />
+        <circle cx="352" cy={FLOOR - 91} r="4.5" className="fill-background stroke-foreground" />
+        <circle cx="352" cy={FLOOR - 91} r="1.6" className="fill-muted stroke-none" />
       </g>
 
-      {/* Small fasteners along the visible side panel. */}
-      <g fill="#c9cccb" strokeWidth="1.5">
-        <circle cx="345" cy={FLOOR - 76} r="1.8" />
-        <circle cx="350" cy={FLOOR - 86} r="1.8" />
-        <circle cx="355" cy={FLOOR - 96} r="1.8" />
+      {/* A few small fasteners on the visible side panel. */}
+      <g className="fill-muted stroke-foreground" strokeWidth="1">
+        <circle cx="346" cy={bottom - 8} r="1.6" />
+        <circle cx="354" cy={bottom - 16} r="1.6" />
+        <circle cx="362" cy={bottom - 24} r="1.6" />
       </g>
     </g>
   );
