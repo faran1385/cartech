@@ -1,6 +1,5 @@
 import {
   FLOOR,
-  add,
   mix,
   n,
   screen,
@@ -14,14 +13,16 @@ export const mailboxRig: SceneRig<CommentPose> = {
     if (name !== "right") return hand;
 
     let target: Vec = hand.target;
+    // The mailbox is approached from the left: reach for the metal catch.
     target = mix(target, [MAILBOX_X - 37, FLOOR - 84, 8], p.reach);
     target = mix(target, [MAILBOX_X - 26, FLOOR - 95, 8], p.point);
     return { ...hand, target };
   },
 
   draw(p, body, { set }) {
+    // The arched front hatch folds down and away from its bottom hinge.
     set("mailDoor", {
-      transform: `rotate(${n(-72 * p.door)} 286 ${n(FLOOR - 94)})`,
+      transform: `rotate(${n(-76 * p.door)} 307 ${n(FLOOR - 64)})`,
     });
     set("mailInside", { opacity: n(p.door) });
     set("stage", { opacity: n(p.stage) });
