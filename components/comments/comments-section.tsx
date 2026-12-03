@@ -22,8 +22,8 @@ import type {
 import { CommentComposer } from "./comment-composer";
 import { commentDomId, CommentItem } from "./comment-item";
 import { CommentThreadList } from "./comment-thread";
+import { CommentsEmpty } from "./comments-empty";
 import { CommentsSkeleton } from "./comments-skeleton";
-import { SuggestionScene } from "./empty-scene/suggestion-scene";
 
 type Props = {
   locale: Locale;
@@ -96,6 +96,8 @@ export function CommentsSection({
   /** A comment to bring into view once it is on the page. */
   const [target, setTarget] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  /** They chose to write the first comment, so the empty state gives way. */
+  const [starting, setStarting] = useState(false);
   const section = useRef<HTMLElement>(null);
 
   const threads = (data ? withPosted(data.threads, posted, data.page) : []).map(
@@ -108,6 +110,8 @@ export function CommentsSection({
     }),
   );
   const total = (data?.total ?? 0) + posted.length;
+  /** With no comments, the box waits behind a button until they ask for it. */
+  const invite = !!data && threads.length === 0 && !starting;
 
   const known = data ? total : null;
   const report = useEffectEvent((value: number) => onTotal?.(value));
@@ -273,14 +277,17 @@ export function CommentsSection({
         )}
       </div>
 
-      <CommentComposer
-        locale={locale}
-        video={video}
-        label={text.write}
-        submitLabel={text.post}
-        text={text}
-        onPost={(body) => post(body, null)}
-      />
+      {!invite && (
+        <CommentComposer
+          locale={locale}
+          video={video}
+          label={text.write}
+          submitLabel={text.post}
+          text={text}
+          autoFocus={starting}
+          onPost={(body) => post(body, null)}
+        />
+      )}
 
       {failed && (
         <div role="alert" className="flex flex-col items-start gap-3">
@@ -291,13 +298,8 @@ export function CommentsSection({
         </div>
       )}
       {!data && !failed && <CommentsSkeleton label={text.loading} />}
-      {data && threads.length === 0 && (
-        <div className="mx-auto flex w-full max-w-[480px] flex-col items-center gap-3 py-2 text-center">
-          <SuggestionScene />
-          <p className="text-[17px] leading-[1.6] text-balance text-muted rtl:leading-[1.85]">
-            {text.empty}
-          </p>
-        </div>
+      {invite && (
+        <CommentsEmpty text={text} onWrite={() => setStarting(true)} />
       )}
       {threads.length > 0 && (
         <div

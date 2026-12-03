@@ -33,6 +33,8 @@ type Props = {
   initial?: RichBlock[];
   /** Said when the request fails; by default, that nothing was posted. */
   failureText?: string;
+  /** Puts the cursor in the editor when it appears; replies always do. */
+  autoFocus?: boolean;
   /** Shows a cancel button, for a reply box. */
   onCancel?: () => void;
   onPost: (body: RichBlock[]) => Promise<void>;
@@ -48,6 +50,7 @@ export function CommentComposer({
   initial,
   failureText = text.postError,
   onCancel,
+  autoFocus = !!onCancel,
   onPost,
 }: Props) {
   const [writing, setWriting] = useState<RichBlock[]>(
@@ -97,7 +100,7 @@ export function CommentComposer({
         key={round}
         label={label}
         labels={text.editor}
-        autoFocus={!!onCancel}
+        autoFocus={autoFocus}
         video={video ? { locale, addTime: text.addTime } : undefined}
         // Only the first editor starts from the old text.
         initial={round === 0 ? initial : undefined}
