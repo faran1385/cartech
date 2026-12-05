@@ -1,11 +1,9 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useRef, type ReactNode } from "react";
-import { useSheetDialog } from "@/hooks/use-sheet-dialog";
+import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { iconButtonClass } from "./icon-button";
-import { SheetHandle } from "./sheet";
 
 type DrawerProps = {
   open: boolean;
@@ -18,13 +16,12 @@ type DrawerProps = {
 };
 
 /**
- * From 768px up: a panel that slides in from the inline end (right in LTR,
- * left in RTL). On phones: a bottom sheet that opens 40% of the screen tall,
- * grows to full height when dragged up and closes when dragged down from 40%
- * or when the empty area behind it is tapped (no close button).
+ * A panel that slides in from the inline end (right in LTR, left in RTL) at
+ * every width, phones included. It closes with the close button, Escape or a
+ * tap on the empty area behind it.
  * Built on <dialog>.showModal(), so the browser handles the focus trap, Escape,
- * the inert page behind and returning focus on close. The drag lives in
- * useSheetDialog, the motion in globals.css.
+ * the inert page behind and returning focus on close. The motion is in
+ * globals.css.
  */
 export function Drawer({
   open,
@@ -35,7 +32,15 @@ export function Drawer({
   children,
 }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null);
-  useSheetDialog(ref, { open, onClose });
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    // Cleanup also runs when Next keeps a previous page alive but hidden, so a
+    // modal can never stay open (and block the page) out of sight.
+    return () => dialog.close();
+  }, [open]);
 
   return (
     <dialog
@@ -48,14 +53,11 @@ export function Drawer({
         if (event.target === event.currentTarget) onClose();
       }}
       className={cn(
-        "sheet drawer mx-0 mt-auto mb-0 h-[40dvh] max-h-none w-full max-w-none overflow-hidden rounded-t-[18px] border-t border-border bg-background p-0 text-foreground md:my-0 md:me-0 md:ms-auto md:h-dvh md:w-[min(86vw,340px)] md:rounded-t-none md:rounded-s-xl md:border-t-0 md:border-s",
+        "sheet drawer my-0 me-0 ms-auto h-dvh max-h-none w-[min(86vw,340px)] max-w-none overflow-hidden rounded-s-xl border-s border-border bg-background p-0 text-foreground",
         className,
       )}
     >
-      <div className="flex h-full flex-col">
-        <SheetHandle className="md:hidden" />
-        {children}
-      </div>
+      <div className="flex h-full flex-col">{children}</div>
     </dialog>
   );
 }
@@ -68,14 +70,13 @@ type HeaderProps = {
 
 export function DrawerHeader({ title, closeLabel, onClose }: HeaderProps) {
   return (
-    <div className="flex min-h-14 items-center justify-between gap-4 border-b border-border py-1.5 ps-6 pe-6 md:pe-3.5">
+    <div className="flex min-h-14 items-center justify-between gap-4 border-b border-border py-1.5 ps-6 pe-3.5">
       <h2 className="text-lg font-bold">{title}</h2>
       <button
         type="button"
         aria-label={closeLabel}
         onClick={onClose}
-        // Sheets close by dragging down or tapping outside; only the side panel has the button.
-        className={cn(iconButtonClass, "max-md:hidden")}
+        className={iconButtonClass}
       >
         <X className="size-[22px]" strokeWidth={1.75} aria-hidden />
       </button>
