@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { RenderMeter, RenderProbe } from "@/components/dev/render-meter";
+import { RenderProbe } from "@/components/dev/render-meter";
 import type { CoursesContent } from "@/lib/i18n/server";
 import { CategoryFilter } from "./category-filter";
 import { FiltersTrigger } from "./filters-trigger";
@@ -30,8 +30,7 @@ export function CatalogToolbar({
 }: Props) {
   return (
     <div className="flex flex-col">
-      {/* Dev only. Delete these two lines when you are done measuring. */}
-      <RenderMeter />
+      {/* Dev only. Delete this line when you are done measuring. */}
       <RenderProbe name="Toolbar shell" />
 
       {/* Phones: title and count, text, controls. Desktop: text beside controls. */}

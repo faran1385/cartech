@@ -5,7 +5,6 @@ import { toPlainText } from "@/lib/comments/rich-text";
 import type { ThreadRow } from "@/lib/comments/tree";
 import type { Locale } from "@/lib/i18n/config";
 import type { CourseContent } from "@/lib/i18n/server";
-import type { Comment } from "@/types/comment";
 import { CommentBody, type Timestamps } from "./comment-body";
 import { ReplyQuote } from "./reply-quote";
 
@@ -17,7 +16,10 @@ type Props = {
   row: ThreadRow;
   highlighted: boolean;
   replying: boolean;
-  authorName: (comment: Comment) => string;
+  /** Who wrote it, ready to show. */
+  name: string;
+  /** Who wrote the comment it answers; empty when it answers none. */
+  parentName: string;
   onReply: () => void;
   onShowParent: (id: string) => void;
   /** Given for a comment its author may change. */
@@ -50,7 +52,8 @@ export function CommentItem({
   row,
   highlighted,
   replying,
-  authorName,
+  name,
+  parentName,
   onReply,
   onShowParent,
   onEdit,
@@ -60,7 +63,6 @@ export function CommentItem({
   children,
 }: Props) {
   const { comment, parent, depth } = row;
-  const name = authorName(comment);
   const { isTeam } = comment.author;
 
   return (
@@ -71,7 +73,7 @@ export function CommentItem({
         tabIndex={-1}
         aria-label={
           parent
-            ? `${name}, ${text.replyingTo.replace("{name}", authorName(parent))}`
+            ? `${name}, ${text.replyingTo.replace("{name}", parentName)}`
             : name
         }
         className={cn(
@@ -110,7 +112,7 @@ export function CommentItem({
           </div>
           {parent && (
             <ReplyQuote
-              name={authorName(parent)}
+              name={parentName}
               text={toPlainText(parent.body, text.photo)}
               hint={text.goToOriginal}
               onSelect={() => onShowParent(parent.id)}

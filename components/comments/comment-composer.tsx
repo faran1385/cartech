@@ -2,7 +2,7 @@
 
 import { LoaderCircle } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -50,8 +50,16 @@ export function CommentComposer({
   onCancel,
   onPost,
 }: Props) {
-  const [writing, setWriting] = useState<RichBlock[]>(
+  const [seed] = useState(
     () => initial?.filter((block) => block.type !== "image") ?? [],
+  );
+  /**
+   * What the editor holds, kept in a ref: typing changes it on every key, and
+   * only whether there is any text decides what this component shows.
+   */
+  const writing = useRef<RichBlock[]>(seed);
+  const [hasText, setHasText] = useState(
+    () => toPlainText(seed, text.photo).length > 0,
   );
   const attachments = useCommentPictures(() =>
     (initial ?? [])
@@ -68,24 +76,32 @@ export function CommentComposer({
   // A posted comment leaves an empty editor behind.
   const [round, setRound] = useState(0);
   const request = useSubmit();
-  const body: RichBlock[] = [
-    ...writing,
-    ...attachments.pictures.flatMap(({ src }) =>
-      src ? [{ type: "image" as const, src }] : [],
-    ),
-  ];
-  const empty = toPlainText(body, text.photo).length === 0;
   // A picture that has not arrived yet would be left out.
+  const empty =
+    !hasText && !attachments.pictures.some((picture) => picture.src);
   const blocked = empty || attachments.uploading || request.pending;
+
+  function change(body: RichBlock[]) {
+    writing.current = body;
+    // The same answer as before renders nothing.
+    setHasText(toPlainText(body, text.photo).length > 0);
+  }
 
   function submit() {
     if (blocked) return;
+    const body: RichBlock[] = [
+      ...writing.current,
+      ...attachments.pictures.flatMap(({ src }) =>
+        src ? [{ type: "image" as const, src }] : [],
+      ),
+    ];
     const long = JSON.stringify(body).length > MAX_BODY_LENGTH - 1000;
     setTooLong(long);
     if (long) return;
     void request.run(async () => {
       await onPost(body);
-      setWriting([]);
+      writing.current = [];
+      setHasText(false);
       attachments.clear();
       setRound((value) => value + 1);
     });
@@ -102,7 +118,7 @@ export function CommentComposer({
         // Only the first editor starts from the old text.
         initial={round === 0 ? initial : undefined}
         attachments={attachments}
-        onChange={setWriting}
+        onChange={change}
         onSubmit={submit}
       >
         {onCancel && (

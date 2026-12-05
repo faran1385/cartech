@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { memo } from "react";
 import { cn } from "@/lib/cn";
 import { isSafeHref, isSafeImage } from "@/lib/comments/rich-text";
 import { splitTimestamps } from "@/lib/comments/timestamps";
@@ -54,16 +55,22 @@ function Runs({ runs, times }: { runs: RichText[]; times?: Timestamps }) {
   });
 }
 
-/** A comment's formatted text. Direction follows what each part is written in. */
-export function CommentBody({
-  body,
-  photoLabel,
-  timestamps,
-}: {
+type Props = {
   body: RichBlock[];
   photoLabel: string;
   timestamps?: Timestamps;
-}) {
+};
+
+/**
+ * A comment's formatted text. Direction follows what each part is written in.
+ * Memoized: its row being highlighted or opening a reply box changes none of
+ * these props, so the text is not drawn again.
+ */
+export const CommentBody = memo(function CommentBody({
+  body,
+  photoLabel,
+  timestamps,
+}: Props) {
   return (
     <div className="flex max-w-[640px] flex-col gap-2 leading-[1.6] break-words rtl:leading-[1.85] md:text-base">
       {body.map((block, index) => {
@@ -111,4 +118,4 @@ export function CommentBody({
       })}
     </div>
   );
-}
+});

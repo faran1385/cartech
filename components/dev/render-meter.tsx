@@ -3,13 +3,13 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
 /**
- * Dev-only render counter. Drop <RenderProbe name="..." /> into any client
- * component and <RenderMeter /> anywhere on the page: the meter lists every
- * probe, counts its commits and flashes the row when it renders again.
- * Does nothing outside `next dev`.
+ * Dev-only render counter. Call useRenderCount("name") in any client component
+ * and mount <RenderMeter /> once (it sits in the root layout): the meter lists
+ * every counted component, counts its commits and flashes the row when it
+ * renders again. A row disappears when its component unmounts. Does nothing
+ * outside `next dev`.
  *
- * Dev StrictMode commits a mount twice, so rows start at 1 or 2. Press Reset,
- * then interact: from there the numbers are real.
+ * Components that share a name share a row. Press Reset, then interact.
  */
 const enabled = process.env.NODE_ENV === "development";
 
@@ -17,6 +17,7 @@ type Counts = Record<string, number>;
 
 const empty: Counts = {};
 let counts: Counts = empty;
+const mounted = new Map<string, number>();
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -35,6 +36,23 @@ function bump(name: string) {
   emit();
 }
 
+function attach(name: string) {
+  mounted.set(name, (mounted.get(name) ?? 0) + 1);
+}
+
+function detach(name: string) {
+  const left = (mounted.get(name) ?? 1) - 1;
+  if (left > 0) {
+    mounted.set(name, left);
+    return;
+  }
+  mounted.delete(name);
+  counts = Object.fromEntries(
+    Object.entries(counts).filter(([key]) => key !== name),
+  );
+  emit();
+}
+
 function reset() {
   counts = Object.fromEntries(Object.keys(counts).map((name) => [name, 0]));
   emit();
@@ -42,6 +60,11 @@ function reset() {
 
 /** Counts one render commit of the calling component. */
 export function useRenderCount(name: string) {
+  useEffect(() => {
+    if (!enabled) return;
+    attach(name);
+    return () => detach(name);
+  }, [name]);
   // No dependency list on purpose: it runs after every commit.
   useEffect(() => {
     if (enabled) bump(name);
@@ -85,12 +108,13 @@ export function RenderMeter() {
     () => counts,
     () => empty,
   );
-  if (!enabled) return null;
+  const rows = Object.entries(snapshot);
+  if (!enabled || rows.length === 0) return null;
 
   return (
     <aside
       aria-label="Render counts (dev)"
-      className="fixed start-3 bottom-3 z-50 min-w-44 rounded-lg border border-border bg-elevated p-2 text-[13px] shadow-menu"
+      className="fixed start-3 bottom-3 z-50 max-h-[60dvh] min-w-44 overflow-y-auto rounded-lg border border-border bg-elevated p-2 text-[13px] shadow-menu"
     >
       <div className="flex items-center justify-between px-2 pb-1">
         <span className="font-bold text-muted">Renders</span>
@@ -103,7 +127,7 @@ export function RenderMeter() {
         </button>
       </div>
       <ul>
-        {Object.entries(snapshot).map(([name, count]) => (
+        {rows.map(([name, count]) => (
           <Row key={name} name={name} count={count} />
         ))}
       </ul>

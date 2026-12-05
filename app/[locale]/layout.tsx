@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { RenderMeter } from "@/components/dev/render-meter";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { StoreHydrator } from "@/components/layout/store-hydrator";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -65,6 +66,8 @@ export default async function RootLayout({
           <Suspense>
             <PlayerHost locale={locale} />
           </Suspense>
+          {/* Dev only: render counts (components/dev/render-meter.tsx). */}
+          <RenderMeter />
         </ThemeProvider>
       </body>
     </html>

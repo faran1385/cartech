@@ -1,12 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { memo, useCallback, useId, useState } from "react";
 import { CommentsSection } from "@/components/comments/comments-section";
-import { TabList } from "@/components/ui/tabs";
 import { cn } from "@/lib/cn";
-import { formatNumber } from "@/lib/format";
 import type { CourseContent } from "@/lib/i18n/server";
+import { useCommentTotalStore } from "@/stores/comment-total";
+import { LessonTabs, type LessonTab } from "./lesson-tabs";
 import { QuickAccess, type QuickAccessProps } from "./quick-access";
+
+// Switching tabs only changes classes here; neither panel needs to render.
+const LessonPanel = memo(QuickAccess);
+const LessonComments = memo(CommentsSection);
 
 type Props = {
   panel: QuickAccessProps;
@@ -19,43 +23,37 @@ type Props = {
   } | null;
 };
 
-type Tab = "lessons" | "comments";
-
 /**
  * The course content and the lesson's comments. Phones show one at a time under
  * tabs; wider screens show both, in their places in the page's grid.
  */
 export function LessonExtras({ panel, comments }: Props) {
   const id = useId();
-  const [chosen, setTab] = useState<Tab>("lessons");
-  const [total, setTotal] = useState<{ of: string; value: number } | null>(
-    null,
-  );
+  const [chosen, setTab] = useState<LessonTab>("lessons");
   const { locale, text } = panel;
   const tab = comments ? chosen : "lessons";
-  const count = total && total.of === comments?.resource ? total.value : null;
+  const resource = comments?.resource;
+  // The same function while the lesson is, so the comments do not re-render.
+  const report = useCallback(
+    (value: number) => {
+      if (resource) useCommentTotalStore.getState().report(resource, value);
+    },
+    [resource],
+  );
 
   return (
     <>
       {comments && (
-        <div className="mt-7 border-b border-border px-6 md:hidden">
-          <TabList<Tab>
-            label={text.sections}
-            id={id}
-            value={tab}
-            onChange={setTab}
-            tabs={[
-              { value: "lessons", label: text.lessonsTab },
-              {
-                value: "comments",
-                label:
-                  count === null
-                    ? comments.text.title
-                    : `${comments.text.title} ${formatNumber(locale, count)}`,
-              },
-            ]}
-          />
-        </div>
+        <LessonTabs
+          id={id}
+          value={tab}
+          onChange={setTab}
+          locale={locale}
+          label={text.sections}
+          lessonsLabel={text.lessonsTab}
+          commentsLabel={comments.text.title}
+          resource={comments.resource}
+        />
       )}
       <aside
         id={`${id}-panel-lessons`}
@@ -67,7 +65,7 @@ export function LessonExtras({ panel, comments }: Props) {
           tab === "lessons" && "max-md:pb-14",
         )}
       >
-        <QuickAccess {...panel} />
+        <LessonPanel {...panel} />
       </aside>
       {comments && (
         <div
@@ -77,14 +75,14 @@ export function LessonExtras({ panel, comments }: Props) {
             tab !== "comments" && "max-md:hidden",
           )}
         >
-          <CommentsSection
+          <LessonComments
             // Another lesson starts from fresh state.
             key={comments.resource}
             locale={locale}
             resource={comments.resource}
             text={comments.text}
             videoDuration={comments.duration}
-            onTotal={(value) => setTotal({ of: comments.resource, value })}
+            onTotal={report}
           />
         </div>
       )}
