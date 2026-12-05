@@ -1,4 +1,5 @@
-import { useId, type ReactNode } from "react";
+import { memo, useId, type ReactNode } from "react";
+import { useRenderCount } from "@/components/dev/render-meter";
 import { Button } from "@/components/ui/button";
 import { Choice } from "@/components/ui/choice";
 import {
@@ -30,6 +31,66 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+type FieldsProps = {
+  formId: string;
+  labels: CoursesContent["filters"];
+  onClose: () => void;
+};
+
+/**
+ * The inputs. Memoized: opening or closing the drawer changes `open` above,
+ * but none of these props, so the inputs are not rendered again.
+ */
+const FilterFields = memo(function FilterFields({
+  formId,
+  labels,
+  onClose,
+}: FieldsProps) {
+  useRenderCount("Filter fields");
+
+  return (
+    <form
+      id={formId}
+      onSubmit={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
+      <Group title={labels.duration}>
+        {Object.entries(labels.durations).map(([value, label]) => (
+          <Choice
+            key={value}
+            type="checkbox"
+            name="duration"
+            value={value}
+            label={label}
+          />
+        ))}
+      </Group>
+      <Group title={labels.rating}>
+        {Object.entries(labels.ratings).map(([value, label]) => (
+          <Choice
+            key={value}
+            type="radio"
+            name="rating"
+            value={value}
+            label={label}
+            defaultChecked={value === "any"}
+          />
+        ))}
+      </Group>
+      <Group title={labels.show}>
+        <Choice
+          type="checkbox"
+          name="preview"
+          value="1"
+          label={labels.preview}
+        />
+      </Group>
+    </form>
+  );
+});
+
 /**
  * Duration, rating and preview filters in the side drawer. The inputs stay
  * mounted while it is closed, so the choices are kept; Reset clears them.
@@ -45,45 +106,7 @@ export function FilterDrawer({ id, open, onClose, labels, applyLabel }: Props) {
         onClose={onClose}
       />
       <DrawerBody>
-        <form
-          id={formId}
-          onSubmit={(event) => {
-            event.preventDefault();
-            onClose();
-          }}
-        >
-          <Group title={labels.duration}>
-            {Object.entries(labels.durations).map(([value, label]) => (
-              <Choice
-                key={value}
-                type="checkbox"
-                name="duration"
-                value={value}
-                label={label}
-              />
-            ))}
-          </Group>
-          <Group title={labels.rating}>
-            {Object.entries(labels.ratings).map(([value, label]) => (
-              <Choice
-                key={value}
-                type="radio"
-                name="rating"
-                value={value}
-                label={label}
-                defaultChecked={value === "any"}
-              />
-            ))}
-          </Group>
-          <Group title={labels.show}>
-            <Choice
-              type="checkbox"
-              name="preview"
-              value="1"
-              label={labels.preview}
-            />
-          </Group>
-        </form>
+        <FilterFields formId={formId} labels={labels} onClose={onClose} />
       </DrawerBody>
       <DrawerFooter>
         <div className="flex items-center gap-2">
