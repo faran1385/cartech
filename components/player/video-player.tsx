@@ -27,7 +27,7 @@ import {
   type PlayerConfig,
 } from "./player-context";
 import { playerFrameClass } from "./player-frame";
-import { PlayerLayoutSync } from "./player-layout-sync";
+import { usePlayerLayoutSync } from "./player-layout-sync";
 import { createPlayerRuntime } from "./player-runtime";
 import { ResumeBadge } from "./resume-badge";
 import { SettingsLayer } from "./settings-layer";
@@ -122,6 +122,8 @@ export default function VideoPlayer({
   useLayoutEffect(() => {
     latest.current = { video, onMiniplayer };
   });
+  // Measures the frame before the first paint, so the right controls show.
+  usePlayerLayoutSync(api, mini);
 
   const chosenQuality = usePlayerStore((state) => state.quality);
   const quality = pickQuality(video.qualities, chosenQuality);
@@ -177,7 +179,6 @@ export default function VideoPlayer({
           <ControlsOverlay />
           <SettingsLayer />
 
-          <PlayerLayoutSync mini={mini} />
           <MediaPrefsSync src={source.src} />
         </section>
       </PlayerApiContext>

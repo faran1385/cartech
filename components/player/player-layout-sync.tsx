@@ -1,16 +1,18 @@
-"use client";
-
 import { useLayoutEffect } from "react";
+import type { PlayerApi } from "./player-api";
 import { patch } from "./player-runtime";
-import { usePlayerApi } from "./player-context";
 
 /**
  * Follows the player's width and full screen and keeps the runtime's `size`
  * and `small` right. Resizing renders nothing until the player crosses into
- * another size. Draws nothing.
+ * another size.
+ *
+ * Call it from the component that renders the frame, not from a child of it:
+ * a layout effect runs before the frame's ref is attached to anything below
+ * the component that owns it, and the width would never be measured.
  */
-export function PlayerLayoutSync({ mini }: { mini: boolean }) {
-  const { frame, runtime } = usePlayerApi();
+export function usePlayerLayoutSync(api: PlayerApi, mini: boolean) {
+  const { frame, runtime } = api;
 
   useLayoutEffect(() => {
     const node = frame.current;
@@ -48,6 +50,4 @@ export function PlayerLayoutSync({ mini }: { mini: boolean }) {
       document.removeEventListener("fullscreenchange", onFullscreen);
     };
   }, [frame, runtime, mini]);
-
-  return null;
 }
