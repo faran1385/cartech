@@ -220,30 +220,30 @@
     overflow-y: hidden;
   }
 
-  @media (min-width: 768px) {
-    /* Drawer: from here up it slides from the inline end, in and out. */
-    .drawer {
+  /* Drawer: slides from the inline end, in and out, at every width. */
+  .drawer {
+    translate: 100% 0;
+  }
+
+  [dir="rtl"] .drawer {
+    translate: -100% 0;
+  }
+
+  .drawer[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .drawer[open] {
       translate: 100% 0;
     }
 
-    [dir="rtl"] .drawer {
+    [dir="rtl"] .drawer[open] {
       translate: -100% 0;
     }
+  }
 
-    .drawer[open] {
-      translate: 0 0;
-    }
-
-    @starting-style {
-      .drawer[open] {
-        translate: 100% 0;
-      }
-
-      [dir="rtl"] .drawer[open] {
-        translate: -100% 0;
-      }
-    }
-
+  @media (min-width: 768px) {
     /* Dialog: from here up it stays in the middle and fades and scales in and out. */
     .sheet.dialog-center {
       translate: 0 0;
