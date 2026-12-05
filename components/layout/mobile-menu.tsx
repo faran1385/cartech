@@ -75,7 +75,13 @@ export function MobileMenu({
         )}
       </button>
 
-      <Drawer id={drawerId} label={labels.menu} open={open} onClose={close}>
+      <Drawer
+        id={drawerId}
+        label={labels.menu}
+        open={open}
+        onClose={close}
+        phone="side"
+      >
         <DrawerHeader
           title={labels.menu}
           closeLabel={labels.close}

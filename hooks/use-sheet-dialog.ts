@@ -17,6 +17,8 @@ type Options = {
   onClose: () => void;
   /** Sheet at every width. Without it the dialog is a sheet on phones only. */
   always?: boolean;
+  /** Never a sheet: no drag, no snap points. For a side drawer on phones too. */
+  side?: boolean;
 };
 
 function resetSheet(dialog: HTMLDialogElement, sheet: boolean) {
@@ -41,7 +43,7 @@ function resetSheet(dialog: HTMLDialogElement, sheet: boolean) {
  */
 export function useSheetDialog(
   ref: RefObject<HTMLDialogElement | null>,
-  { open, onClose, always = false }: Options,
+  { open, onClose, always = false, side = false }: Options,
 ) {
   const closeRef = useRef(onClose);
   useEffect(() => {
@@ -52,19 +54,22 @@ export function useSheetDialog(
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) {
-      resetSheet(dialog, always || window.matchMedia(PHONE).matches);
+      resetSheet(
+        dialog,
+        !side && (always || window.matchMedia(PHONE).matches),
+      );
       dialog.showModal();
     }
     // Cleanup also runs when Next keeps a previous page alive but hidden, so a
     // modal can never stay open (and block the page) out of sight.
     return () => dialog.close();
-  }, [ref, open, always]);
+  }, [ref, open, always, side]);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     const phone = window.matchMedia(PHONE);
-    const isSheet = () => always || phone.matches;
+    const isSheet = () => !side && (always || phone.matches);
 
     let snap: "half" | "full" = "half";
     let touchY = 0;
@@ -190,5 +195,5 @@ export function useSheetDialog(
       phone.removeEventListener("change", onLayout);
       window.removeEventListener("resize", onLayout);
     };
-  }, [ref, always]);
+  }, [ref, always, side]);
 }

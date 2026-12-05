@@ -38,7 +38,13 @@ export function FilterDrawer({ id, open, onClose, labels, applyLabel }: Props) {
   const formId = useId();
 
   return (
-    <Drawer id={id} label={labels.toggle} open={open} onClose={onClose}>
+    <Drawer
+      id={id}
+      label={labels.toggle}
+      open={open}
+      onClose={onClose}
+      phone="side"
+    >
       <DrawerHeader
         title={labels.toggle}
         closeLabel={labels.close}
