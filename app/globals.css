@@ -220,29 +220,6 @@
     overflow-y: hidden;
   }
 
-  /* Drawer: slides from the inline end, in and out, at every width. */
-  .drawer {
-    translate: 100% 0;
-  }
-
-  [dir="rtl"] .drawer {
-    translate: -100% 0;
-  }
-
-  .drawer[open] {
-    translate: 0 0;
-  }
-
-  @starting-style {
-    .drawer[open] {
-      translate: 100% 0;
-    }
-
-    [dir="rtl"] .drawer[open] {
-      translate: -100% 0;
-    }
-  }
-
   @media (min-width: 768px) {
     /* Dialog: from here up it stays in the middle and fades and scales in and out. */
     .sheet.dialog-center {
@@ -263,6 +240,51 @@
         scale: 0.97;
         opacity: 0;
       }
+    }
+  }
+
+  /* Drawer: its own side panel, not a sheet. It slides from the inline end,
+     in and out, at every width. */
+  .drawer,
+  .drawer::backdrop {
+    transition-property: translate, opacity, display, overlay;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  .drawer {
+    translate: 100% 0;
+  }
+
+  [dir="rtl"] .drawer {
+    translate: -100% 0;
+  }
+
+  .drawer[open] {
+    translate: 0 0;
+  }
+
+  .drawer::backdrop {
+    background: var(--scrim);
+    opacity: 0;
+  }
+
+  .drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .drawer[open] {
+      translate: 100% 0;
+    }
+
+    [dir="rtl"] .drawer[open] {
+      translate: -100% 0;
+    }
+
+    .drawer[open]::backdrop {
+      opacity: 0;
     }
   }
 
@@ -442,6 +464,7 @@
 
   /* The page does not scroll behind an open drawer or search. */
   html:has(.sheet[open]),
+  html:has(.drawer[open]),
   html:has([data-scroll-lock]) {
     overflow: hidden;
   }
@@ -461,7 +484,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet::backdrop {
+  .sheet::backdrop,
+  .drawer::backdrop {
     transition-duration: 0.01ms;
   }
 }
