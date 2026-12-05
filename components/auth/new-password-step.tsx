@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
+import { useRenderCount } from "@/components/dev/render-meter";
 import { Alert } from "@/components/ui/alert";
 import { useSubmit } from "@/hooks/use-submit";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/validation";
 import type { AuthContent } from "@/lib/i18n/server";
 import { resetPassword } from "@/services/auth";
+import { AuthFormContext } from "./auth-form-context";
+import { createAuthFormStore } from "./auth-form-store";
 import { AuthHeading } from "./auth-heading";
-import { PasswordField } from "./password-field";
-import { PasswordStrength } from "./password-strength";
+import { PasswordInput } from "./password-input";
+import { PasswordMeter } from "./password-meter";
 import { SubmitButton } from "./submit-button";
 
 type Props = {
@@ -25,58 +28,61 @@ export function NewPasswordStep({
   onSaved,
   text,
 }: Props) {
-  const [password, setPassword] = useState("");
-  const [problem, setProblem] = useState<
-    "passwordRequired" | "passwordShort" | null
-  >(null);
+  useRenderCount("New password step");
+  const [store] = useState(() => createAuthFormStore());
   const save = useSubmit();
+  const clearSave = save.clear;
+
+  // The same function while the step is, so the field does not re-render.
+  const edited = useCallback(() => {
+    store.getState().clearProblems();
+    clearSave();
+  }, [store, clearSave]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    save.clear();
-    if (password.length < MIN_PASSWORD_LENGTH) {
-      return setProblem(password ? "passwordShort" : "passwordRequired");
+    edited();
+    const form = store.getState();
+    if (form.password.length < MIN_PASSWORD_LENGTH) {
+      return form.setProblems({
+        password: form.password ? "passwordShort" : "passwordRequired",
+      });
     }
     void save.run(async () => {
-      await resetPassword({ resetToken, password });
+      await resetPassword({ resetToken, password: form.password });
       onSaved();
     });
   }
 
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-8">
-      <AuthHeading title={text.reset.newTitle} focus>
-        {text.reset.newSubtitle}
-      </AuthHeading>
+    <AuthFormContext value={store}>
+      <form noValidate onSubmit={submit} className="flex flex-col gap-8">
+        <AuthHeading title={text.reset.newTitle} focus>
+          {text.reset.newSubtitle}
+        </AuthHeading>
 
-      <div className="flex flex-col gap-2">
-        {save.failure && <Alert>{text.errors.generic}</Alert>}
-        <input
-          type="text"
-          name="username"
-          autoComplete="username"
-          value={username}
-          readOnly
-          hidden
-        />
-        <PasswordField
-          name="password"
-          autoComplete="new-password"
-          label={text.fields.newPassword}
-          placeholder={text.fields.newPasswordPlaceholder}
-          value={password}
-          onChange={(event) => {
-            setPassword(event.target.value);
-            setProblem(null);
-            save.clear();
-          }}
-          error={problem && text.errors[problem]}
-          text={text.fields}
-        />
-        <PasswordStrength password={password} text={text.strength} />
-      </div>
+        <div className="flex flex-col gap-2">
+          {save.failure && <Alert>{text.errors.generic}</Alert>}
+          <input
+            type="text"
+            name="username"
+            autoComplete="username"
+            value={username}
+            readOnly
+            hidden
+          />
+          <PasswordInput
+            autoComplete="new-password"
+            label={text.fields.newPassword}
+            placeholder={text.fields.newPasswordPlaceholder}
+            onEdit={edited}
+            text={text}
+          />
+          <PasswordMeter text={text.strength} />
+        </div>
 
-      <SubmitButton pending={save.pending}>{text.reset.save}</SubmitButton>
-    </form>
+        <SubmitButton pending={save.pending}>{text.reset.save}</SubmitButton>
+      </form>
+    </AuthFormContext>
   );
 }

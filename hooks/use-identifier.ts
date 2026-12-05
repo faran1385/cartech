@@ -1,40 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import { defaultCountry, type CountryCode } from "@/lib/auth/countries";
 import {
-  defaultCountry,
-  getCountry,
-  type CountryCode,
-} from "@/lib/auth/countries";
-import { isEmailAddress, isPhoneNumber, toE164 } from "@/lib/auth/validation";
-import type { AuthMethod, Identifier } from "@/types/auth";
+  checkIdentifier,
+  displayOf,
+  identifierOf,
+} from "@/lib/auth/identifier";
+import type { AuthMethod } from "@/types/auth";
 
-export type IdentifierProblem =
-  "phoneRequired" | "phoneInvalid" | "emailRequired" | "emailInvalid";
+export type { IdentifierProblem } from "@/lib/auth/identifier";
 
-/** The "phone or email" part of the auth forms. Both drafts are kept. */
+/**
+ * The "phone or email" part of the auth forms, held in one component's state.
+ * The auth forms keep it in a store instead (components/auth/auth-form-store.ts)
+ * so typing renders only the field being typed in.
+ */
 export function useIdentifier(initialMethod: AuthMethod = "phone") {
   const [method, setMethod] = useState<AuthMethod>(initialMethod);
   const [country, setCountry] = useState<CountryCode>(defaultCountry);
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const { dial } = getCountry(country);
-  const address = email.trim();
-
-  const identifier: Identifier = {
-    method,
-    value: method === "phone" ? toE164(dial, phone) : address,
-  };
-
-  /** What is wrong with the current entry, or null when it can be sent. */
-  function check(): IdentifierProblem | null {
-    if (method === "phone") {
-      if (!phone.trim()) return "phoneRequired";
-      return isPhoneNumber(dial, phone) ? null : "phoneInvalid";
-    }
-    if (!address) return "emailRequired";
-    return isEmailAddress(address) ? null : "emailInvalid";
-  }
+  const draft = { method, country, phone, email };
 
   return {
     method,
@@ -45,13 +32,11 @@ export function useIdentifier(initialMethod: AuthMethod = "phone") {
     setPhone,
     email,
     setEmail,
-    identifier,
+    identifier: identifierOf(draft),
     /** For "we sent a code to ...". */
-    display:
-      method === "phone"
-        ? `${dial} ${identifier.value.slice(dial.length)}`
-        : address,
-    check,
+    display: displayOf(draft),
+    /** What is wrong with the current entry, or null when it can be sent. */
+    check: () => checkIdentifier(draft),
   };
 }
 

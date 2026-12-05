@@ -1,17 +1,18 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useCallback, useId, useRef, useState, type FormEvent } from "react";
+import { useRenderCount } from "@/components/dev/render-meter";
 import { FieldError } from "@/components/ui/field-error";
-import { useCountdown } from "@/hooks/use-countdown";
 import { useSubmit } from "@/hooks/use-submit";
-import { formatNumber } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/config";
 import type { AuthContent } from "@/lib/i18n/server";
 import { resendCode, verifyCode } from "@/services/auth";
 import type { Identifier, OtpPurpose, OtpVerifyResponse } from "@/types/auth";
 import { AuthHeading } from "./auth-heading";
 import { textButtonClass } from "./button-class";
-import { CODE_LENGTH, OtpInput } from "./otp-input";
+import { CODE_LENGTH } from "./otp-input";
+import { OtpCodeField, type CodeHandle } from "./otp-code-field";
+import { ResendControl, type ResendHandle } from "./resend-control";
 import { SubmitButton } from "./submit-button";
 
 type Props = {
@@ -27,7 +28,13 @@ type Props = {
   text: Pick<AuthContent, "otp" | "errors">;
 };
 
-/** "Enter the code", used by sign-up and password reset. */
+/**
+ * "Enter the code", used by sign-up and password reset.
+ *
+ * The code and the countdown each live in their own part, so typing a digit
+ * or a second going by does not render this component. It re-renders only
+ * when a request starts, ends or fails.
+ */
 export function OtpStep({
   locale,
   identifier,
@@ -38,38 +45,48 @@ export function OtpStep({
   onVerified,
   text,
 }: Props) {
+  useRenderCount("Otp step");
   const t = text.otp;
   const errorId = useId();
-  const [code, setCode] = useState("");
+  const code = useRef<CodeHandle>(null);
+  const resendControl = useRef<ResendHandle>(null);
   const [incomplete, setIncomplete] = useState(false);
   const [resent, setResent] = useState(false);
   const check = useSubmit();
   const resend = useSubmit();
-  const { left, restart } = useCountdown(resendAfter);
+  const clearCheck = check.clear;
 
   const error = incomplete
     ? text.errors.codeIncomplete
     : check.failure === "invalid_code"
       ? t.wrong
       : (check.failure ?? resend.failure) && text.errors.generic;
-  const time = `${formatNumber(locale, Math.floor(left / 60))}:${formatNumber(locale, left % 60, 2)}`;
+
+  // The same function while the step is; saying the same thing renders nothing.
+  const typed = useCallback(() => {
+    setIncomplete(false);
+    clearCheck();
+  }, [clearCheck]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
     resend.clear();
-    if (code.length < CODE_LENGTH) return setIncomplete(true);
+    if ((code.current?.read() ?? "").length < CODE_LENGTH) {
+      return setIncomplete(true);
+    }
+    const entered = code.current?.read() ?? "";
     void check.run(async () => {
-      onVerified(await verifyCode({ identifier, purpose, code }));
+      onVerified(await verifyCode({ identifier, purpose, code: entered }));
     });
   }
 
   function sendAgain() {
     void resend.run(async () => {
       const sent = await resendCode({ identifier, purpose });
-      setCode("");
+      code.current?.clear();
       setResent(true);
       check.clear();
-      restart(sent.resendAfter);
+      resendControl.current?.restart(sent.resendAfter);
     });
   }
 
@@ -84,33 +101,23 @@ export function OtpStep({
       </AuthHeading>
 
       <div className="flex flex-col gap-4">
-        <OtpInput
+        <OtpCodeField
+          ref={code}
           label={t.label}
-          value={code}
-          onChange={(next) => {
-            setCode(next);
-            setIncomplete(false);
-            check.clear();
-          }}
+          onChange={typed}
           invalid={incomplete || check.failure === "invalid_code"}
           describedBy={error ? errorId : undefined}
         />
         {error && <FieldError id={errorId}>{error}</FieldError>}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[15px] text-muted">
-          {left > 0 ? (
-            <span className="tabular flex min-h-11 items-center">
-              {t.resendIn.replace("{time}", time)}
-            </span>
-          ) : (
-            <button
-              type="button"
-              disabled={resend.pending}
-              onClick={sendAgain}
-              className={`${textButtonClass} min-h-11 disabled:opacity-50`}
-            >
-              {t.resend}
-            </button>
-          )}
+          <ResendControl
+            ref={resendControl}
+            locale={locale}
+            initial={resendAfter}
+            pending={resend.pending}
+            onSend={sendAgain}
+            text={t}
+          />
           <button
             type="button"
             onClick={onChange}

@@ -1,16 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
+import { useRenderCount } from "@/components/dev/render-meter";
 import { Alert } from "@/components/ui/alert";
-import { useIdentifier, type IdentifierProblem } from "@/hooks/use-identifier";
 import { useSubmit } from "@/hooks/use-submit";
+import {
+  checkIdentifier,
+  displayOf,
+  identifierOf,
+} from "@/lib/auth/identifier";
 import { localizedHref, type Locale } from "@/lib/i18n/config";
 import type { AuthContent } from "@/lib/i18n/server";
 import { requestPasswordReset } from "@/services/auth";
-import { AuthHeading } from "./auth-heading";
+import { AuthFormContext } from "./auth-form-context";
+import { createAuthFormStore } from "./auth-form-store";
 import { textButtonClass } from "./button-class";
-import { IdentifierFields } from "./identifier-fields";
+import { IdentifierSection } from "./identifier-section";
+import { MethodHeading } from "./method-heading";
 import { NewPasswordStep } from "./new-password-step";
 import { OtpStep } from "./otp-step";
 import { SubmitButton } from "./submit-button";
@@ -24,28 +31,34 @@ type Step =
   | { name: "password"; resetToken: string }
   | { name: "done" };
 
-/** Ask for a code, confirm it, set a new password. */
+/**
+ * Ask for a code, confirm it, set a new password. What the field holds lives
+ * in a store (see auth-form-store.ts), so typing renders only the field.
+ */
 export function ResetFlow({ locale, text }: Props) {
-  const identifier = useIdentifier();
-  const [problem, setProblem] = useState<IdentifierProblem | null>(null);
+  useRenderCount("Reset flow");
+  const [store] = useState(() => createAuthFormStore());
   const [step, setStep] = useState<Step>({ name: "request" });
   const request = useSubmit();
+  const clearRequest = request.clear;
   const t = text.reset;
   const loginHref = localizedHref(locale, "/login");
 
-  function edited() {
-    setProblem(null);
-    request.clear();
-  }
+  // The same function while the form is, so the fields do not re-render.
+  const edited = useCallback(() => {
+    store.getState().clearProblems();
+    clearRequest();
+  }, [store, clearRequest]);
 
   function submit(event: FormEvent) {
     event.preventDefault();
     edited();
-    const found = identifier.check();
-    if (found) return setProblem(found);
+    const form = store.getState();
+    const found = checkIdentifier(form);
+    if (found) return form.setProblems({ identifier: found });
     void request.run(async () => {
       const { resendAfter } = await requestPasswordReset({
-        identifier: identifier.identifier,
+        identifier: identifierOf(form),
         purpose: "reset",
       });
       setStep({ name: "otp", resendAfter });
@@ -53,11 +66,12 @@ export function ResetFlow({ locale, text }: Props) {
   }
 
   if (step.name === "otp") {
+    const form = store.getState();
     return (
       <OtpStep
         locale={locale}
-        identifier={identifier.identifier}
-        display={identifier.display}
+        identifier={identifierOf(form)}
+        display={displayOf(form)}
         purpose="reset"
         resendAfter={step.resendAfter}
         onChange={() => setStep({ name: "request" })}
@@ -73,7 +87,7 @@ export function ResetFlow({ locale, text }: Props) {
   if (step.name === "password") {
     return (
       <NewPasswordStep
-        username={identifier.identifier.value}
+        username={identifierOf(store.getState()).value}
         resetToken={step.resetToken}
         onSaved={() => setStep({ name: "done" })}
         text={text}
@@ -92,28 +106,24 @@ export function ResetFlow({ locale, text }: Props) {
   }
 
   return (
-    <form noValidate onSubmit={submit} className="flex flex-col gap-8">
-      <AuthHeading title={t.title}>{t.subtitle[identifier.method]}</AuthHeading>
+    <AuthFormContext value={store}>
+      <form noValidate onSubmit={submit} className="flex flex-col gap-8">
+        <MethodHeading title={t.title} subtitles={t.subtitle} />
 
-      <div className="flex flex-col gap-5">
-        {request.failure && <Alert>{text.errors.generic}</Alert>}
-        <IdentifierFields
-          state={identifier}
-          tabsLabel={t.tabs}
-          onEdit={edited}
-          error={problem && text.errors[problem]}
-          text={text}
-        />
-      </div>
+        <div className="flex flex-col gap-5">
+          {request.failure && <Alert>{text.errors.generic}</Alert>}
+          <IdentifierSection tabsLabel={t.tabs} onEdit={edited} text={text} />
+        </div>
 
-      <div className="flex flex-col gap-5">
-        <SubmitButton pending={request.pending}>{t.submit}</SubmitButton>
-        <p className="text-center text-[15px]">
-          <Link href={loginHref} className={textButtonClass}>
-            {t.back}
-          </Link>
-        </p>
-      </div>
-    </form>
+        <div className="flex flex-col gap-5">
+          <SubmitButton pending={request.pending}>{t.submit}</SubmitButton>
+          <p className="text-center text-[15px]">
+            <Link href={loginHref} className={textButtonClass}>
+              {t.back}
+            </Link>
+          </p>
+        </div>
+      </form>
+    </AuthFormContext>
   );
 }
