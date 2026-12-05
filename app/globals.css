@@ -266,6 +266,30 @@
     }
   }
 
+  /* Side drawer at every width (<Drawer phone="side">): slides from the inline
+     end on phones too. Same specificity as .sheet[open], so it comes after. */
+  .sheet.drawer-side {
+    translate: 100% 0;
+  }
+
+  [dir="rtl"] .sheet.drawer-side {
+    translate: -100% 0;
+  }
+
+  .sheet.drawer-side[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .sheet.drawer-side[open] {
+      translate: 100% 0;
+    }
+
+    [dir="rtl"] .sheet.drawer-side[open] {
+      translate: -100% 0;
+    }
+  }
+
   /* The player's volume slider. --level is the filled share. */
   .volume-range {
     appearance: none;
