@@ -23,8 +23,9 @@ export function SettingsLayer() {
   const open = useRuntime(selectSettings);
   const small = useRuntime((state) => state.small);
   const compact = useRuntime(selectCompact);
+  const desktop = useDesktop();
   /** The miniplayer on a large screen shows its settings over the picture. */
-  const overPicture = small && useDesktop();
+  const overPicture = small && desktop;
 
   if (compact && !overPicture) {
     return (
