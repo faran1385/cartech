@@ -53,7 +53,7 @@ export function Drawer({
         if (event.target === event.currentTarget) onClose();
       }}
       className={cn(
-        "sheet drawer my-0 me-0 ms-auto h-dvh max-h-none w-[min(86vw,340px)] max-w-none overflow-hidden rounded-s-xl border-s border-border bg-background p-0 text-foreground",
+        "drawer my-0 me-0 ms-auto h-dvh max-h-none w-[min(86vw,340px)] max-w-none overflow-hidden rounded-s-xl border-s border-border bg-background p-0 text-foreground",
         className,
       )}
     >
@@ -90,8 +90,7 @@ export function DrawerBody({ children }: { children: ReactNode }) {
     // data-lenis-prevent: scrolls natively while the page's smooth scroll is stopped.
     <div
       data-lenis-prevent
-      data-sheet-scroll
-      className="min-h-0 flex-1 overscroll-contain px-3 py-3"
+      className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3"
     >
       {children}
     </div>
